@@ -25,7 +25,7 @@ const FRAMEWORKS = [
   {
     name: "NIST AI RMF",
     tag: "US federal framework",
-    body: "The four-function model — Govern, Map, Measure, Manage — that structures how I design every agent's logging, cost controls, and human oversight from day one.",
+    body: "The four-function model — Govern, Map, Measure, Manage — that structures how Tioga AI designs every agent's logging, cost controls, and human oversight from day one.",
     offer: "AI Governance Readiness Assessment",
     price: "$20–35K",
     href: "/trust/framework-mapping",
@@ -95,7 +95,7 @@ export default function TrustPage() {
         </h1>
         <p className="text-lg text-[var(--text-muted)] leading-relaxed max-w-2xl mb-16">
           Most AI vendors treat governance as documentation written after a
-          pilot works. I design the logging, cost controls, and human
+          pilot works. Tioga AI designs the logging, cost controls, and human
           oversight into the architecture first — so the compliance artifact
           is a byproduct of how the system runs, not a separate deliverable
           bolted on afterward.
@@ -103,7 +103,7 @@ export default function TrustPage() {
 
         {/* Framework cards */}
         <div className="mb-16">
-          <h2 className="text-xl font-bold mb-2" style={{ color: "var(--text)" }}>The three frameworks I build against</h2>
+          <h2 className="text-xl font-bold mb-2" style={{ color: "var(--text)" }}>The three frameworks Tioga AI builds against</h2>
           <p className="text-[var(--text-muted)] text-sm mb-6 max-w-2xl">
             Each maps to a productized offer — a concrete deliverable and
             timeline, not an open-ended retainer.
@@ -172,14 +172,14 @@ export default function TrustPage() {
         <div className="mb-16">
           <h2 className="text-xl font-bold mb-2" style={{ color: "var(--text)" }}>Compliance &amp; certification status</h2>
           <p className="text-[var(--text-muted)] text-sm leading-relaxed max-w-2xl mb-4">
-            The three frameworks above are engagements I build for clients —
+            The three frameworks above are engagements Tioga AI builds for clients —
             not certifications Tioga AI itself currently holds. Said plainly,
             not implied:
           </p>
           <div className="p-6 rounded-2xl" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
             <ul className="list-disc pl-5 space-y-2 text-sm text-[var(--text-muted)] leading-relaxed">
               <li>
-                My own infrastructure&apos;s security controls — role-based
+                Tioga AI&apos;s own infrastructure security controls — role-based
                 access, audit logging, architecture aligned to SOC 2 Trust
                 Services Criteria — are real, and illustrated by the dated
                 excerpt in the{" "}
@@ -188,17 +188,17 @@ export default function TrustPage() {
                 No independent SOC 2 report exists yet.
               </li>
               <li>
-                I am not ISO 42001 certified. The ISO 42001 Implementation
+                Tioga AI is not ISO 42001 certified. The ISO 42001 Implementation
                 Sprint helps a client&apos;s AI management system reach that
-                bar — it is a delivery engagement, not a badge I display.
+                bar — it is a delivery engagement, not a badge Tioga AI displays.
               </li>
               <li>
                 NIST AI RMF is a voluntary framework with no certification to
                 hold. ISO 42001 certifies an organization&apos;s AI management
                 system, and EU AI Act obligations attach to legal actors by
                 role (provider, deployer, and others) — so Tioga AI&apos;s own
-                obligations depend on its role in each deployment, and I
-                don&apos;t assume a vendor is exempt.
+                obligations depend on its role in each deployment, and Tioga AI
+                doesn&apos;t assume a vendor is exempt.
               </li>
             </ul>
           </div>
@@ -297,7 +297,7 @@ export default function TrustPage() {
               principal-led practice, there is no formal uptime SLA published
               yet — that&apos;s a real gap, not hidden. If tioga.ai is down,
               there is currently no separate status page; check the site
-              directly or email me.
+              directly or email the principal.
             </p>
           </div>
           <div className="p-6 rounded-2xl" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
