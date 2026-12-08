@@ -19,7 +19,7 @@ test.describe("home, JavaScript disabled", () => {
   test("H1 becomes visible without JS and the mechanism strip is in the first 1.5 screens", async ({ page }) => {
     await page.goto("/");
     const h1 = page.locator("h1").first();
-    await expect(h1).toContainText("AI agents, built and governed in your real systems.");
+    await expect(h1).toContainText("Know what your AI agents can touch, and what they did.");
     // Failsafe reveals the headline after about 1.2 s with no script.
     await expect.poll(async () => Number(await h1.evaluate((e) => getComputedStyle(e).opacity)), { timeout: 5000 }).toBe(1);
 

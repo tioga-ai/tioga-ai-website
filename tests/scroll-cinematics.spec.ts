@@ -74,7 +74,7 @@ test("headline text survives the SplitText character reveal", async ({ page }) =
   const h1 = page.getByRole("heading", { level: 1 });
   await expect(h1).toBeVisible();
   await page.waitForTimeout(1200); // let the one-time SplitText reveal finish
-  await expect(h1).toContainText("AI agents, built and governed in your real systems.");
+  await expect(h1).toContainText("Know what your AI agents can touch, and what they did.");
 });
 
 test("hero no longer pins or uses Lenis smooth scrolling (review fix 10)", async ({ page }) => {
@@ -132,5 +132,5 @@ test("prefers-reduced-motion: normal scrolling document, headline revealed", asy
   expect(after).toBeGreaterThan(before);
 
   const h1 = page.getByRole("heading", { level: 1 });
-  await expect(h1).toContainText("AI agents, built and governed in your real systems.");
+  await expect(h1).toContainText("Know what your AI agents can touch, and what they did.");
 });
