@@ -72,6 +72,8 @@ const nextConfig = {
       { source: "/demos/migration-assessment", destination: "/demos/fusion-ai-readiness-assessment", permanent: true },
       { source: "/engineering/migration-assessment", destination: "/engineering/fusion-ai-readiness-assessment", permanent: true },
       { source: "/solutions/ebs-to-s4hana", destination: "/solutions/oracle", permanent: true },
+      // Renamed 2026-12-12: the Marble demo was retitled from "Audit" to "Test" (wording rule), so old links keep working.
+      { source: "/demos/marble-world-audit", destination: "/demos/marble-world-test", permanent: true },
     ];
   },
 };

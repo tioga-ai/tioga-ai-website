@@ -37,7 +37,7 @@ const ENTRIES: Entry[] = [
   {
     date: "2026-09-28",
     kind: "Feature",
-    title: "Marble World-Generation Audit: same audit, second vendor (NVIDIA Cosmos)",
+    title: "Marble World-Generation Test: same test, second vendor (NVIDIA Cosmos)",
     body: "Added a fourth panel that runs the same provenance method on three Cosmos outputs NVIDIA publishes in its own GitHub repos (0 C2PA boxes, 0 markers; a synthetic C2PA positive control was flagged correctly, so the zeros are real). It also compares Marble with hosted and self-hosted Cosmos on output ownership, vendor use of your content, production use, obligations and output marking, quoting each vendor's primary terms. Neither vendor marks its outputs. A fresh hosted-API Cosmos generation hasn't been run yet and is shown as not yet tested.",
   },
   {
@@ -163,7 +163,7 @@ const ENTRIES: Entry[] = [
   {
     date: "2026-08-21",
     kind: "Feature",
-    title: "Marble World-Generation Audit demo",
+    title: "Marble World-Generation Test demo",
     body: "Grounded in a real World Labs Marble API trial (2 generations, ~$2.40), not a simulated scenario: a byte-level provenance scan across 14 exported files (0 real markers, 1 false positive caught and resolved), a ToS/rights comparison, and a real physical measurement showing a +19.1% metric-scale error on a single-image reconstruction.",
   },
   {
