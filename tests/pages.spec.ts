@@ -270,11 +270,13 @@ test("trust page security claims match the real response headers", async ({ requ
 test("quoted offer counts match the engagements listed on /services", async ({ request }) => {
   // bodyText strips <script>, so the Next.js payload that repeats the page
   // content is not double-counted.
+  // Fix 6 (2026-12-12): core engagements on /services, the rest on /services/other-engagements; together sixteen.
   const services = await bodyText(request, "/services");
-  const listed =
-    (services.match(/Start a conversation about this engagement/g) ?? []).length +
-    (services.match(/See the full Standing Watch ladder/g) ?? []).length;
-  expect(listed, "engagements listed on /services").toBe(16);
+  const other = await bodyText(request, "/services/other-engagements");
+  const count = (t: string) =>
+    (t.match(/Start a conversation about this engagement/g) ?? []).length +
+    (t.match(/See the full Standing Watch ladder/g) ?? []).length;
+  expect(count(services) + count(other), "engagements listed across /services and /services/other-engagements").toBe(16);
   expect(services).toMatch(/sixteen/i);
   expect(await bodyText(request, "/trust")).toMatch(/Ten of Tioga AI's sixteen engagements/);
 });
@@ -479,8 +481,8 @@ test("home uses principal-led wording: no headcount and no first-person singular
 
 test("held engagement prices are not published and the catalog agrees", async ({ request }) => {
   const held = /\$25[–-]50K|\$60[–-]120K|\$50[–-]100K|\$60[–-]150K/;
-  for (const path of ["/", "/services", "/offers.json", "/solutions/ap-automation", "/solutions/oracle", "/solutions/sap", "/solutions/governed-write-path", "/demos/governance-ledger", "/solutions/standing-watch", "/solutions/ai-governance", "/demos/standing-watch", "/samples/standing-watch-one-pager.html"]) {
+  for (const path of ["/", "/services", "/services/other-engagements", "/offers.json", "/solutions/ap-automation", "/solutions/oracle", "/solutions/sap", "/solutions/governed-write-path", "/demos/governance-ledger", "/solutions/standing-watch", "/solutions/ai-governance", "/demos/standing-watch", "/samples/standing-watch-one-pager.html"]) {
     expect(await bodyText(request, path), path).not.toMatch(held);
   }
-  expect(await bodyText(request, "/services")).toMatch(/Scoped on request/);
+  expect(await bodyText(request, "/services/other-engagements")).toMatch(/Scoped on request/);
 });

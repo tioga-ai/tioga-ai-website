@@ -64,7 +64,7 @@ test("standing-watch landing page cites its third-party stats with dated source 
 });
 
 test("Standing Watch pages no longer claim to govern the aggregate or consume undemonstrated connectors", async ({ page }) => {
-  for (const route of ["/solutions/standing-watch", "/services", "/lp/standing-watch"]) {
+  for (const route of ["/solutions/standing-watch", "/services", "/services/other-engagements", "/lp/standing-watch"]) {
     await page.goto(route);
     const body = await page.locator("body").innerText();
     expect(body, route).not.toMatch(/governs the aggregate|neutral layer that governs|no vendor platform currently ships/i);
