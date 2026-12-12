@@ -290,7 +290,7 @@ export default function HomePage() {
  },
  {
  name: "AI Governance Readiness Assessment",
- valueProp: "Get audit-ready before regulators or customers ask",
+ valueProp: "Get your decision record ready before regulators or customers ask",
  desc: "3–4 weeks. NIST AI RMF, ISO 42001, EU AI Act, and US state law gap analysis with a prioritized remediation roadmap. Sample executive summary included.",
  investment: "$20–35K",
  ctaLabel: "Check my readiness",
@@ -423,7 +423,7 @@ export default function HomePage() {
  {
  step: "01", title: "Discovery Sprint", href: "/discovery-sprint", duration: "5 days · $5,000 flat",
  desc: "We map your systems, identify the highest-ROI AI opportunities and define a clear scope with your team. You get a working prototype and a detailed delivery plan — before any large commitment.",
- detail: "System audit · Use-case prioritization · Prototype · Delivery plan"
+ detail: "System review · Use-case prioritization · Prototype · Delivery plan"
  },
  {
  step: "02", title: "Pilot Build", duration: "4–8 weeks · scope-dependent",

@@ -57,7 +57,7 @@ export default function AboutPage() {
             I&apos;m the founder of Tioga AI. I spent decades on the
             operating side of enterprise systems — Oracle EBS, SAP, finance,
             HR, procurement, and the governance and compliance work that keeps
-            all of it audit-ready. Not consulting from the outside: running it.
+            all of it ready for review. Not consulting from the outside: running it.
             That operating experience includes UKG Pro on the payroll and
             workforce side, and Workday Adaptive Planning — formerly Adaptive
             Insights, spanning both the pre- and post-Workday-acquisition
@@ -73,7 +73,7 @@ export default function AboutPage() {
             AI that looks impressive and AI that survives contact with a real
             enterprise system — is exactly where I&apos;ve spent my career.
             Before founding Tioga AI, I managed the governance work that
-            keeps ERP, HR, and CRM systems audit-ready across four sister
+            keeps ERP, HR, and CRM systems ready for review across four sister
             companies — not AI-specific compliance theory, the actual
             operating discipline this practice is built on.
           </p>

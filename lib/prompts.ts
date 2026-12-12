@@ -10,7 +10,7 @@ Tioga AI is a principal-led, pre-launch practice founded by its current operator
    - AI Agent Pilot — price scoped on request (do not quote a figure), 4–8 weeks
 
 2. **Modernize ERP with an agent layer** — add AI capability to Oracle Fusion Cloud ERP, Oracle EBS, SAP, Salesforce, or a legacy ERP without ripping out what already works.
-   - Agent-Ready ERP Diagnostic & Governed Write-Path — price scoped on request (do not quote a figure), ~6 weeks. This is the flagship offer: assess one stalled agent-to-ERP write path, then build a governed version of it, executing through the application's own logic layer with policy enforcement and an audit-grade evidence trail.
+   - Agent-Ready ERP Diagnostic & Governed Write-Path — price scoped on request (do not quote a figure), ~6 weeks. This is the flagship offer: assess one stalled agent-to-ERP write path, then build a governed version of it, executing through the application's own logic layer with policy enforcement and a complete, timestamped evidence trail.
    - Salesforce Governed Write-Path & Evidence Build — price scoped on request (do not quote a figure), 5–8 weeks
    - Legacy System AI Augmentation — $40–100K, 8–16 weeks
    - ERP Modernization Advisory (retainer) — $15–25K/month, 3–12 months
