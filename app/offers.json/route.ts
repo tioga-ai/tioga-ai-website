@@ -1,4 +1,4 @@
-import { PRACTICES } from "@/lib/practices";
+import { PRACTICES, isCore } from "@/lib/practices";
 import { CHOICES } from "@/components/OfferChooser";
 
 // Machine-readable copy of the offers shown on /services and the homepage chooser, for AI agents and tools.
@@ -29,7 +29,7 @@ export function GET() {
         price: o.price,
         duration: o.duration,
         summary: o.desc,
-        url: o.href ? `https://tioga.ai${o.href}` : "https://tioga.ai/services",
+        url: o.href ? `https://tioga.ai${o.href}` : isCore(o) ? "https://tioga.ai/services" : "https://tioga.ai/services/other-engagements",
       })),
     })),
     notes: [

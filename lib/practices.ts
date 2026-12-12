@@ -1,4 +1,4 @@
-// Priced-engagement catalog shown on /services and published as JSON at /offers.json.
+// Priced-engagement catalog: core engagements on /services, the rest on /services/other-engagements; published as JSON at /offers.json.
 // One source: edit here and both update. Extracted from app/services/page.tsx 2026-10-17 (no content change).
 
 export interface Offer {
@@ -9,6 +9,9 @@ export interface Offer {
   href?: string;
   ctaLabel?: string;
   buyer?: string;
+  // One-line flag per engagement. core: true = shown on /services; omitted/false = shown on /services/other-engagements.
+  // Sukir can flip any engagement by adding or removing this one line.
+  core?: boolean;
 }
 
 export interface Practice {
@@ -27,6 +30,7 @@ export const PRACTICES: Practice[] = [
     offers: [
       {
         name: "AI Operations Assessment",
+        core: true,
         desc: "Map manual workflows across finance, HR, procurement, and operations. Rank automation opportunities by ROI and feasibility. Concrete plan in your hands.",
         price: "$10–15K",
         duration: "2–3 weeks",
@@ -85,6 +89,7 @@ export const PRACTICES: Practice[] = [
     offers: [
       {
         name: "AI Governance Readiness Assessment",
+        core: true,
         desc: "NIST AI RMF, ISO 42001, EU AI Act, and US state law gap analysis with a prioritized remediation roadmap and sample executive summary.",
         price: "$20–35K",
         duration: "3–4 weeks",
@@ -139,6 +144,7 @@ export const PRACTICES: Practice[] = [
       },
       {
         name: "Standing Watch Assessment",
+        core: true,
         desc: "Reconciles the agent inventory you already have — from your control plane, platform exports, or a manual list; Tioga does not compete with discovery tooling — and adds what those tools don't: a qualification register and autonomy-tier map, a cross-vendor spend arbitration baseline, a first behavioral probe run across two or more systems, and a seeded findings ledger you keep.",
         price: "$15–35K",
         duration: "3–4 weeks",
@@ -167,3 +173,5 @@ export const PRACTICES: Practice[] = [
     ],
   },
 ];
+
+export const isCore = (o: Offer): boolean => o.core === true;
