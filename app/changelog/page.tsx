@@ -158,7 +158,7 @@ const ENTRIES: Entry[] = [
     date: "2026-08-21",
     kind: "Feature",
     title: "Joule Capability Gate Map: a second real worked gate, sourced from SAP Concur's public FAQ",
-    body: "Extended the existing demo with a Concur expense-management gate example (9 write-capable capabilities: create/edit/submit/recall expense report, attendees, itemizations, allocations), sourced from SAP Concur's own public Joule FAQ rather than S/4HANA's Transactional Capabilities pages, with independent adversarial review re-fetching primary sources from scratch. Leads with a population gate — \"Joule is only available for end users,\" no delegate/proxy access, despite expense delegation being standard mid-market practice — a different shape of gate than manufacturing's batch-cap pattern. Total tracked write-capable count updates 46 → 55.",
+    body: "Extended the existing demo with a Concur expense-management gate example (9 write-capable capabilities: create/edit/submit/recall expense report, attendees, itemizations, allocations), sourced from SAP Concur's own public Joule FAQ rather than S/4HANA's Transactional Capabilities pages, with separate adversarial review (second model, fresh source fetch) re-fetching primary sources from scratch. Leads with a population gate — \"Joule is only available for end users,\" no delegate/proxy access, despite expense delegation being standard mid-market practice — a different shape of gate than manufacturing's batch-cap pattern. Total tracked write-capable count updates 46 → 55.",
   },
   {
     date: "2026-08-21",

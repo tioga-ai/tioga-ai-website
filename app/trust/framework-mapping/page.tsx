@@ -63,7 +63,7 @@ export default function FrameworkMappingPage() {
         <p className="text-lg text-[var(--text-muted)] leading-relaxed max-w-2xl mb-6">
           NIST AI RMF is a voluntary US risk-management framework organized
           around four functions. ISO 42001 is an international, certifiable
-          AI management system standard whose clauses and controls map onto the same functions, expressed as auditable controls. The EU AI Act is neither
+          AI management system standard whose clauses and controls map onto the same functions, expressed as traceable controls. The EU AI Act is neither
           voluntary nor a framework — it&apos;s binding law for organizations
           with EU exposure, and its obligations for high-risk systems land on
           the same four functions from the other direction: as legal

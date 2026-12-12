@@ -4,7 +4,7 @@ import ArticlePage, { type ArticleContent } from "@/components/ArticlePage";
 export const metadata: Metadata = {
   title: "NIST AI RMF vs. ISO 42001 vs. EU AI Act: One Mapping, Not Three Checklists",
   description:
-    "How the same underlying control — an audit-grade decision log — can supply mapped evidence for NIST AI RMF, ISO 42001, and EU AI Act requirements at once, subject to applicability and review, instead of three separate compliance projects.",
+    "How the same underlying control — a complete, timestamped decision log — can supply mapped evidence for NIST AI RMF, ISO 42001, and EU AI Act requirements at once, subject to applicability and review, instead of three separate compliance projects.",
   alternates: { canonical: "/articles/framework-mapping-not-three-checklists" },
   openGraph: {
     images: ["/opengraph-image"],

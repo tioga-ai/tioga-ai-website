@@ -34,7 +34,7 @@ const FRAMEWORKS = [
   {
     name: "ISO 42001",
     tag: "International standard",
-    body: "The AI management system standard for organizations that need certification-ready documentation, not just internal policy — audit trail structured for a third-party assessor.",
+    body: "The AI management system standard for organizations that need documentation your reviewers can use, not just internal policy — an evidence trail structured for a third-party assessor.",
     offer: "ISO 42001 Implementation Sprint",
     price: "$50–120K",
     href: "/trust/framework-mapping",
@@ -170,7 +170,7 @@ export default function TrustPage() {
 
         {/* Compliance & certification status */}
         <div className="mb-16">
-          <h2 className="text-xl font-bold mb-2" style={{ color: "var(--text)" }}>Compliance &amp; certification status</h2>
+          <h2 className="text-xl font-bold mb-2" style={{ color: "var(--text)" }}>Compliance status: what we do and do not hold</h2>
           <p className="text-[var(--text-muted)] text-sm leading-relaxed max-w-2xl mb-4">
             The three frameworks above are engagements Tioga AI builds for clients —
             not certifications Tioga AI itself currently holds. Said plainly,
