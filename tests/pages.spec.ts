@@ -612,6 +612,10 @@ test("founder fields are empty, so /about shows no name, history or LinkedIn lin
   await page.goto("/about");
   await expect(page.locator('main a[href*="linkedin"]')).toHaveCount(0);
   await expect(page.locator("main")).toContainText("Principal-led");
+  // Founder history is on hold: a neutral placeholder shows, and no first-person history remains.
+  await expect(page.getByTestId("founder-bio-placeholder")).toContainText("being finalised");
+  const aboutText = await page.locator("main").innerText();
+  expect(aboutText).not.toMatch(/I'm the founder|I spent decades|Before founding Tioga AI|UKG Pro|Workday Adaptive/);
 });
 
 test("primary nav does not overflow the viewport at 768, 800, 1024 and 1280 px", async ({ page }) => {

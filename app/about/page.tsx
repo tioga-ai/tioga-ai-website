@@ -75,30 +75,16 @@ export default function AboutPage() {
         ) : null}
 
         <div className="space-y-5 text-lg text-[var(--text-muted)] leading-relaxed max-w-2xl mb-14">
-          <p>
-            I&apos;m the founder of Tioga AI. I spent decades on the
-            operating side of enterprise systems — Oracle EBS, SAP, finance,
-            HR, procurement, and the governance and compliance work that keeps
-            all of it ready for review. Not consulting from the outside: running it.
-            That operating experience includes UKG Pro on the payroll and
-            workforce side, and Workday Adaptive Planning — formerly Adaptive
-            Insights, spanning both the pre- and post-Workday-acquisition
-            generations of the product — on the FP&A side, in each case
-            across configuration, implementation, and ongoing operation, not
-            a vendor-partner or advisory role.
-          </p>
-          <p>
-            That&apos;s the terrain I&apos;m building AI agents on now. Most AI
-            vendors can demo a chatbot; few have ever had to reconcile a
-            general ledger, navigate an ERP&apos;s custom auth layer, or sit
-            in a compliance review. Tioga AI exists because that gap — between
-            AI that looks impressive and AI that survives contact with a real
-            enterprise system — is exactly where I&apos;ve spent my career.
-            Before founding Tioga AI, I managed the governance work that
-            keeps ERP, HR, and CRM systems ready for review across four sister
-            companies — not AI-specific compliance theory, the actual
-            operating discipline this practice is built on.
-          </p>
+          <div
+            data-testid="founder-bio-placeholder"
+            className="p-5 rounded-2xl"
+            style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}
+          >
+            <p className="text-sm font-semibold mb-1" style={{ color: "var(--text)" }}>Founder bio</p>
+            <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+              The founder bio is being finalised and will be published here.
+            </p>
+          </div>
           <p>
             Tioga AI is a principal-led practice: the person who scopes your
             engagement is the person who does the engineering and prepares
