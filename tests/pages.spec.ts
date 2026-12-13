@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import { OFFER, SCOPING, RETEST, SYNTHETIC_NOTICE, WHAT_THIS_IS_NOT } from "../lib/offer-config";
 import { FEATURED_DEMOS } from "../lib/featured-demos";
 import { FOUNDER } from "../lib/site-config";
-import { PRACTICES, isCore } from "../lib/practices";
+import { PRACTICES } from "../lib/practices";
 
 // Structural checks only — no AI calls, no cost, runs on every push/PR.
 // Catches broken pages, broken nav, and the "every page has the same
@@ -20,7 +20,7 @@ const PAGES = [
   { path: "/mcp", title: "MCP Integrations — Tioga AI" },
   { path: "/mcp/vs-custom-integration", title: "MCP vs. Custom Integration — Tioga AI" },
   { path: "/mcp/vs-rpa", title: "MCP vs. RPA — Tioga AI" },
-  { path: "/demos", title: "Live AI Demos — Tioga AI" },
+  { path: "/demos", title: "Demos — Tioga AI" },
   { path: "/demos/governance-ledger", title: "Governance Ledger Demo — Tioga AI" },
   { path: "/demos/ap-exception-workflow", title: "Governed AP Exception Workflow Demo — Tioga AI" },
   { path: "/demos/quickbooks-bill-approval", title: "Governed QuickBooks Bill Approval Demo — Tioga AI" },
@@ -280,18 +280,15 @@ test("trust page security claims match the real response headers", async ({ requ
 test("quoted offer counts match the engagements listed on /services/other-engagements", async ({ request }) => {
   // bodyText strips <script>, so the Next.js payload that repeats the page
   // content is not double-counted.
-  // Relaunch 2026-12-12: /services shows three rungs only; the catalogue (sixteen in lib/practices.ts, core flag
-  // unchanged) is no longer listed there. /services/other-engagements lists the non-core engagements.
+  // Relaunch 2026-12-12: /services shows three rungs, not engagement cards; the noindex /services/other-engagements
+  // lists all sixteen engagements in lib/practices.ts, so none is unlisted.
   const all = PRACTICES.flatMap((p) => p.offers);
   expect(all.length, "engagements in lib/practices.ts").toBe(16);
-  const nonCore = all.filter((o) => !isCore(o)).length;
-  const other = await bodyText(request, "/services/other-engagements");
   const count = (t: string) =>
     (t.match(/Start a conversation about this engagement/g) ?? []).length +
     (t.match(/See the full Standing Watch ladder/g) ?? []).length;
-  expect(count(other), "engagements listed on /services/other-engagements").toBe(nonCore);
-  const services = await bodyText(request, "/services");
-  expect(count(services), "engagement cards on /services").toBe(0);
+  expect(count(await bodyText(request, "/services/other-engagements")), "engagements listed on /services/other-engagements").toBe(16);
+  expect(count(await bodyText(request, "/services")), "engagement cards on /services").toBe(0);
   expect(await bodyText(request, "/trust")).toMatch(/Ten of Tioga AI's sixteen engagements/);
 });
 
@@ -614,4 +611,17 @@ test("founder fields are empty, so /about shows no name, history or LinkedIn lin
   await page.goto("/about");
   await expect(page.locator('main a[href*="linkedin"]')).toHaveCount(0);
   await expect(page.locator("main")).toContainText("Principal-led");
+});
+
+test("primary nav does not overflow the viewport at 768, 800, 1024 and 1280 px", async ({ page }) => {
+  for (const width of [768, 800, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/");
+    const { docW, vw, navScroll, navClient } = await page.evaluate(() => {
+      const nav = document.querySelector("nav[aria-label='Primary']") as HTMLElement;
+      return { docW: document.documentElement.scrollWidth, vw: window.innerWidth, navScroll: nav.scrollWidth, navClient: nav.clientWidth };
+    });
+    expect(docW, `document width at ${width}px`).toBeLessThanOrEqual(vw);
+    expect(navScroll, `nav content width at ${width}px`).toBeLessThanOrEqual(navClient);
+  }
 });
