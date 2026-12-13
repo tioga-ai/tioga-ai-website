@@ -12,9 +12,9 @@ test.beforeEach(async ({ page }) => {
   );
 });
 
-// Relaunch 2026-12-12: /services shows three rungs (not engagement cards); the engagement cards live on
-// /services/other-engagements (13 non-core).
-for (const [path, expected] of [["/services/other-engagements", 13]] as const) {
+// Relaunch 2026-12-12: /services shows three rungs (not engagement cards); all sixteen engagement cards live on
+// /services/other-engagements.
+for (const [path, expected] of [["/services/other-engagements", 16]] as const) {
   test(`every service card on ${path} shows the six fields in order`, async ({ page }) => {
     await page.goto(path);
     const cards = page.getByTestId("service-card-fields");
