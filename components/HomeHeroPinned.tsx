@@ -88,13 +88,10 @@ export default function HomeHeroPinned() {
       <section className="pt-36 pb-12 px-6 max-w-5xl mx-auto text-center md:text-left relative z-0 overflow-hidden">
         <StaticGlow />
         <h1 ref={headlineRef} className="text-5xl lg:text-7xl font-extrabold leading-[1.05] mb-6 tracking-tight text-balance hero-h1-guard" style={{ color: "var(--text)" }}>
-          AI agents, built and governed in your real systems.
+          Know what your AI agents can touch, and what they did.
         </h1>
         <p className="text-lg text-[var(--text-muted)] max-w-2xl mx-auto md:mx-0 mb-3 leading-relaxed">
-          Agentic automation for the systems your business runs on. ERP like
-          SAP and Oracle, CRM like Salesforce, data platforms like Snowflake,
-          or QuickBooks for the SMB stack. Every integration gets the right
-          connection, clear controls, and evidence of what it did.
+          Tioga AI builds agents in your real systems (ERP like SAP and Oracle, CRM like Salesforce, data platforms like Snowflake, or QuickBooks for the SMB stack) and sets the limits and the activity record up from day one.
         </p>
         <p className="text-sm text-[var(--text-muted)] max-w-xl mx-auto md:mx-0 mb-8">
           Five-day discovery sprint, $5,000 flat — scoped to your workflow, credited toward what comes next.

@@ -1,4 +1,4 @@
-// Marble (World Labs) World-Generation Audit — grounded in a REAL trial run,
+// Marble (World Labs) World-Generation Test — grounded in a REAL trial run,
 // not a simulated/composite scenario like the other demos in this folder.
 // Full methodology + raw outputs: ~/MarbleTrial/ (marble_trial.py, measure.html,
 // runs/20260821T222610Z/). See the local Claude memory store/
@@ -63,7 +63,7 @@ export const METRIC_SCALE_RESULT = {
   caveat: "Single-image generation with the camera at an angle to the wall — some scale error is expected. 19% is large enough to matter for any dimensional-accuracy claim and should be caveated, or re-tested with a precise reference and/or multi-image input, before being cited in client-facing material.",
 };
 
-// ── Same audit, second vendor (added 2026-09-28). The same provenance method,
+// ── Same test, second vendor (added 2026-09-28). The same provenance method,
 // re-implemented for MP4 in ~/CosmosTrial/cosmos_trial.py, run on 3 Cosmos
 // outputs NVIDIA itself publishes in its GitHub repos
 // (nvidia-cosmos/cosmos-predict2.5, nvidia-cosmos/cosmos-predict2). Terms are

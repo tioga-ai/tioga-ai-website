@@ -63,7 +63,7 @@ export default function FrameworkMappingPage() {
         <p className="text-lg text-[var(--text-muted)] leading-relaxed max-w-2xl mb-6">
           NIST AI RMF is a voluntary US risk-management framework organized
           around four functions. ISO 42001 is an international, certifiable
-          AI management system standard whose clauses and controls map onto the same functions, expressed as auditable controls. The EU AI Act is neither
+          AI management system standard whose clauses and controls map onto the same functions, expressed as traceable controls. The EU AI Act is neither
           voluntary nor a framework — it&apos;s binding law for organizations
           with EU exposure, and its obligations for high-risk systems land on
           the same four functions from the other direction: as legal
@@ -74,7 +74,7 @@ export default function FrameworkMappingPage() {
           certification, a control-by-control audit mapping, or legal advice
           — Tioga AI is not yet ISO 42001 certified, and the EU AI Act
           obligations shown below apply only to systems that fall into the
-          Act&apos;s high-risk tier. It shows where the architecture behind my
+          Act&apos;s high-risk tier. It shows where the architecture behind Tioga AI&apos;s
           governance ledger already reflects what these three demand, and
           where a formal engagement would close the remaining gap.
         </p>

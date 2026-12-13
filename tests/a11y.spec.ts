@@ -46,6 +46,9 @@ async function scan(page: Page) {
 
 const PAGES = [
   "/",
+  "/pre-release-write-test",
+  "/sample-decision-record",
+  "/for-implementation-partners",
   "/services",
   "/about",
   "/contact",
@@ -67,11 +70,10 @@ for (const path of PAGES) {
   });
 }
 
-test("axe: chat widget open", async ({ page }) => {
+// The chat widget was removed from the layout on 2026-12-12 (relaunch); the component stays in the repo, unmounted.
+test("no chat widget is mounted on any page", async ({ page }) => {
   await page.goto("/services", { waitUntil: "load" });
-  await page.getByRole("button", { name: "Open chat" }).click();
-  await expect(page.getByRole("dialog", { name: "Tioga AI Assistant chat" })).toBeVisible();
-  await scan(page);
+  await expect(page.getByRole("button", { name: "Open chat" })).toHaveCount(0);
 });
 
 test("axe: EU AI Act calculator with a selection and a result", async ({ page }) => {

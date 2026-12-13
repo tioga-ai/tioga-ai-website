@@ -934,9 +934,9 @@ const COMPOSED_EVIDENCE: FeaturedDemo = {
 };
 
 const MARBLE_WORLD_AUDIT: FeaturedDemo = {
-  href: "/demos/marble-world-audit",
-  title: "Marble World-Generation Audit",
-  desc: "A vendor claims their AI-generated 3D world is commercially usable and dimensionally accurate. I ran the actual trial — real generations, a byte-level provenance scan, a real physical measurement — and found a real 19% scale error. Then I ran the same audit on NVIDIA Cosmos.",
+  href: "/demos/marble-world-test",
+  title: "Marble World-Generation Test",
+  desc: "A vendor claims their AI-generated 3D world is commercially usable and dimensionally accurate. I ran the actual trial — real generations, a byte-level provenance scan, a real physical measurement — and found a real 19% scale error. Then I ran the same test on NVIDIA Cosmos.",
   cta: "Try it live →",
   evidenceTier: "internal-operational-excerpt",
   icon: (
@@ -1050,7 +1050,7 @@ const DEMO_STILLS: Record<string, string> = {
   "/demos/agent-autonomy-mapper": "Agent Autonomy Mapper",
   "/demos/joule-capability-gate-map": "Joule Capability Gate Map",
   "/demos/composed-evidence": "Composed Evidence",
-  "/demos/marble-world-audit": "Marble World Audit",
+  "/demos/marble-world-test": "Marble World Test",
   "/demos/context-window-data-minimization": "Context Window Data Minimization",
   "/demos/timecard-exception-shadow-mode": "Timecard Exception Shadow Mode",
   "/demos/headcount-forecast-draft-provenance": "Headcount Forecast Draft Provenance",

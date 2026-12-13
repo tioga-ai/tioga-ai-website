@@ -3,18 +3,18 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Live AI Demos",
   description:
-    "Try Tioga AI's live, interactive demos — document classification, email triage, invoice parsing, MCP enterprise integrations, and more, powered by Claude.",
+    "Four interactive demos of what a write-capable agent can reach and what stops it. Each states whether it uses synthetic data or recorded data from Tioga's own estate.",
   alternates: { canonical: "/demos" },
   openGraph: {
     images: ["/opengraph-image"],
     title: "Live AI Demos — Tioga AI",
     description:
-      "Try my live, interactive AI demos — powered by Claude, not staged screenshots.",
+      "Four interactive demos of what a write-capable agent can reach and what stops it.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Live AI Demos — Tioga AI",
-    description: "Try my live, interactive AI demos — powered by Claude, not staged screenshots.",
+    description: "Four interactive demos of what a write-capable agent can reach and what stops it.",
     images: ["/opengraph-image"],
   },
 };

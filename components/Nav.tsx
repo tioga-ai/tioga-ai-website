@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
+import { OFFER, SAMPLE_RECORD_PATH, PARTNER_PATH } from "@/lib/offer-config";
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -38,11 +39,14 @@ export default function Nav() {
   // CFO/CIO buyer won't recognize from a nav bar and were already duplicated
   // in the footer; Process is homepage content, reachable via the #process
   // anchor. Solutions/Services/Live Demos kept as the core buyer funnel.
+  // Relaunch 2026-12-12: nav follows the one lead offer. Solutions and Proof stay reachable by URL and
+  // from the footer; demos link to the four featured ones only (lib/featured-demos.ts).
   const links = [
-    { href: "/solutions", label: "Solutions" },
+    { href: OFFER.slug, label: "Write Test" },
+    { href: SAMPLE_RECORD_PATH, label: "Sample record" },
     { href: "/services", label: "Services" },
-    { href: "/demos", label: "Live Demos" },
-    { href: "/proof", label: "Proof" },
+    { href: "/demos", label: "Demos" },
+    { href: PARTNER_PATH, label: "For partners" },
     { href: "/about", label: "About" },
     { href: "/contact", label: "Contact" },
   ];
@@ -78,7 +82,7 @@ export default function Nav() {
         </Link>
 
         {/* Desktop links */}
-        <div className="hidden md:flex items-center gap-8 text-base text-[var(--text-muted)] font-semibold">
+        <div className="hidden lg:flex items-center gap-6 text-base text-[var(--text-muted)] font-semibold">
           {links.map((l) => (
             <Link
               key={l.href}
@@ -96,7 +100,7 @@ export default function Nav() {
         <div className="flex items-center gap-3">
           <Link
             href="/contact"
-            className="hidden md:inline-flex px-5 py-2.5 rounded-lg text-base font-medium text-white transition-all hover:opacity-90"
+            className="hidden lg:inline-flex px-5 py-2.5 rounded-lg text-base font-medium text-white transition-all hover:opacity-90"
             style={{ background: "var(--accent-dark)" }}
           >
             Get Started
@@ -106,7 +110,7 @@ export default function Nav() {
           <button
             ref={toggleRef}
             onClick={() => setMenuOpen(!menuOpen)}
-            className="md:hidden flex flex-col gap-1.5 p-2 rounded-lg transition-colors hover:bg-black/5"
+            className="lg:hidden flex flex-col gap-1.5 p-2 rounded-lg transition-colors hover:bg-black/5"
             aria-label="Toggle menu"
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-menu"
@@ -130,10 +134,10 @@ export default function Nav() {
       {/* Mobile dropdown */}
       <div
         id="mobile-nav-menu"
-        className="fixed top-[65px] left-0 right-0 z-40 md:hidden transition-all duration-200 overflow-hidden"
+        className="fixed top-[65px] left-0 right-0 z-40 lg:hidden transition-all duration-200 overflow-hidden"
         aria-hidden={!menuOpen}
         style={{
-          maxHeight: menuOpen ? "400px" : "0px",
+          maxHeight: menuOpen ? "520px" : "0px",
           background: "rgba(245,243,239,0.98)",
           borderBottom: menuOpen ? "1px solid var(--border)" : "none",
           backdropFilter: "blur(16px)",

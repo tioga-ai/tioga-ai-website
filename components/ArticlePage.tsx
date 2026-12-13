@@ -1,5 +1,6 @@
 import Link from "next/link";
 import TrackedCTA from "@/components/TrackedCTA";
+import { FOUNDER } from "@/lib/site-config";
 
 interface Section {
   heading: string;
@@ -31,10 +32,10 @@ export default function ArticlePage({ content }: { content: ArticleContent }) {
     "@type": "Article",
     headline: content.title,
     datePublished: content.date,
-    author: {
-      "@type": "Organization",
-      name: "Tioga AI",
-    },
+    // Byline stays the organisation until FOUNDER.name is filled in lib/site-config.ts (prior-employer check pending).
+    author: FOUNDER.name
+      ? { "@type": "Person", name: FOUNDER.name, ...(FOUNDER.linkedinUrl ? { sameAs: [FOUNDER.linkedinUrl] } : {}) }
+      : { "@type": "Organization", name: "Tioga AI" },
     publisher: {
       "@type": "Organization",
       name: "Tioga AI",
@@ -69,7 +70,7 @@ export default function ArticlePage({ content }: { content: ArticleContent }) {
         <h1 className="text-3xl md:text-4xl font-bold mb-4 leading-tight" style={{ color: "var(--text)" }}>{content.title}</h1>
         <p className="text-lg text-[var(--text-muted)] leading-relaxed mb-2">{content.dek}</p>
         <p className="text-sm text-slate-500 mb-4">
-          Published{" "}
+          {FOUNDER.name ? <>By {FOUNDER.name} · </> : null}Published{" "}
           <time dateTime={content.date}>
             {new Date(content.date + "T00:00:00Z").toLocaleDateString("en-US", {
               year: "numeric",

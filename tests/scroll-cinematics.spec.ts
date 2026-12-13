@@ -69,12 +69,12 @@ test("mobile (390px): scroll cinematics render and scroll with zero console erro
   expect(realErrors, `console errors on / at 390px: ${realErrors.join("; ")}`).toEqual([]);
 });
 
-test("headline text survives the SplitText character reveal", async ({ page }) => {
+test("headline text renders in full (no character-level reveal any more)", async ({ page }) => {
   await page.goto("/");
   const h1 = page.getByRole("heading", { level: 1 });
   await expect(h1).toBeVisible();
   await page.waitForTimeout(1200); // let the one-time SplitText reveal finish
-  await expect(h1).toContainText("AI agents, built and governed in your real systems.");
+  await expect(h1).toContainText("Before your AI agent goes live in finance");
 });
 
 test("hero no longer pins or uses Lenis smooth scrolling (review fix 10)", async ({ page }) => {
@@ -90,26 +90,8 @@ test("hero no longer pins or uses Lenis smooth scrolling (review fix 10)", async
   await expect(page.locator("canvas")).toHaveCount(0);
 });
 
-test("/#services deep link lands on the actual Services section, with native fragment scrolling", async ({ page }) => {
-  // Regression test: the hero's pin-spacer adds ~1 viewport height to the
-  // document after the browser's native fragment-scroll-on-load already
-  // ran against the pre-pin layout, so the first shipped version of this
-  // landed on the Process section instead of Contact. Also caught a
-  // second bug once the re-scroll was added: Lenis clamps scrollTo's
-  // target against a scroll limit cached before the spacer existed,
-  // silently landing short again, until lenis.resize() was called first.
-  //
-  // Updated 2026-08-18: retargeted from #contact to #services -- the
-  // homepage's inline #contact section moved to its own /contact page
-  // (contact-page-build), so #contact no longer exists here. #services
-  // exercises the identical pinned-hero-scroll-offset bug class this test
-  // exists to guard against.
-  await page.goto("/#services");
-  await page.waitForTimeout(1200);
-  const rect = await page.evaluate(() => document.getElementById("services")?.getBoundingClientRect().top);
-  expect(rect, "distance from viewport top to #services after landing").toBeLessThan(150);
-  await expect(page.locator("#services").getByRole("heading", { name: "Fuller engagements, scoped up front" })).toBeVisible();
-});
+// The "/#services deep link" test was removed 2026-12-12: the relaunch home page has no #services section, and the
+// pinned hero it guarded (pin-spacer offset bug) is gone. "hero no longer pins" above still guards the pin.
 
 test("prefers-reduced-motion: normal scrolling document, headline revealed", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -132,5 +114,5 @@ test("prefers-reduced-motion: normal scrolling document, headline revealed", asy
   expect(after).toBeGreaterThan(before);
 
   const h1 = page.getByRole("heading", { level: 1 });
-  await expect(h1).toContainText("AI agents, built and governed in your real systems.");
+  await expect(h1).toContainText("Before your AI agent goes live in finance");
 });

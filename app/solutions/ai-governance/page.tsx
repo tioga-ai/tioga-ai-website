@@ -46,9 +46,9 @@ const content: SolutionContent = {
         "See the NIST / ISO 42001 / EU AI Act framework-mapping page — a real conceptual alignment across all three, not three logos next to each other.",
     },
     {
-      label: "Operator experience with audit-readiness",
+      label: "Operator experience with evidence-trail readiness",
       detail:
-        "Before founding Tioga AI, the founder managed the governance work that keeps ERP, HR, and CRM systems audit-ready across four sister companies — not just AI-specific compliance theory.",
+        "Before founding Tioga AI, the founder managed the governance work that keeps ERP, HR, and CRM systems ready for review across four sister companies — not just AI-specific compliance theory.",
     },
   ],
   offers: [
@@ -80,13 +80,13 @@ const content: SolutionContent = {
       name: "ISO 42001 Implementation Sprint",
       price: "$50–120K",
       duration: "3–6 months",
-      desc: "Structured implementation of an AI management system aligned to ISO 42001, from readiness assessment to certification-ready documentation.",
+      desc: "Structured implementation of an AI management system aligned to ISO 42001, from readiness assessment to documentation your reviewers can use.",
     },
     {
       name: "EU AI Act Conformity Program",
       price: "$75–200K",
       duration: "4–8 months",
-      desc: "Full conformity documentation, technical files, and governance controls for organizations subject to the EU AI Act, structured for audit readiness.",
+      desc: "Full conformity documentation, technical files, and governance controls for organizations subject to the EU AI Act, structured so your reviewers can trace the evidence.",
     },
     {
       name: "Fractional AI Governance Officer",

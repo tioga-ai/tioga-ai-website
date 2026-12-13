@@ -1,3 +1,4 @@
+import { OFFER, SCOPING } from "@/lib/offer-config";
 // Free, rules-based self-check on ONE agent-to-ERP/CRM write path. Every
 // question is a control point on the write itself (credential, path,
 // attribution, policy, approval, verification, rollback, evidence, owner,
@@ -165,8 +166,9 @@ export interface ExposureResult {
 }
 
 const ROUTES: Record<RouteId, Omit<Route, "reason">> = {
-  "fit-check": { id: "fit-check", name: "AI Fit Check", price: "$1,500 · one day", href: "/ai-fit-check" },
-  sprint: { id: "sprint", name: "Discovery Sprint", price: "$5,000 · five days", href: "/discovery-sprint" },
+  // Relaunch 2026-12-12: the Fit Check is now the Scoping Session and the Sprint is the Pre-Release Write Test (ids kept so scoring logic is unchanged).
+  "fit-check": { id: "fit-check", name: SCOPING.name, price: `${SCOPING.price} · half a day`, href: SCOPING.slug },
+  sprint: { id: "sprint", name: OFFER.name, price: `${OFFER.price} · ${OFFER.termBusinessDays} business days`, href: OFFER.slug },
   "standing-watch": {
     id: "standing-watch",
     name: "Standing Watch Assessment",
@@ -211,19 +213,19 @@ export function scoreExposure(answers: Record<string, Answer | undefined>): Expo
     route = {
       ...ROUTES.sprint,
       reason:
-        "Several core write-path controls are known to be missing, so there is enough to scope. A five-day Sprint builds a working, governed version of one write path on a read-only sandbox or scoped sample data, plus a delivery plan.",
+        "Several core write-path controls are known to be missing, so there is enough to scope. A write test tries to make one agent post what it should not, in your own configuration and test environment, and gives you a decision record.",
     };
   } else if (unconfirmed >= 4) {
     route = {
       ...ROUTES["fit-check"],
       reason:
-        "Too many of these controls are unconfirmed to say where the write path stands. A one-day, written go / no-go call is the cheapest way to find out before committing more.",
+        "Too many of these controls are unconfirmed to say where the write path stands. A half-day remote session with no system access ranks the workflows by write exposure and gives a one-page written result, the cheapest way to find out before committing more.",
     };
   } else if (exposed >= 1) {
     route = {
       ...ROUTES.sprint,
       reason:
-        "You know what is missing and have a bounded workflow. A five-day Sprint builds a working, governed version of one write path on a read-only sandbox or scoped sample data, plus a delivery plan.",
+        "You know what is missing and have a bounded workflow. A write test tries to make one agent post what it should not, in your own configuration and test environment, and gives you a decision record.",
     };
   } else {
     route = {

@@ -1,21 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FOUNDER } from "@/lib/site-config";
+import { OFFER, SCOPING } from "@/lib/offer-config";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Tioga AI is built by its founder — decades in enterprise systems and governance, now building AI agents on the same terrain, with compliance built in from day one.",
+    "Tioga AI is a principal-led practice: the person who scopes a test is the person who runs it and writes the decision record. Decades in enterprise systems and governance.",
   alternates: { canonical: "/about" },
   openGraph: {
     images: ["/opengraph-image"],
     title: "About — Tioga AI",
     description:
-      "Decades in enterprise systems and governance, now building AI agents on the same terrain.",
+      "A principal-led practice. Decades in enterprise systems and governance.",
   },
   twitter: {
     card: "summary_large_image",
     title: "About — Tioga AI",
-    description: "Decades in enterprise systems and governance, now building AI agents on the same terrain.",
+    description: "A principal-led practice. Decades in enterprise systems and governance.",
     images: ["/opengraph-image"],
   },
 };
@@ -52,31 +54,37 @@ export default function AboutPage() {
           <span style={{ color: "var(--accent)" }}>Run against real systems.</span>
         </h1>
 
+        {/* Name, history and link render only when filled in lib/site-config.ts (FOUNDER); all are empty
+            until the prior-employer check is done, so nothing placeholder-like shows today. */}
+        {FOUNDER.name ? (
+          <div className="mb-10 max-w-2xl">
+            <p className="text-xl font-semibold" style={{ color: "var(--text)" }}>{FOUNDER.name}</p>
+            {FOUNDER.linkedinUrl ? (
+              <a href={FOUNDER.linkedinUrl} rel="noopener noreferrer" className="text-sm underline underline-offset-2 hover:text-[var(--text)] transition-colors" style={{ color: "var(--accent)" }}>
+                LinkedIn
+              </a>
+            ) : null}
+          </div>
+        ) : null}
+        {FOUNDER.operatingHistory.length > 0 ? (
+          <ul className="list-disc pl-5 space-y-1 text-sm text-[var(--text-muted)] max-w-2xl mb-10">
+            {FOUNDER.operatingHistory.map((h) => (
+              <li key={h}>{h}</li>
+            ))}
+          </ul>
+        ) : null}
+
         <div className="space-y-5 text-lg text-[var(--text-muted)] leading-relaxed max-w-2xl mb-14">
-          <p>
-            I&apos;m the founder of Tioga AI. I spent decades on the
-            operating side of enterprise systems — Oracle EBS, SAP, finance,
-            HR, procurement, and the governance and compliance work that keeps
-            all of it audit-ready. Not consulting from the outside: running it.
-            That operating experience includes UKG Pro on the payroll and
-            workforce side, and Workday Adaptive Planning — formerly Adaptive
-            Insights, spanning both the pre- and post-Workday-acquisition
-            generations of the product — on the FP&A side, in each case
-            across configuration, implementation, and ongoing operation, not
-            a vendor-partner or advisory role.
-          </p>
-          <p>
-            That&apos;s the terrain I&apos;m building AI agents on now. Most AI
-            vendors can demo a chatbot; few have ever had to reconcile a
-            general ledger, navigate an ERP&apos;s custom auth layer, or sit
-            in a compliance review. Tioga AI exists because that gap — between
-            AI that looks impressive and AI that survives contact with a real
-            enterprise system — is exactly where I&apos;ve spent my career.
-            Before founding Tioga AI, I managed the governance work that
-            keeps ERP, HR, and CRM systems audit-ready across four sister
-            companies — not AI-specific compliance theory, the actual
-            operating discipline this practice is built on.
-          </p>
+          <div
+            data-testid="founder-bio-placeholder"
+            className="p-5 rounded-2xl"
+            style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}
+          >
+            <p className="text-sm font-semibold mb-1" style={{ color: "var(--text)" }}>Founder bio</p>
+            <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+              The founder bio is being finalised and will be published here.
+            </p>
+          </div>
           <p>
             Tioga AI is a principal-led practice: the person who scopes your
             engagement is the person who does the engineering and prepares
@@ -111,13 +119,13 @@ export default function AboutPage() {
               Contact
             </Link>
             . A{" "}
-            <Link href="/discovery-sprint" style={{ color: "var(--accent)" }} className="underline underline-offset-2 hover:text-[var(--text)] transition-colors">
-              Discovery Sprint
+            <Link href={OFFER.slug} style={{ color: "var(--accent)" }} className="underline underline-offset-2 hover:text-[var(--text)] transition-colors">
+              {OFFER.name}
             </Link>{" "}
-            is the fastest way to test how this practice actually operates on
+            is the fastest way to see how this practice actually operates on
             your own workflow — or the{" "}
-            <Link href="/ai-fit-check" style={{ color: "var(--accent)" }} className="underline underline-offset-2 hover:text-[var(--text)] transition-colors">
-              AI Fit Check
+            <Link href={SCOPING.slug} style={{ color: "var(--accent)" }} className="underline underline-offset-2 hover:text-[var(--text)] transition-colors">
+              {SCOPING.name}
             </Link>{" "}
             if you want a cheaper, lower-commitment first look.
           </p>

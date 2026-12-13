@@ -1,16 +1,26 @@
 import { test, expect } from "@playwright/test";
+import { OFFER, SCOPING, RETEST, SYNTHETIC_NOTICE, WHAT_THIS_IS_NOT } from "../lib/offer-config";
+import { FEATURED_DEMOS } from "../lib/featured-demos";
+import { FOUNDER } from "../lib/site-config";
+import { PRACTICES } from "../lib/practices";
 
 // Structural checks only — no AI calls, no cost, runs on every push/PR.
 // Catches broken pages, broken nav, and the "every page has the same
 // <title>" SEO regression found during the 2026-07-27 audit.
 
 const PAGES = [
-  { path: "/", title: "Tioga AI — AI Agents, Built and Governed in Your Real Systems" },
+  { path: "/", title: "Tioga AI — Test Your AI Agent's Write Path Before Go-Live" },
+  { path: "/pre-release-write-test", title: `${OFFER.name}: test an AI agent's write path before go-live — Tioga AI` },
+  { path: "/sample-decision-record", title: "Sample decision record (synthetic example) — Tioga AI" },
+  { path: "/for-implementation-partners", title: "For implementation partners — Tioga AI" },
+  { path: "/demos/agent-checkpoint-walk", title: "The Checkpoint Walk — Tioga AI" },
+  { path: "/demos/agent-reach-map", title: "The Reach Map — Tioga AI" },
+  { path: "/demos/automation-oversight", title: "Automation Oversight — Tioga AI" },
   { path: "/services", title: "Services — Tioga AI" },
   { path: "/mcp", title: "MCP Integrations — Tioga AI" },
   { path: "/mcp/vs-custom-integration", title: "MCP vs. Custom Integration — Tioga AI" },
   { path: "/mcp/vs-rpa", title: "MCP vs. RPA — Tioga AI" },
-  { path: "/demos", title: "Live AI Demos — Tioga AI" },
+  { path: "/demos", title: "Demos — Tioga AI" },
   { path: "/demos/governance-ledger", title: "Governance Ledger Demo — Tioga AI" },
   { path: "/demos/ap-exception-workflow", title: "Governed AP Exception Workflow Demo — Tioga AI" },
   { path: "/demos/quickbooks-bill-approval", title: "Governed QuickBooks Bill Approval Demo — Tioga AI" },
@@ -267,15 +277,18 @@ test("trust page security claims match the real response headers", async ({ requ
   }
 });
 
-test("quoted offer counts match the engagements listed on /services", async ({ request }) => {
+test("quoted offer counts match the engagements listed on /services/other-engagements", async ({ request }) => {
   // bodyText strips <script>, so the Next.js payload that repeats the page
   // content is not double-counted.
-  const services = await bodyText(request, "/services");
-  const listed =
-    (services.match(/Start a conversation about this engagement/g) ?? []).length +
-    (services.match(/See the full Standing Watch ladder/g) ?? []).length;
-  expect(listed, "engagements listed on /services").toBe(16);
-  expect(services).toMatch(/sixteen/i);
+  // Relaunch 2026-12-12: /services shows three rungs, not engagement cards; the noindex /services/other-engagements
+  // lists all sixteen engagements in lib/practices.ts, so none is unlisted.
+  const all = PRACTICES.flatMap((p) => p.offers);
+  expect(all.length, "engagements in lib/practices.ts").toBe(16);
+  const count = (t: string) =>
+    (t.match(/Start a conversation about this engagement/g) ?? []).length +
+    (t.match(/See the full Standing Watch ladder/g) ?? []).length;
+  expect(count(await bodyText(request, "/services/other-engagements")), "engagements listed on /services/other-engagements").toBe(16);
+  expect(count(await bodyText(request, "/services")), "engagement cards on /services").toBe(0);
   expect(await bodyText(request, "/trust")).toMatch(/Ten of Tioga AI's sixteen engagements/);
 });
 
@@ -384,9 +397,10 @@ test("final QA wording and consistency fixes stay in place", async ({ request })
   expect(terms).not.toMatch(/doing business as/i);
   expect(terms).toMatch(/operates the Tioga AI brand/);
 
-  // Privacy: the chat route stores nothing and the widget keeps no history outside the tab.
+  // Privacy: no chat assistant is shown, so the page must not describe a live one.
   const privacy = await bodyText(request, "/privacy");
-  expect(privacy).toMatch(/lives only in your open browser tab/);
+  expect(privacy).toMatch(/does not currently show a chat assistant/);
+  expect(privacy).not.toMatch(/lives only in your open browser tab/);
   expect(privacy).not.toMatch(/not stored after your browser session ends/);
 
   // Ledger: the one free-pool call carried a small cost, so none settle at exactly $0 —
@@ -479,8 +493,140 @@ test("home uses principal-led wording: no headcount and no first-person singular
 
 test("held engagement prices are not published and the catalog agrees", async ({ request }) => {
   const held = /\$25[–-]50K|\$60[–-]120K|\$50[–-]100K|\$60[–-]150K/;
-  for (const path of ["/", "/services", "/offers.json", "/solutions/ap-automation", "/solutions/oracle", "/solutions/sap", "/solutions/governed-write-path", "/demos/governance-ledger", "/solutions/standing-watch", "/solutions/ai-governance", "/demos/standing-watch", "/samples/standing-watch-one-pager.html"]) {
+  for (const path of ["/", "/services", "/services/other-engagements", "/offers.json", "/solutions/ap-automation", "/solutions/oracle", "/solutions/sap", "/solutions/governed-write-path", "/demos/governance-ledger", "/solutions/standing-watch", "/solutions/ai-governance", "/demos/standing-watch", "/samples/standing-watch-one-pager.html"]) {
     expect(await bodyText(request, path), path).not.toMatch(held);
   }
-  expect(await bodyText(request, "/services")).toMatch(/Scoped on request/);
+  expect(await bodyText(request, "/services/other-engagements")).toMatch(/Scoped on request/);
+});
+
+// ---------------------------------------------------------------------------
+// 2026-12-12 relaunch: one offer, new pages, redirects, chatbot out of the layout.
+// Prices and terms are read from lib/offer-config.ts, never retyped here.
+// ---------------------------------------------------------------------------
+
+const RESTRICTED = /\b(independent\w*|audit\w*|assurance|certif\w*|guarantee\w*|\w+-ready)\b/i;
+const NEW_PAGES = ["/", "/pre-release-write-test", "/sample-decision-record", "/for-implementation-partners", "/services", "/demos"];
+
+for (const path of NEW_PAGES) {
+  test(`${path}: 200, exactly one h1, no restricted words, no chat widget`, async ({ page, request }) => {
+    const res = await page.goto(path);
+    expect(res?.status()).toBe(200);
+    await expect(page.locator("h1")).toHaveCount(1);
+    const text = await bodyText(request, path);
+    const hit = text.match(RESTRICTED);
+    expect(hit, `restricted word on ${path}: ${hit?.[0]}`).toBeNull();
+    await expect(page.getByRole("button", { name: /open chat/i })).toHaveCount(0);
+    await expect(page.locator('[aria-label="Tioga AI Assistant chat"]')).toHaveCount(0);
+  });
+}
+
+test("the two old entry routes redirect with 308 to the offer page", async ({ request }) => {
+  for (const from of ["/ai-fit-check", "/discovery-sprint"]) {
+    const res = await request.get(from, { maxRedirects: 0 });
+    expect(res.status(), from).toBe(308);
+    expect(res.headers()["location"], from).toBe(OFFER.slug);
+  }
+});
+
+test("/demos?tab=... keeps working through a redirect to the full index", async ({ request }) => {
+  const res = await request.get("/demos?tab=invoice", { maxRedirects: 0 });
+  expect([307, 308]).toContain(res.status());
+  expect(res.headers()["location"]).toBe("/demos/all?tab=invoice");
+});
+
+test("home page: fixed fee, what-this-is-not block, two buttons, four demos, no vendor names", async ({ page, request }) => {
+  await page.goto("/");
+  const text = await bodyText(request, "/");
+  expect(text).toContain(OFFER.price);
+  expect(text).toContain(WHAT_THIS_IS_NOT);
+  await expect(page.getByRole("link", { name: "See the sample decision record" })).toHaveAttribute("href", "/sample-decision-record");
+  await expect(page.getByRole("link", { name: "Book a 20-minute call" })).toBeVisible();
+  for (const d of FEATURED_DEMOS) await expect(page.locator(`main a[href="${d.href}"]`)).toHaveCount(1);
+  await expect(page.locator("main img")).toHaveCount(0);
+  expect(text).not.toMatch(/\b(SAP|Oracle|Salesforce|Workday|Snowflake|QuickBooks)\b/);
+});
+
+test("offer page quotes price, term, first-buyer terms and the what-this-is-not block from the config", async ({ request }) => {
+  const text = await bodyText(request, OFFER.slug);
+  for (const must of [OFFER.price, OFFER.termNote, OFFER.readoutNote, OFFER.retestNote, OFFER.firstBuyers.price, OFFER.firstBuyers.inExchange, SCOPING.price, RETEST.price, "published terms for the first buyers", WHAT_THIS_IS_NOT]) {
+    expect(text, must).toContain(must);
+  }
+});
+
+test("sample decision record: synthetic notice at the top and in the metadata, 7 numbered sections plus what-this-is-not", async ({ page, request }) => {
+  await page.goto("/sample-decision-record");
+  await expect(page.getByRole("note")).toContainText(SYNTHETIC_NOTICE);
+  const raw = await html(request, "/sample-decision-record");
+  expect(meta(raw, "name", "description")).toContain(SYNTHETIC_NOTICE);
+  const headings = await page.locator("main h2").allTextContents();
+  expect(headings.filter((h) => /^\d\./.test(h))).toHaveLength(7);
+  expect(headings).toContain("What this is not");
+});
+
+test("partner page says findings go to both, no build sale, no account ask", async ({ request }) => {
+  const text = await bodyText(request, "/for-implementation-partners");
+  expect(text).toContain("findings delivered to you and the client together");
+  expect(text).toContain("We do not sell the build and we do not ask for the account");
+});
+
+test("services shows three rungs and one link to other engagements", async ({ page }) => {
+  await page.goto("/services");
+  await expect(page.locator("main ol > li")).toHaveCount(3);
+  await expect(page.locator('main a[href="/services/other-engagements"]')).toHaveCount(1);
+});
+
+test("nav links the offer and /demos; /demos features the four; the full index is unlinked and noindex", async ({ page, request }) => {
+  await page.goto("/");
+  const navHrefs = await page.locator("nav a[href]").evaluateAll((els) => els.map((e) => e.getAttribute("href")));
+  expect(navHrefs).toContain(OFFER.slug);
+  expect(navHrefs).toContain("/demos");
+  expect(navHrefs).not.toContain("/ai-fit-check");
+  expect(navHrefs).not.toContain("/discovery-sprint");
+  await page.goto("/demos");
+  for (const d of FEATURED_DEMOS) await expect(page.locator(`main a[href="${d.href}"]`)).toHaveCount(1);
+  await expect(page.locator('main a[href="/demos/all"]')).toHaveCount(0);
+  const all = await html(request, "/demos/all");
+  expect(all).toMatch(/<meta name="robots" content="noindex/);
+});
+
+test("sitemap lists the new pages and omits the redirected and unlinked ones", async ({ request }) => {
+  const paths = await sitemapPaths(request);
+  for (const p of [OFFER.slug, "/sample-decision-record", "/for-implementation-partners"]) expect(paths).toContain(p);
+  for (const p of ["/ai-fit-check", "/discovery-sprint", "/demos/all"]) expect(paths).not.toContain(p);
+});
+
+test("offers.json and llms.txt describe the one offer", async ({ request }) => {
+  const j = await (await request.get("/offers.json")).json();
+  expect(j.lead_offer.name).toBe(OFFER.name);
+  expect(j.lead_offer.price).toBe(OFFER.price);
+  expect(JSON.stringify(j)).not.toMatch(RESTRICTED);
+  const llms = await (await request.get("/llms.txt")).text();
+  for (const p of [OFFER.slug, "/sample-decision-record", "/for-implementation-partners"]) expect(llms).toContain(`https://tioga.ai${p}`);
+  expect(llms).not.toMatch(/sixteen|Discovery Sprint/i);
+});
+
+test("founder fields are empty, so /about shows no name, history or LinkedIn link", async ({ page }) => {
+  expect(FOUNDER.name).toBeNull();
+  expect(FOUNDER.operatingHistory).toEqual([]);
+  expect(FOUNDER.linkedinUrl).toBeNull();
+  await page.goto("/about");
+  await expect(page.locator('main a[href*="linkedin"]')).toHaveCount(0);
+  await expect(page.locator("main")).toContainText("Principal-led");
+  // Founder history is on hold: a neutral placeholder shows, and no first-person history remains.
+  await expect(page.getByTestId("founder-bio-placeholder")).toContainText("being finalised");
+  const aboutText = await page.locator("main").innerText();
+  expect(aboutText).not.toMatch(/I'm the founder|I spent decades|Before founding Tioga AI|UKG Pro|Workday Adaptive/);
+});
+
+test("primary nav does not overflow the viewport at 768, 800, 1024 and 1280 px", async ({ page }) => {
+  for (const width of [768, 800, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/");
+    const { docW, vw, navScroll, navClient } = await page.evaluate(() => {
+      const nav = document.querySelector("nav[aria-label='Primary']") as HTMLElement;
+      return { docW: document.documentElement.scrollWidth, vw: window.innerWidth, navScroll: nav.scrollWidth, navClient: nav.clientWidth };
+    });
+    expect(docW, `document width at ${width}px`).toBeLessThanOrEqual(vw);
+    expect(navScroll, `nav content width at ${width}px`).toBeLessThanOrEqual(navClient);
+  }
 });

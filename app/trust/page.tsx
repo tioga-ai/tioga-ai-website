@@ -25,7 +25,7 @@ const FRAMEWORKS = [
   {
     name: "NIST AI RMF",
     tag: "US federal framework",
-    body: "The four-function model — Govern, Map, Measure, Manage — that structures how I design every agent's logging, cost controls, and human oversight from day one.",
+    body: "The four-function model — Govern, Map, Measure, Manage — that structures how Tioga AI designs every agent's logging, cost controls, and human oversight from day one.",
     offer: "AI Governance Readiness Assessment",
     price: "$20–35K",
     href: "/trust/framework-mapping",
@@ -34,7 +34,7 @@ const FRAMEWORKS = [
   {
     name: "ISO 42001",
     tag: "International standard",
-    body: "The AI management system standard for organizations that need certification-ready documentation, not just internal policy — audit trail structured for a third-party assessor.",
+    body: "The AI management system standard for organizations that need documentation your reviewers can use, not just internal policy — an evidence trail structured for a third-party assessor.",
     offer: "ISO 42001 Implementation Sprint",
     price: "$50–120K",
     href: "/trust/framework-mapping",
@@ -55,7 +55,7 @@ const SECURITY_PRACTICES = [
   "Content-Security-Policy on every response — scripts and connections limited to this site plus Vercel's analytics endpoints, no framing by other sites (frame-ancestors 'none'), no plugin/object embeds, no eval. Inline scripts are currently allowed (needed for Next.js hydration today). A stricter nonce-based policy that removes that allowance is not in place.",
   "X-Frame-Options: DENY, X-Content-Type-Options: nosniff, and a locked-down Permissions-Policy blocking camera/microphone/geolocation access sitewide.",
   "Per-IP rate limiting on every demo and API endpoint, as a speed bump against casual abuse of the shared model budget. The counter is held in server memory, so it resets on a restart and is not shared across servers; it is not a hard enforcement boundary.",
-  "No demo or chat submission is retained after the response is generated — see the Privacy Policy for the full breakdown, endpoint by endpoint.",
+  "No demo submission is retained after the response is generated — see the Privacy Policy for the full breakdown, endpoint by endpoint.",
   "No API keys or secrets ship to the browser — every model call is proxied through a server-side route.",
 ];
 
@@ -95,7 +95,7 @@ export default function TrustPage() {
         </h1>
         <p className="text-lg text-[var(--text-muted)] leading-relaxed max-w-2xl mb-16">
           Most AI vendors treat governance as documentation written after a
-          pilot works. I design the logging, cost controls, and human
+          pilot works. Tioga AI designs the logging, cost controls, and human
           oversight into the architecture first — so the compliance artifact
           is a byproduct of how the system runs, not a separate deliverable
           bolted on afterward.
@@ -103,7 +103,7 @@ export default function TrustPage() {
 
         {/* Framework cards */}
         <div className="mb-16">
-          <h2 className="text-xl font-bold mb-2" style={{ color: "var(--text)" }}>The three frameworks I build against</h2>
+          <h2 className="text-xl font-bold mb-2" style={{ color: "var(--text)" }}>The three frameworks Tioga AI builds against</h2>
           <p className="text-[var(--text-muted)] text-sm mb-6 max-w-2xl">
             Each maps to a productized offer — a concrete deliverable and
             timeline, not an open-ended retainer.
@@ -170,16 +170,16 @@ export default function TrustPage() {
 
         {/* Compliance & certification status */}
         <div className="mb-16">
-          <h2 className="text-xl font-bold mb-2" style={{ color: "var(--text)" }}>Compliance &amp; certification status</h2>
+          <h2 className="text-xl font-bold mb-2" style={{ color: "var(--text)" }}>Compliance status: what we do and do not hold</h2>
           <p className="text-[var(--text-muted)] text-sm leading-relaxed max-w-2xl mb-4">
-            The three frameworks above are engagements I build for clients —
+            The three frameworks above are engagements Tioga AI builds for clients —
             not certifications Tioga AI itself currently holds. Said plainly,
             not implied:
           </p>
           <div className="p-6 rounded-2xl" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
             <ul className="list-disc pl-5 space-y-2 text-sm text-[var(--text-muted)] leading-relaxed">
               <li>
-                My own infrastructure&apos;s security controls — role-based
+                Tioga AI&apos;s own infrastructure security controls — role-based
                 access, audit logging, architecture aligned to SOC 2 Trust
                 Services Criteria — are real, and illustrated by the dated
                 excerpt in the{" "}
@@ -188,17 +188,17 @@ export default function TrustPage() {
                 No independent SOC 2 report exists yet.
               </li>
               <li>
-                I am not ISO 42001 certified. The ISO 42001 Implementation
+                Tioga AI is not ISO 42001 certified. The ISO 42001 Implementation
                 Sprint helps a client&apos;s AI management system reach that
-                bar — it is a delivery engagement, not a badge I display.
+                bar — it is a delivery engagement, not a badge Tioga AI displays.
               </li>
               <li>
                 NIST AI RMF is a voluntary framework with no certification to
                 hold. ISO 42001 certifies an organization&apos;s AI management
                 system, and EU AI Act obligations attach to legal actors by
                 role (provider, deployer, and others) — so Tioga AI&apos;s own
-                obligations depend on its role in each deployment, and I
-                don&apos;t assume a vendor is exempt.
+                obligations depend on its role in each deployment, and Tioga AI
+                doesn&apos;t assume a vendor is exempt.
               </li>
             </ul>
           </div>
@@ -227,13 +227,11 @@ export default function TrustPage() {
               </p>
             </div>
             <div className="p-6 rounded-2xl" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
-              <p className="text-sm font-semibold mb-1.5" style={{ color: "var(--text)" }}>Chat widget</p>
+              <p className="text-sm font-semibold mb-1.5" style={{ color: "var(--text)" }}>Chat assistant</p>
               <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-                The chat bubble in the corner of the site is Anthropic&apos;s
-                Claude, streaming replies to you live. Nobody reviews its
-                messages before you see them — that&apos;s the nature of a
-                real-time chat. It says so at the start of every
-                conversation, not just here.
+                The site does not currently show a chat assistant. To reach
+                Tioga AI, use the contact form or the email address shown on
+                the Contact page.
               </p>
             </div>
           </div>
@@ -297,7 +295,7 @@ export default function TrustPage() {
               principal-led practice, there is no formal uptime SLA published
               yet — that&apos;s a real gap, not hidden. If tioga.ai is down,
               there is currently no separate status page; check the site
-              directly or email me.
+              directly or email the principal.
             </p>
           </div>
           <div className="p-6 rounded-2xl" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
@@ -330,11 +328,11 @@ export default function TrustPage() {
             Ten of Tioga AI&apos;s sixteen engagements are governance-focused.
           </p>
           <Link
-            href="/services"
+            href="/services/other-engagements"
             className="px-8 py-3.5 rounded-xl font-semibold transition-all hover:border-slate-500 hover:text-[var(--text)] inline-block"
             style={{ border: "1px solid var(--border)", color: "var(--text-muted)" }}
           >
-            See all sixteen offers →
+            See the other engagements →
           </Link>
         </div>
       </section>

@@ -1,10 +1,5 @@
 import { test, expect } from "@playwright/test";
 
-// @vercel/analytics and @vercel/speed-insights only resolve their script
-// paths on real Vercel infra — every other environment 404s, which strict
-// MIME-type checking turns into a console error. Same stub as
-// tests/pages.spec.ts; this file never had it (pre-existing gap, found
-// 2026-08-15 while verifying an unrelated /showcase change).
 test.beforeEach(async ({ page }) => {
   await page.route("**/_vercel/insights/**", (route) =>
     route.fulfill({ status: 200, contentType: "application/javascript", body: "" })
@@ -14,43 +9,11 @@ test.beforeEach(async ({ page }) => {
   );
 });
 
-test.describe("2026-08-08 hero demo widget (design review item #10)", () => {
-  test("renders the sample-run window and cycles through a full field reveal", async ({ page }) => {
-    const errors: string[] = [];
-    page.on("console", (msg) => { if (msg.type() === "error") errors.push(msg.text()); });
-    page.on("pageerror", (err) => errors.push(err.message));
-
-    await page.goto("/");
-    const widget = page.getByTestId("hero-demo");
-    await expect(widget.getByText("sample run")).toBeVisible();
-    await expect(widget.getByText("invoice_INV-2214_meridian_steel.pdf")).toBeVisible();
-
-    // Let the animation run through input -> processing -> full output reveal.
-    await expect(widget.getByText("Vendor", { exact: true })).toBeVisible({ timeout: 5000 });
-    await expect(widget.getByText("Meridian Steel Supply")).toBeVisible();
-    await expect(widget.getByText(/Structured in/)).toBeVisible({ timeout: 5000 });
-
-    await expect(
-      widget.getByRole("link", { name: /Run this AP exception scenario yourself/ })
-    ).toBeVisible();
-
-    expect(errors, `console errors: ${errors.join("; ")}`).toEqual([]);
-  });
-
-  test("honors prefers-reduced-motion by rendering the static output state", async ({ browser }) => {
-    const context = await browser.newContext({ reducedMotion: "reduce" });
-    const page = await context.newPage();
-    await page.goto("/");
-    const widget = page.getByTestId("hero-demo");
-    await expect(widget.getByText("Vendor", { exact: true })).toBeVisible();
-    await expect(widget.getByText("Meridian Steel Supply")).toBeVisible();
-    await expect(widget.getByText(/Structured in 2\.1s/)).toBeVisible();
-    await context.close();
-  });
-
-  test("demo widget CTA links to the real live demo, not a dead end", async ({ page }) => {
-    await page.goto("/");
-    const link = page.getByRole("link", { name: /Run this AP exception scenario yourself/ });
-    await expect(link).toHaveAttribute("href", "/demos/ap-exception-workflow");
-  });
+// 2026-12-12 relaunch: the sample-run hero widget (HeroDemo) is no longer on the home page. The old tests checked
+// its animation, reduced-motion state and CTA; they are replaced by one check that it is gone and nothing links to
+// the AP-exception demo from the home page.
+test("home page no longer renders the hero demo widget or links to the AP exception demo", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByTestId("hero-demo")).toHaveCount(0);
+  await expect(page.locator('a[href="/demos/ap-exception-workflow"]')).toHaveCount(0);
 });

@@ -25,7 +25,7 @@ const content: SolutionContent = {
   eyebrow: "Standing Watch",
   title: "Every platform ships its own governance pane. Standing Watch is a cross-platform layer that verifies behavior and composes one evidence record across them.",
   buyer:
-    "CIOs, CAIOs, and compliance leaders running AI agents across more than one enterprise platform — SAP, Workday, Databricks, ServiceNow, or a custom MCP estate — who need one verifiable, auditor-legible evidence story across them, not four competing single panes of glass.",
+    "CIOs, CAIOs, and compliance leaders running AI agents across more than one enterprise platform — SAP, Workday, Databricks, ServiceNow, or a custom MCP estate — who need one verifiable, reviewer-readable evidence story across them, not four competing single panes of glass.",
   problem:
     "Every major platform vendor now ships its own AI agent governance tool and calls it the layer of record — and each is structurally anchored to its own estate. Only 13% of organizations believe they have the right governance in place to manage AI agents (a Gartner estimate, cited in SAP's August 3, 2026 agent-sprawl article), and 94% of organizations surveyed are concerned about AI sprawl while only 12% have a centralized platform to manage it (OutSystems research, April 2026, nearly 1,900 global IT leaders). Run three or four of these platforms and you own three or four \"single panes of glass\" — and still have no cross-platform layer that verifies agent behavior and composes one evidence record across them, which is the kind of record a deployer of in-scope high-risk systems, or a NIST/ISO program, will be asked to produce.",
   outcome:
@@ -94,7 +94,7 @@ const content: SolutionContent = {
       a: "A platform gives you a pane — often a good one, and you may well buy one. It records what its own estate reports about itself. Discovering an agent inside a closed platform doesn't by itself establish that its actions were authorized, valid under that platform's own logic, and consistent with your controls, and a platform vendor has its own interest in spend or workload decisions between itself and its competitors. Standing Watch is a cross-platform, fixed-cadence verification and evidence layer that sits on top of any platform you already own. We review across platforms, and we disclose that our own agent-building work is built on Claude: client material is processed with Anthropic models by default, and a second provider only with your written approval in the statement of work. Tioga discloses its own vendor relationships, including that it may use credits from Anthropic's startup program.",
     },
     {
-      q: "Is a review independent of what Tioga builds?",
+      q: "Are reviews kept separate from what Tioga builds?",
       a: "Reviews and builds are separate. Review findings are delivered before any build is scoped or priced, and you can take them to any builder, including one that competes with Tioga. A build is its own statement of work with its own acceptance tests. Tioga gives no opinion on a control it built beyond those tests, and does not call a control it built independently verified by Tioga.",
     },
     {

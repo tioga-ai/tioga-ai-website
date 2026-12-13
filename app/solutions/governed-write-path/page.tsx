@@ -60,7 +60,7 @@ const content: SolutionContent = {
         "Before founding Tioga AI, the founder managed ERP systems across four sister companies — including the approval and control workflows a governed write has to respect.",
     },
     {
-      label: "Audit-grade evidence, not a screenshot",
+      label: "Complete, timestamped evidence, not a screenshot",
       detail:
         "Every write produces a reviewable record — what was proposed, what policy check ran, who or what approved it, and what happened if it was rejected.",
     },
@@ -70,7 +70,7 @@ const content: SolutionContent = {
       name: "Agent-Ready ERP Diagnostic & Governed Write-Path",
       price: "Scoped on request",
       duration: "~6 weeks",
-      desc: "Assess one stalled agent-to-ERP write path, then build a governed version of it — executing through your application's own logic layer, with policy enforcement and an audit-grade evidence trail your control owners can actually clear.",
+      desc: "Assess one stalled agent-to-ERP write path, then build a governed version of it — executing through your application's own logic layer, with policy enforcement and a complete, timestamped evidence trail your control owners can actually clear.",
     },
   ],
   /* Sourced from: sales/dated-run-record-snowflake-2026-07-31-DRAFT.md
@@ -140,7 +140,7 @@ const content: SolutionContent = {
     paragraphs: [
       "Partly, and it's worth being precise about which part. ServiceNow's Action Fabric — a GA MCP server bundled into every Now Assist / AI Native SKU — already lets an agent write through ServiceNow's own flows, playbooks, and approvals. SAP ships an equivalent through Agent Hub and Joule Agent Studio's MCP gateway. Salesforce ships hosted MCP servers, GA and free on Enterprise Edition and above, with full user attribution. Inside each vendor's own estate, a governed write already exists.",
       "The write path most buyers actually need crosses that boundary. An agent that qualifies a lead in Salesforce, resolves an AP exception flagged in ServiceNow, or reconciles a PO in SAP frequently needs to write into a different system of record than the one that triggered it — an ERP the triggering platform doesn't own. Action Fabric's approval trail stops at ServiceNow's edge; it doesn't extend into SAP's application logic, and none of these platforms' write paths were built to police a competitor's ledger. That's not a defect — it's the natural limit of a platform vendor governing its own product.",
-      "It's also not something a platform vendor has an incentive to build well: verifying that a write into a competing ERP was authorized and consistent with that ERP's own controls isn't governing its own transaction anymore, so a platform vendor has its own interest in how it is done. Tioga discloses its own vendor relationships. This engagement builds the specific write path through the target ERP's own application logic layer — not a database write — with a policy-enforcement gate and an audit-grade evidence trail, regardless of what triggered the write. It's designed to work alongside Action Fabric, Agent Hub, or Salesforce's MCP servers as the trigger or orchestration layer, not to replace them — the gap it closes is the write itself, into the system that actually owns the record.",
+      "It's also not something a platform vendor has an incentive to build well: verifying that a write into a competing ERP was authorized and consistent with that ERP's own controls isn't governing its own transaction anymore, so a platform vendor has its own interest in how it is done. Tioga discloses its own vendor relationships. This engagement builds the specific write path through the target ERP's own application logic layer — not a database write — with a policy-enforcement gate and a complete, timestamped evidence trail, regardless of what triggered the write. It's designed to work alongside Action Fabric, Agent Hub, or Salesforce's MCP servers as the trigger or orchestration layer, not to replace them — the gap it closes is the write itself, into the system that actually owns the record.",
       "The same applies to an AI gateway or agent-security control plane you may already run for discovery, identity, policy enforcement, or a kill switch. Keep it. This engagement scopes the write path to sit behind it: the control plane decides whether the agent may act, and the governed write path makes sure the action that reaches the ERP goes through the ERP's own application logic and leaves an evidence record the target system can vouch for. Tioga does not build a gateway or policy engine and does not compete with one; scoping starts with which one you run today.",
     ],
   },

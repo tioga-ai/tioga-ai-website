@@ -4,7 +4,7 @@ import SolutionPage, { SolutionContent } from "@/components/SolutionPage";
 export const metadata: Metadata = {
   title: "AI Agents for SAP",
   description:
-    "Governed AI agents for SAP — real module integration, audit-ready controls, and no generic RPA that breaks when the UI changes.",
+    "Governed AI agents for SAP — real module integration, controls that leave a decision record, and no generic RPA that breaks when the UI changes.",
   alternates: { canonical: "/solutions/sap" },
   openGraph: {
     images: ["/opengraph-image"],
@@ -56,7 +56,7 @@ const content: SolutionContent = {
       name: "Agent-Ready ERP Diagnostic & Governed Write-Path",
       price: "Scoped on request",
       duration: "~6 weeks",
-      desc: "Assess one stalled agent-to-ERP write path, then build a governed version of it — executing through SAP's own logic layer, with policy enforcement and an audit-grade evidence trail your control owners can actually clear. Also covers payroll/HRIS and FP&A write paths where those are the boundary system instead, grounded in hands-on experience with UKG Pro and Workday Adaptive Planning (formerly Adaptive Insights, spanning both pre- and post-Workday-acquisition generations).",
+      desc: "Assess one stalled agent-to-ERP write path, then build a governed version of it — executing through SAP's own logic layer, with policy enforcement and a complete, timestamped evidence trail your control owners can actually clear. Also covers payroll/HRIS and FP&A write paths where those are the boundary system instead, grounded in hands-on experience with UKG Pro and Workday Adaptive Planning (formerly Adaptive Insights, spanning both pre- and post-Workday-acquisition generations).",
     },
     {
       name: "Legacy System AI Augmentation",

@@ -26,7 +26,7 @@ const DEMOS = [
   ["agent-autonomy-mapper", "/demos/agent-autonomy-mapper"],
   ["joule-capability-gate-map", "/demos/joule-capability-gate-map"],
   ["composed-evidence", "/demos/composed-evidence"],
-  ["marble-world-audit", "/demos/marble-world-audit"],
+  ["marble-world-test", "/demos/marble-world-test"],
   ["context-window-data-minimization", "/demos/context-window-data-minimization"],
   ["timecard-exception-shadow-mode", "/demos/timecard-exception-shadow-mode"],
   ["headcount-forecast-draft-provenance", "/demos/headcount-forecast-draft-provenance"],

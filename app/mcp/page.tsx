@@ -585,9 +585,9 @@ export default function MCPPage() {
 
  {/* Code examples */}
  <div className="mb-16">
- <h2 className="text-xl font-bold mb-2" style={{ color: "var(--text)" }}>What I Build</h2>
+ <h2 className="text-xl font-bold mb-2" style={{ color: "var(--text)" }}>What Tioga AI Builds</h2>
  <p className="text-[var(--text-muted)] text-sm mb-5">
- Tioga AI builds and maintains your MCP servers. Here&apos;s what my connectors look like —
+ Tioga AI builds and maintains your MCP servers. Here&apos;s what Tioga AI&apos;s connectors look like —
  each tool is a typed function Claude can call by name.
  </p>
  <CodeBlock />
@@ -630,7 +630,7 @@ export default function MCPPage() {
  >
  <h2 className="text-2xl font-bold mb-3" style={{ color: "var(--text)" }}>Ready to connect your enterprise?</h2>
  <p className="text-[var(--text-muted)] mb-6 max-w-lg mx-auto">
- I&apos;ll scope your integration in a 5-day discovery sprint and aim to have a first MCP connector running against your sandbox within about two weeks of access.
+ Tioga AI will scope your integration in a 5-day discovery sprint and aim to have a first MCP connector running against your sandbox within about two weeks of access.
  </p>
  <Link
  href="/contact"

@@ -15,7 +15,7 @@ import {
   type AuditCheckItem,
 } from "./lib/scenario";
 
-// ── Marble (World Labs) world-generation audit. Unlike the other demos in
+// ── Marble (World Labs) world-generation test. Unlike the other demos in
 // this folder, this one is grounded in a REAL trial run against the live
 // World API (not a simulated/composite scenario) — see lib/scenario.ts's
 // header comment for the source data. The reveal sequencing below is UI
@@ -69,13 +69,13 @@ export default function MarbleWorldAuditPage() {
 
   return (
     <DemoShell
-      title="Marble World-Generation Audit: What I Actually Measured"
+      title="Marble World-Generation Test: What I Actually Measured"
       badge="Real Trial Data — Not a Simulated Scenario"
       evidenceTier="internal-operational-excerpt"
       evidenceDetail="Dated evidence from a real trial Tioga ran against World Labs' World API (not Tioga's own infrastructure) — 2 real generations, byte-level provenance scan, and a real physical measurement, captured 2026-08."
       description="World Labs' Marble turns a single photo into an explorable 3D world. Vendors make claims about commercial usability and dimensional accuracy — I ran the actual trial: two real generations, a byte-level provenance scan, and a real physical measurement. Here's what held up and what didn't."
     >
-      {/* The audit question */}
+      {/* The test question */}
       <div className="rounded-2xl p-5 mb-6" style={{ background: "var(--bg-card)", border: "1px solid var(--warning-light)" }}>
         <p className="text-[11px] uppercase tracking-wide mb-1.5" style={{ color: "var(--warning-light)" }}>
           The question this demo answers
@@ -87,7 +87,7 @@ export default function MarbleWorldAuditPage() {
           className="mt-4 px-5 py-2.5 rounded-lg text-sm font-semibold text-white transition-all hover:opacity-90 disabled:opacity-50"
           style={{ background: "linear-gradient(135deg, var(--accent), var(--accent-dark))" }}
         >
-          {busy ? "Running audit…" : allRevealed ? "Replay the audit" : "Run the audit"}
+          {busy ? "Running test…" : allRevealed ? "Replay the test" : "Run the test"}
         </button>
       </div>
 
@@ -124,7 +124,7 @@ export default function MarbleWorldAuditPage() {
         </div>
         <p className="text-xs text-[var(--text-muted)] mb-3">Checked against the actual terms, not a summary of them.</p>
         {!revealed.has("tos") ? (
-          <p className="text-xs text-slate-500 italic">Run the audit to reveal.</p>
+          <p className="text-xs text-slate-500 italic">Run the test to reveal.</p>
         ) : (
           <div className="rounded-lg p-3 flex flex-col gap-2.5" style={{ background: "var(--bg-dark)", border: "1px solid var(--border)" }}>
             {TOS_CHECKLIST.map((item, i) => (
@@ -147,7 +147,7 @@ export default function MarbleWorldAuditPage() {
         </div>
         <p className="text-xs text-[var(--text-muted)] mb-3">Byte-level scan of every exported file for C2PA/XMP/EXIF/glTF-extras/PLY-comment markers.</p>
         {!revealed.has("provenance") ? (
-          <p className="text-xs text-slate-500 italic">Run the audit to reveal.</p>
+          <p className="text-xs text-slate-500 italic">Run the test to reveal.</p>
         ) : (
           <div className="flex flex-col gap-3">
             <div className="grid grid-cols-3 gap-px rounded-lg overflow-hidden" style={{ background: "var(--border)" }}>
@@ -187,7 +187,7 @@ export default function MarbleWorldAuditPage() {
         </div>
         <p className="text-xs text-[var(--text-muted)] mb-3">A real physical measurement, compared to the reconstruction — not a spec-sheet number.</p>
         {!revealed.has("scale") ? (
-          <p className="text-xs text-slate-500 italic">Run the audit to reveal.</p>
+          <p className="text-xs text-slate-500 italic">Run the test to reveal.</p>
         ) : (
           <div className="flex flex-col gap-3">
             <div className="grid grid-cols-3 gap-px rounded-lg overflow-hidden" style={{ background: "var(--border)" }}>
@@ -219,7 +219,7 @@ export default function MarbleWorldAuditPage() {
         )}
       </div>
 
-      {/* Panel 4 — Same audit, second vendor */}
+      {/* Panel 4 — Same test, second vendor */}
       <div className="rounded-2xl p-5 mb-6" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
         <div className="flex items-center gap-2.5 mb-1">
           <span
@@ -228,14 +228,14 @@ export default function MarbleWorldAuditPage() {
           >
             Panel 4
           </span>
-          <h2 className="font-semibold" style={{ color: "var(--text)" }}>Same audit, second vendor: NVIDIA Cosmos</h2>
+          <h2 className="font-semibold" style={{ color: "var(--text)" }}>Same test, second vendor: NVIDIA Cosmos</h2>
         </div>
         <p className="text-xs text-[var(--text-muted)] mb-3">
           Cosmos makes physics-aware video for robotics, not explorable 3D worlds, so this isn&rsquo;t a like-for-like
-          product comparison. It tests whether the audit method carries over to an unrelated, open-weights vendor.
+          product comparison. It tests whether the test method carries over to an unrelated, open-weights vendor.
         </p>
         {!revealed.has("cosmos") ? (
-          <p className="text-xs text-slate-500 italic">Run the audit to reveal.</p>
+          <p className="text-xs text-slate-500 italic">Run the test to reveal.</p>
         ) : (
           <div className="flex flex-col gap-3">
             <div className="grid grid-cols-3 gap-px rounded-lg overflow-hidden" style={{ background: "var(--border)" }}>

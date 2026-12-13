@@ -365,7 +365,7 @@ export default function FusionAiReadinessAssessmentPage() {
 
           <p className="text-xs text-[var(--text-muted)] text-center mt-4 max-w-lg mx-auto">
             This is a sample assessment against a scenario you selected, not your live tenant.
-            A full assessment includes a real role/security-role audit, endpoint-by-endpoint API
+            A full assessment includes a real role and security-role review, endpoint-by-endpoint API
             scope review, and a named rollout plan.
           </p>
           {emailed && (

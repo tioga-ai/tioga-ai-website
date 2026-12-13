@@ -82,40 +82,8 @@ test("fusion AI-readiness assessment demo returns a real assessment", async ({ p
   await expect(page.getByText("NEXT STEPS")).toBeVisible();
 });
 
-test("chat widget renders markdown, not raw asterisks", async ({ page }) => {
-  await page.goto("/");
-  await page.getByRole("button", { name: /open chat/i }).click();
-  await expect(page.getByText("Tioga AI Assistant")).toBeVisible();
-
-  const input = page.getByPlaceholder("Ask about my services...");
-  await input.fill("What's your typical project timeline and pricing structure?");
-  await input.press("Enter");
-
-  // Assistant rows carry justify-start, user rows justify-end (see
-  // ChatWidget.tsx) — the last assistant row is our new reply, not the
-  // welcome message or the just-sent user question.
-  const lastAssistantReply = page.locator(".chat-scroll > div.justify-start").last();
-
-  // Wait for the stream to actually finish, not just for *some* content to
-  // show up. ChatWidget.tsx disables the input (isLoading) for the whole
-  // duration of the fetch stream and only re-enables it in the reader loop's
-  // `finally`. A length-only check (">60 chars") resolves as soon as the
-  // intro sentence streams in, long before the rest of the reply -- flaky by
-  // design, since ReactMarkdown can't close an odd/in-flight "**" pair until
-  // its matching closer actually arrives, so a mid-stream snapshot legitimately
-  // contains a stray "**". Confirmed 2026-09-02: re-running this exact test
-  // against production passed immediately with no code changes, and the
-  // failing run's captured text ended mid-word ("**1. Auto") -- a snapshot
-  // timing race, not the 2026-07-27 no-renderer regression this test guards
-  // against (ReactMarkdown is already wired up in ChatWidget.tsx).
-  await expect(input).toBeEnabled({ timeout: 20_000 });
-
-  // The regression this guards against: literal "**" characters leaking
-  // into the rendered chat bubble because markdown wasn't being parsed.
-  const replyText = await lastAssistantReply.innerText();
-  expect(replyText.length).toBeGreaterThan(60);
-  expect(replyText, "raw markdown syntax should not appear in chat output").not.toMatch(/\*\*\S/);
-});
+// The "chat widget renders markdown" test was removed 2026-12-12: the widget is no longer mounted in the layout
+// (relaunch). tests/pages.spec.ts and tests/a11y.spec.ts assert it is absent. Restore the test if the widget returns.
 
 test("invoice processing demo returns structured data", async ({ request }) => {
   const res = await request.post("/api/invoice-parse", {

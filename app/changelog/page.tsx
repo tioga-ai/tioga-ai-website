@@ -37,7 +37,7 @@ const ENTRIES: Entry[] = [
   {
     date: "2026-09-28",
     kind: "Feature",
-    title: "Marble World-Generation Audit: same audit, second vendor (NVIDIA Cosmos)",
+    title: "Marble World-Generation Test: same test, second vendor (NVIDIA Cosmos)",
     body: "Added a fourth panel that runs the same provenance method on three Cosmos outputs NVIDIA publishes in its own GitHub repos (0 C2PA boxes, 0 markers; a synthetic C2PA positive control was flagged correctly, so the zeros are real). It also compares Marble with hosted and self-hosted Cosmos on output ownership, vendor use of your content, production use, obligations and output marking, quoting each vendor's primary terms. Neither vendor marks its outputs. A fresh hosted-API Cosmos generation hasn't been run yet and is shown as not yet tested.",
   },
   {
@@ -158,12 +158,12 @@ const ENTRIES: Entry[] = [
     date: "2026-08-21",
     kind: "Feature",
     title: "Joule Capability Gate Map: a second real worked gate, sourced from SAP Concur's public FAQ",
-    body: "Extended the existing demo with a Concur expense-management gate example (9 write-capable capabilities: create/edit/submit/recall expense report, attendees, itemizations, allocations), sourced from SAP Concur's own public Joule FAQ rather than S/4HANA's Transactional Capabilities pages, with independent adversarial review re-fetching primary sources from scratch. Leads with a population gate — \"Joule is only available for end users,\" no delegate/proxy access, despite expense delegation being standard mid-market practice — a different shape of gate than manufacturing's batch-cap pattern. Total tracked write-capable count updates 46 → 55.",
+    body: "Extended the existing demo with a Concur expense-management gate example (9 write-capable capabilities: create/edit/submit/recall expense report, attendees, itemizations, allocations), sourced from SAP Concur's own public Joule FAQ rather than S/4HANA's Transactional Capabilities pages, with separate adversarial review (second model, fresh source fetch) re-fetching primary sources from scratch. Leads with a population gate — \"Joule is only available for end users,\" no delegate/proxy access, despite expense delegation being standard mid-market practice — a different shape of gate than manufacturing's batch-cap pattern. Total tracked write-capable count updates 46 → 55.",
   },
   {
     date: "2026-08-21",
     kind: "Feature",
-    title: "Marble World-Generation Audit demo",
+    title: "Marble World-Generation Test demo",
     body: "Grounded in a real World Labs Marble API trial (2 generations, ~$2.40), not a simulated scenario: a byte-level provenance scan across 14 exported files (0 real markers, 1 false positive caught and resolved), a ToS/rights comparison, and a real physical measurement showing a +19.1% metric-scale error on a single-image reconstruction.",
   },
   {

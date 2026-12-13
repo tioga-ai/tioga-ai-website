@@ -37,14 +37,11 @@ test("services and offer chooser no longer promise independent verification", as
   expect(home).not.toMatch(/then adds independent behavioral verification/);
 });
 
-test("homepage integrations strip names only systems the site has demos for", async ({ page }) => {
+test("homepage names no vendor systems and has no integrations strip", async ({ page }) => {
   await page.goto("/");
-  const text = (await page.locator("body").textContent()) ?? "";
+  const text = (await page.locator("main").textContent()) ?? "";
   expect(text).not.toMatch(/I integrate with your existing enterprise stack/);
-  expect(text).toMatch(/Built against demo and test instances, not live client systems/);
-  for (const name of ["SharePoint", "Slack", "Microsoft 365"]) {
-    await expect(page.getByText(name, { exact: true })).toHaveCount(0);
-  }
+  expect(text).not.toMatch(/\b(SAP|Oracle|Salesforce|Workday|Snowflake|QuickBooks|SharePoint|Slack|Microsoft 365)\b/);
 });
 
 test("MCP page connector-tool count matches the live demo", async ({ page }) => {
@@ -54,10 +51,7 @@ test("MCP page connector-tool count matches the live demo", async ({ page }) => 
   expect(text).toMatch(/example connector tools in the live demo/);
 });
 
-test("hero widget shows the same scenario as the demo it links to", async ({ page }) => {
+test("hero widget is gone from the home page (relaunch 2026-12-12)", async ({ page }) => {
   await page.goto("/");
-  const widget = page.getByTestId("hero-demo");
-  await expect(widget.getByText("Meridian Steel Supply")).toBeVisible({ timeout: 6000 });
-  await expect(widget.getByText(/INV-2214 against PO-4471/)).toBeVisible({ timeout: 6000 });
-  await expect(widget.getByText("Meridian Logistics")).toHaveCount(0);
+  await expect(page.getByTestId("hero-demo")).toHaveCount(0);
 });

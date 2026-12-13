@@ -125,7 +125,7 @@ const content: SolutionContent = {
     },
     {
       q: "We already have an MCP integration built by another vendor — can you review it?",
-      a: "Yes, a security review of an existing MCP integration is a fit for the Discovery Sprint, scoped to audit rather than build.",
+      a: "Yes, a security review of an existing MCP integration is a fit for the Discovery Sprint, scoped to a read-only review of the integration rather than a build.",
     },
   ],
   related: [

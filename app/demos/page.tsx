@@ -1,88 +1,63 @@
 import type { Metadata } from "next";
-import DemosClient from "./DemosClient";
-
-// Server-rendered shell added 2026-09-02 (2026-09-02 comprehensive
-// business-readiness audit, G-43/G-50): this page was previously 100%
-// client-rendered ("use client" at the top of what's now DemosClient.tsx)
-// -- server HTML was ~330 characters of layout/footer with the entire
-// body left as an unresolved streaming placeholder. Any crawler that
-// doesn't execute JS (which includes most LLM/AI-search crawlers) saw an
-// empty page behind the nav item labelled "Live Demos." This file is now
-// a real Server Component: it renders genuine static content (the same
-// four demos already described in plain text on the homepage's "Try It
-// Right Now" section) before handing off to DemosClient for the actual
-// interactive experience. No change to DemosClient's behavior --
-// identical file, just moved and renamed so it can be wrapped by a server
-// parent instead of being the route's own entry point.
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { FEATURED_DEMOS } from "@/lib/featured-demos";
+import { OFFER, SAMPLE_RECORD_PATH } from "@/lib/offer-config";
 
 export const metadata: Metadata = {
-  title: "Live AI Demos",
+  title: "Demos",
   description:
-    "Interactive AI workflows — live model calls, browser simulations and dated operational excerpts from Tioga AI's own infrastructure — including invoice processing, email triage, an Oracle Fusion Cloud AI-readiness assessment, and Standing Watch governance findings. No signup; each demo labels whether it runs live or on synthetic data.",
+    "Four interactive demos of what a write-capable agent can reach and what stops it. Each states whether it uses synthetic data or recorded data from Tioga's own estate. For the lead deliverable, see the synthetic sample decision record.",
   alternates: { canonical: "/demos" },
   openGraph: {
-    title: "Live AI Demos — Tioga AI",
-    description: "Real AI workflows, no signup — a mix of live model calls, browser simulations, and dated operational excerpts, each labeled for what it actually is, built on the same models and evidence as every Tioga AI engagement.",
+    title: "Demos — Tioga AI",
+    description: "Four interactive demos of what a write-capable agent can reach and what stops it.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Live AI Demos — Tioga AI",
-    description: "Real AI workflows, no signup — a mix of live model calls, browser simulations, and dated operational excerpts, each labeled for what it actually is, built on the same models and evidence as every Tioga AI engagement.",
+    title: "Demos — Tioga AI",
+    description: "Four interactive demos of what a write-capable agent can reach and what stops it.",
   },
 };
 
-const DEMOS = [
-  {
-    title: "Invoice Processing",
-    desc: "Upload a PDF. Get structured vendor, amount and line-item data in under 5 seconds.",
-    tag: "AP Automation",
-    href: "/demos?tab=invoice",
-  },
-  {
-    title: "Email Triage",
-    desc: "Paste any email. AI classifies urgency, routes to the right team, drafts a response.",
-    tag: "Operations",
-    href: "/demos?tab=email",
-  },
-  {
-    title: "Fusion Cloud AI-Readiness Assessment",
-    desc: "Get a sample Oracle Fusion Cloud ERP AI-agent-readiness assessment in 60 seconds.",
-    tag: "Oracle Fusion Cloud ERP",
-    href: "/demos/fusion-ai-readiness-assessment",
-  },
-  {
-    title: "Standing Watch",
-    desc: "Real, dated findings from Tioga's own governance automations — what was fixed after human approval, and what it correctly left for a human to decide.",
-    tag: "AI Governance",
-    href: "/demos/standing-watch",
-  },
-];
+// Older deep links such as /demos?tab=invoice go to the full index, which moved to /demos/all.
+export default async function DemosPage({ searchParams }: { searchParams: Promise<{ tab?: string | string[] }> }) {
+  const { tab } = await searchParams;
+  if (typeof tab === "string" && /^[a-z0-9-]{1,40}$/.test(tab)) redirect(`/demos/all?tab=${tab}`);
 
-export default function DemosPage() {
   return (
-    <>
-      {/* Real, server-rendered content for crawlers and non-JS clients --
-          visually redundant with DemosClient's own hero/cards for a real
-          browser (which hydrates immediately), so this is kept minimal
-          rather than duplicating the full interactive UI. */}
-      {/* aria-hidden + tabIndex -1: the interactive page below already exposes
-          this same catalog and its own h1 to assistive tech; this copy is only
-          for crawlers/non-JS readers, so it must not add a second h1, sit
-          outside a landmark, or put invisible links in the tab order. */}
-      <div className="sr-only" aria-hidden="true">
-        <p>Live AI Demos — Tioga AI</p>
-        <p>
-          Real AI workflows running against Tioga AI&apos;s own agent infrastructure, no signup. Each demo is labeled live model call, browser simulation, or dated operational excerpt. A few examples (see the current catalog below):
+    <main id="main-content" className="min-h-screen" style={{ background: "var(--bg-dark)", color: "var(--text)" }}>
+      <section className="pt-36 pb-20 px-6 max-w-5xl mx-auto">
+        <h1 className="text-4xl font-bold mb-4" style={{ color: "var(--text)" }}>Demos</h1>
+        <p className="text-lg text-[var(--text-muted)] leading-relaxed max-w-2xl mb-10">
+          Four interactive demos of what a write-capable agent can reach and what stops it. Each page says what its data is.
+          The lead deliverable is a decision record: see the{" "}
+          <Link href={SAMPLE_RECORD_PATH} className="underline underline-offset-2 hover:text-[var(--text)] transition-colors" style={{ color: "var(--accent)" }}>
+            synthetic sample
+          </Link>{" "}
+          or read about the{" "}
+          <Link href={OFFER.slug} className="underline underline-offset-2 hover:text-[var(--text)] transition-colors" style={{ color: "var(--accent)" }}>
+            {OFFER.name}
+          </Link>
+          .
         </p>
-        <ul>
-          {DEMOS.map((demo) => (
-            <li key={demo.title}>
-              <a href={demo.href} tabIndex={-1}>{demo.title}</a> ({demo.tag}): {demo.desc}
-            </li>
+        <div className="grid md:grid-cols-2 gap-6">
+          {FEATURED_DEMOS.map((d) => (
+            <div key={d.href} className="relative flex flex-col p-6 rounded-2xl" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
+              <span
+                className="self-start mb-3 text-xs font-mono px-2 py-0.5 rounded-full"
+                style={{ color: "var(--text-muted)", background: "var(--bg-dark)", border: "1px solid var(--border)" }}
+              >
+                {d.tier}
+              </span>
+              <h2 className="text-lg font-bold mb-2" style={{ color: "var(--text)" }}>
+                <Link href={d.href} className="hover:underline">{d.title}</Link>
+              </h2>
+              <p className="text-sm text-[var(--text-muted)] leading-relaxed">{d.desc}</p>
+            </div>
           ))}
-        </ul>
-      </div>
-      <DemosClient />
-    </>
+        </div>
+      </section>
+    </main>
   );
 }

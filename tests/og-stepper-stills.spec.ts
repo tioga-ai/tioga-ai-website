@@ -13,7 +13,7 @@ test.beforeEach(async ({ page }) => {
   );
 });
 
-const OG_ROUTES = ["/solutions/governed-write-path", "/solutions/oracle", "/ai-fit-check", "/demos"];
+const OG_ROUTES = ["/solutions/governed-write-path", "/solutions/oracle", "/pre-release-write-test", "/demos"];
 
 test.describe("per-page Open Graph images", () => {
   for (const route of OG_ROUTES) {
@@ -76,8 +76,9 @@ test.describe("evidence-map stepper", () => {
   });
 });
 
+// The full demo index moved from /demos to /demos/all in the 2026-12-12 relaunch (/demos now features four demos).
 test("demos: every featured demo card carries a loaded still with reserved size", async ({ page }) => {
-  await page.goto("/demos");
+  await page.goto("/demos/all");
   const stills = page.locator('img[src^="/demos/stills/"]');
   await expect(stills).toHaveCount(17);
   for (let i = 0; i < 17; i++) {

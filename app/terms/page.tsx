@@ -43,8 +43,8 @@ export default function TermsPage() {
 
         <Section title="Agreement">
           <p>
-            These terms govern your use of tioga.ai, including the live demos,
-            chat assistant, and contact form (the &ldquo;Site&rdquo;), operated
+            These terms govern your use of tioga.ai, including the live demos
+            and contact form (the &ldquo;Site&rdquo;), operated
             by Tiogasoft, L.L.C., a California limited liability company that operates the Tioga AI brand (&ldquo;Tioga AI,&rdquo; &ldquo;we,&rdquo; or
             &ldquo;us&rdquo;). By using the Site, you agree to them. If you
             don&apos;t agree, don&apos;t use the Site.

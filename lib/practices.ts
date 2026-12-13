@@ -1,4 +1,4 @@
-// Priced-engagement catalog shown on /services and published as JSON at /offers.json.
+// Priced-engagement catalog: core engagements on /services, the rest on /services/other-engagements; published as JSON at /offers.json.
 // One source: edit here and both update. Extracted from app/services/page.tsx 2026-10-17 (no content change).
 
 export interface Offer {
@@ -9,6 +9,9 @@ export interface Offer {
   href?: string;
   ctaLabel?: string;
   buyer?: string;
+  // One-line flag per engagement. core: true = shown on /services; omitted/false = shown on /services/other-engagements.
+  // Sukir can flip any engagement by adding or removing this one line.
+  core?: boolean;
 }
 
 export interface Practice {
@@ -27,6 +30,7 @@ export const PRACTICES: Practice[] = [
     offers: [
       {
         name: "AI Operations Assessment",
+        core: true,
         desc: "Map manual workflows across finance, HR, procurement, and operations. Rank automation opportunities by ROI and feasibility. Concrete plan in your hands.",
         price: "$10–15K",
         duration: "2–3 weeks",
@@ -49,7 +53,7 @@ export const PRACTICES: Practice[] = [
     offers: [
       {
         name: "Agent-Ready ERP Diagnostic & Governed Write-Path",
-        desc: "Assess one stalled agent-to-ERP write path, including what the agent does when the ERP or a dependency it needs is down or degraded (fail closed, queue the action, or fall back to an ungated path), then build a governed version of it — executing through your application's own logic layer, with policy enforcement and an audit-grade evidence trail your control owners can actually clear. Also covers payroll/HRIS and FP&A write paths where those are the boundary system instead — UKG Pro and Workday Adaptive Planning are both in scope. (See About for the founder's hands-on operating history with these systems.)",
+        desc: "Assess one stalled agent-to-ERP write path, including what the agent does when the ERP or a dependency it needs is down or degraded (fail closed, queue the action, or fall back to an ungated path), then build a governed version of it — executing through your application's own logic layer, with policy enforcement and a complete, timestamped evidence trail your control owners can actually clear. Also covers payroll/HRIS and FP&A write paths where those are the boundary system instead — UKG Pro and Workday Adaptive Planning are both in scope. (See About for the founder's hands-on operating history with these systems.)",
         price: "Scoped on request",
         duration: "~6 weeks",
         buyer: "Oracle Fusion Cloud ERP, Oracle EBS, or SAP teams with one stalled agent-to-ERP write path already identified.",
@@ -85,6 +89,7 @@ export const PRACTICES: Practice[] = [
     offers: [
       {
         name: "AI Governance Readiness Assessment",
+        core: true,
         desc: "NIST AI RMF, ISO 42001, EU AI Act, and US state law gap analysis with a prioritized remediation roadmap and sample executive summary.",
         price: "$20–35K",
         duration: "3–4 weeks",
@@ -118,17 +123,17 @@ export const PRACTICES: Practice[] = [
       },
       {
         name: "ISO 42001 Implementation Sprint",
-        desc: "Structured implementation of an AI management system aligned to ISO 42001, from readiness assessment to certification-ready documentation.",
+        desc: "Structured implementation of an AI management system aligned to ISO 42001, from readiness assessment to documentation your reviewers can use.",
         price: "$50–120K",
         duration: "3–6 months",
-        buyer: "Organizations that need AI risk management built into the architecture and are pursuing ISO 42001 certification-ready documentation.",
+        buyer: "Organizations that need AI risk management built into the architecture and want ISO 42001-aligned documentation their reviewers can use.",
       },
       {
         name: "EU AI Act Conformity Program",
-        desc: "Full conformity documentation, technical files, and governance controls for organizations subject to the EU AI Act, structured for audit readiness.",
+        desc: "Full conformity documentation, technical files, and governance controls for organizations subject to the EU AI Act, structured so your reviewers can trace the evidence.",
         price: "$75–200K",
         duration: "4–8 months",
-        buyer: "Organizations subject to the EU AI Act that need full conformity documentation and technical files, structured for audit readiness.",
+        buyer: "Organizations subject to the EU AI Act that need full conformity documentation and technical files, structured so your reviewers can trace the evidence.",
       },
       {
         name: "Fractional AI Governance Officer",
@@ -139,6 +144,7 @@ export const PRACTICES: Practice[] = [
       },
       {
         name: "Standing Watch Assessment",
+        core: true,
         desc: "Reconciles the agent inventory you already have — from your control plane, platform exports, or a manual list; Tioga does not compete with discovery tooling — and adds what those tools don't: a qualification register and autonomy-tier map, a cross-vendor spend arbitration baseline, a first behavioral probe run across two or more systems, and a seeded findings ledger you keep.",
         price: "$15–35K",
         duration: "3–4 weeks",
@@ -167,3 +173,5 @@ export const PRACTICES: Practice[] = [
     ],
   },
 ];
+
+export const isCore = (o: Offer): boolean => o.core === true;

@@ -72,6 +72,12 @@ const nextConfig = {
       { source: "/demos/migration-assessment", destination: "/demos/fusion-ai-readiness-assessment", permanent: true },
       { source: "/engineering/migration-assessment", destination: "/engineering/fusion-ai-readiness-assessment", permanent: true },
       { source: "/solutions/ebs-to-s4hana", destination: "/solutions/oracle", permanent: true },
+      // Renamed 2026-12-12: the Marble demo was retitled from "Audit" to "Test" (wording rule), so old links keep working.
+      { source: "/demos/marble-world-audit", destination: "/demos/marble-world-test", permanent: true },
+      // 2026-12-12 relaunch: one lead offer. The Fit Check became the Scoping Session (shown on /services)
+      // and the Discovery Sprint was merged into the Pre-Release Write Test. The old page files stay in the repo, unlinked.
+      { source: "/ai-fit-check", destination: "/pre-release-write-test", permanent: true },
+      { source: "/discovery-sprint", destination: "/pre-release-write-test", permanent: true },
     ];
   },
 };
