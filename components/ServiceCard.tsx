@@ -38,10 +38,10 @@ export default function ServiceCard({ offer }: { offer: Offer }) {
           </Field>
           <Field label="Starts with">
             <span className="text-sm" style={{ color: "var(--text)" }}>
-              <Link href="/discovery-sprint" className="underline underline-offset-2 hover:text-[var(--accent)] transition-colors">
-                5-day Discovery Sprint
+              <Link href="/pre-release-write-test" className="underline underline-offset-2 hover:text-[var(--accent)] transition-colors">
+                Pre-Release Write Test
               </Link>
-              , $5,000 credited
+              , then scoped in writing on request
             </span>
           </Field>
         </div>

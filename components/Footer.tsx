@@ -17,11 +17,13 @@ export default function Footer() {
           <span>Tioga AI</span>
         </Link>
         <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs">
+          <Link href="/pre-release-write-test" className="hover:text-[var(--text)] transition-colors">Pre-Release Write Test</Link>
+          <Link href="/sample-decision-record" className="hover:text-[var(--text)] transition-colors">Sample record</Link>
+          <Link href="/for-implementation-partners" className="hover:text-[var(--text)] transition-colors">For partners</Link>
           <Link href="/services" className="hover:text-[var(--text)] transition-colors">Services</Link>
           <Link href="/services/other-engagements" className="hover:text-[var(--text)] transition-colors">Other engagements</Link>
-          <Link href="/demos" className="hover:text-[var(--text)] transition-colors">Live Demos</Link>
+          <Link href="/demos" className="hover:text-[var(--text)] transition-colors">Demos</Link>
           <Link href="/proof" className="hover:text-[var(--text)] transition-colors">Proof</Link>
-          <Link href="/#process" className="hover:text-[var(--text)] transition-colors">Process</Link>
           <Link href="/mcp" className="hover:text-[var(--text)] transition-colors">MCP</Link>
           <Link href="/engineering" className="hover:text-[var(--text)] transition-colors">Engineering</Link>
           <Link href="/articles" className="hover:text-[var(--text)] transition-colors">Articles</Link>

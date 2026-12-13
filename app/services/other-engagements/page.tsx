@@ -21,18 +21,18 @@ export default function OtherEngagementsPage() {
       <section className="pt-36 pb-20 px-6 max-w-5xl mx-auto">
         <h1 className="text-4xl font-bold mb-6" style={{ color: "var(--text)" }}>Other engagements</h1>
         <p className="text-[var(--text-muted)] text-lg max-w-2xl leading-relaxed mb-4">
-          The rest of Tioga AI&apos;s sixteen engagements. Some show a price range and timeline; build and write-path engagements are scoped on request. The core engagements are on the{" "}
+          The rest of Tioga AI&apos;s sixteen engagements. Some show a price range and timeline; build and write-path engagements are scoped on request. The published offers are on the{" "}
           <Link href="/services" style={{ color: "var(--accent)" }} className="underline hover:text-[var(--text)] transition-colors">
             Services
           </Link>{" "}
           page.
         </p>
         <p className="text-[var(--text-muted)] text-sm max-w-2xl leading-relaxed mb-16">
-          Every engagement starts with a 5-day{" "}
-          <Link href="/discovery-sprint" style={{ color: "var(--accent)" }} className="underline hover:text-[var(--text)] transition-colors">
-            Discovery Sprint
-          </Link>{" "}
-          ($5,000 flat, prototype included) that scopes the work before any larger commitment, credited toward the engagement if you move forward.
+          Other work is quoted only when a buyer asks in writing. The published offer is the{" "}
+          <Link href="/pre-release-write-test" style={{ color: "var(--accent)" }} className="underline hover:text-[var(--text)] transition-colors">
+            Pre-Release Write Test
+          </Link>
+          .
         </p>
 
         <div className="space-y-16">

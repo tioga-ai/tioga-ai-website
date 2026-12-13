@@ -1,3 +1,4 @@
+import { OFFER, SCOPING } from "@/lib/offer-config";
 // Free, rules-based self-check on ONE agent-to-ERP/CRM write path. Every
 // question is a control point on the write itself (credential, path,
 // attribution, policy, approval, verification, rollback, evidence, owner,
@@ -165,8 +166,9 @@ export interface ExposureResult {
 }
 
 const ROUTES: Record<RouteId, Omit<Route, "reason">> = {
-  "fit-check": { id: "fit-check", name: "AI Fit Check", price: "$1,500 · one day", href: "/ai-fit-check" },
-  sprint: { id: "sprint", name: "Discovery Sprint", price: "$5,000 · five days", href: "/discovery-sprint" },
+  // Relaunch 2026-12-12: the Fit Check is now the Scoping Session and the Sprint is the Pre-Release Write Test (ids kept so scoring logic is unchanged).
+  "fit-check": { id: "fit-check", name: SCOPING.name, price: `${SCOPING.price} · half a day`, href: SCOPING.slug },
+  sprint: { id: "sprint", name: OFFER.name, price: `${OFFER.price} · ${OFFER.termBusinessDays} business days`, href: OFFER.slug },
   "standing-watch": {
     id: "standing-watch",
     name: "Standing Watch Assessment",
