@@ -5,17 +5,17 @@ import { FEATURED_DEMOS } from "@/lib/featured-demos";
 import { OFFER, SAMPLE_RECORD_PATH } from "@/lib/offer-config";
 
 export const metadata: Metadata = {
-  title: "Live AI Demos",
+  title: "Demos",
   description:
     "Four interactive demos of what a write-capable agent can reach and what stops it. Each states whether it uses synthetic data or recorded data from Tioga's own estate. For the lead deliverable, see the synthetic sample decision record.",
   alternates: { canonical: "/demos" },
   openGraph: {
-    title: "Live AI Demos — Tioga AI",
+    title: "Demos — Tioga AI",
     description: "Four interactive demos of what a write-capable agent can reach and what stops it.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Live AI Demos — Tioga AI",
+    title: "Demos — Tioga AI",
     description: "Four interactive demos of what a write-capable agent can reach and what stops it.",
   },
 };
