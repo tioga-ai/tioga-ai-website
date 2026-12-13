@@ -3,9 +3,9 @@ import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
-import ChatWidget from "@/components/ChatWidget";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import { OFFER } from "@/lib/offer-config";
 
 // Audit-ledger redesign, 2026-09-01: Libre Franklin (headings — document/
 // masthead authority) + Spectral (body — built for on-screen reading, reads
@@ -56,14 +56,17 @@ const monoFont = localFont({
   preload: false,
 });
 
+const SITE_TITLE = "Tioga AI — Test Your AI Agent's Write Path Before Go-Live";
+const SITE_DESCRIPTION =
+  `A customer-side test of one AI agent's write path before it goes live in finance: ${OFFER.name}, ${OFFER.price} fixed, ${OFFER.termBusinessDays} business days from access, with a decision record you keep and can re-run.`;
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://tioga.ai"),
   title: {
-    default: "Tioga AI — AI Agents, Built and Governed in Your Real Systems",
+    default: SITE_TITLE,
     template: "%s — Tioga AI",
   },
-  description:
-    "Tioga AI builds AI agents inside the systems you already run — from SAP and Oracle to Salesforce, Snowflake, and QuickBooks — with governance mapped to NIST AI RMF, ISO 42001, and the EU AI Act built in, not bolted on.",
+  description: SITE_DESCRIPTION,
   alternates: {
     canonical: "/",
   },
@@ -76,18 +79,16 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
   openGraph: {
-    title: "Tioga AI — AI Agents, Built and Governed in Your Real Systems",
-    description:
-      "Tioga AI builds AI agents inside the systems you already run — from SAP and Oracle to Salesforce, Snowflake, and QuickBooks — with governance mapped to NIST AI RMF, ISO 42001, and the EU AI Act built in, not bolted on.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     url: "https://tioga.ai",
     siteName: "Tioga AI",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tioga AI — AI Agents, Built and Governed in Your Real Systems",
-    description:
-      "Tioga AI builds AI agents inside the systems you already run — from SAP and Oracle to Salesforce, Snowflake, and QuickBooks — with governance mapped to NIST AI RMF, ISO 42001, and the EU AI Act built in, not bolted on.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
   },
 };
 
@@ -101,17 +102,12 @@ export default function RootLayout({
     "@type": "ProfessionalService",
     name: "Tioga AI",
     url: "https://tioga.ai",
-    description:
-      "Tioga AI builds AI agents inside the systems businesses already run — from SAP and Oracle to Salesforce, Snowflake, and QuickBooks — with NIST AI RMF, ISO 42001, and EU AI Act governance built into the architecture.",
+    description: SITE_DESCRIPTION,
     areaServed: "Global",
     knowsAbout: [
-      "Oracle ERP",
-      "SAP",
-      "Model Context Protocol",
-      "AI agent implementation",
-      "NIST AI RMF",
-      "ISO 42001",
-      "EU AI Act",
+      "AI agent write-path testing",
+      "Pre-release testing of AI agents",
+      "Approval controls for AI agents in finance",
     ],
   };
 
@@ -128,7 +124,6 @@ export default function RootLayout({
         <Nav />
         {children}
         <Footer />
-        <ChatWidget />
         <Analytics />
         <SpeedInsights />
       </body>
