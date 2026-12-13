@@ -7,6 +7,16 @@ import { NextRequest } from "next/server";
 export const runtime = "nodejs";
 
 export async function POST(req: NextRequest) {
+  // The chatbot is removed from the site layout (relaunch 2026-12-12). The code
+  // stays so it can return, but the endpoint is inert unless CHAT_ENABLED is
+  // exactly "1". Checked first: no rate limit, parsing or model call happens.
+  if (process.env.CHAT_ENABLED !== "1") {
+    return new Response(JSON.stringify({ error: "The chat assistant is not available." }), {
+      status: 410,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+
   // Rate limiting
   const ip = getClientIp(req);
   const { allowed } = rateLimit(ip, 100);
