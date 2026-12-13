@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "nodejs";
-export const alt = "Tioga AI — Enterprise AI Implementation";
+export const alt = "Tioga AI — Pre-Release Write Test for AI agents";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -52,7 +52,7 @@ export default async function OpengraphImage() {
               maxWidth: "980px",
             }}
           >
-            Enterprise AI, actually connected to your systems.
+            Test your AI agent's write path before it goes live.
           </div>
           <div
             style={{
@@ -62,7 +62,7 @@ export default async function OpengraphImage() {
               lineHeight: 1.5,
             }}
           >
-            Production-ready AI agents, MCP integrations, and governed automation — built by the founder who gets AI live, not just prototyped.
+            A customer-side test of one agent in one workflow, in your own configuration. Fixed fee, and a decision record you keep.
           </div>
         </div>
 

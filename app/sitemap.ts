@@ -20,13 +20,15 @@ const BASE_URL = "https://tioga.ai";
 // Routes that set robots: { index: false } — a noindex page should not be
 // advertised in the sitemap (contradictory signal to crawlers). Keep in sync
 // with each page's own metadata.
-const NOINDEX_ROUTES = new Set(["/lp/standing-watch", "/present/governed-agent", "/proof/replay", "/proof/claims", "/working-with-us", "/report-card", "/services/other-engagements"]);
+const NOINDEX_ROUTES = new Set(["/lp/standing-watch", "/present/governed-agent", "/proof/replay", "/proof/claims", "/working-with-us", "/report-card", "/services/other-engagements", "/demos/all", "/ai-fit-check", "/discovery-sprint"]);
+// 2026-12-12: /ai-fit-check and /discovery-sprint 308-redirect to the offer page (next.config.js) and /demos/all is the unlinked full demo index.
 
 // Priority tiers by path shape — same rough weighting the old hand-written
 // list used (home highest, top-level sections next, nested/legal lowest),
 // just derived from the route instead of re-typed per entry.
 function priorityFor(route: string): number {
   if (route === "/") return 1.0;
+  if (route === "/pre-release-write-test") return 0.9;
   const depth = route.split("/").filter(Boolean).length;
   if (route === "/privacy" || route === "/terms") return 0.3;
   if (depth === 1) return 0.8;
