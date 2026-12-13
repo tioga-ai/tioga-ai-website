@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { OFFER, SAMPLE_RECORD_PATH, PARTNER_PATH } from "@/lib/offer-config";
 
 export default function Footer() {
   return (
@@ -17,9 +18,9 @@ export default function Footer() {
           <span>Tioga AI</span>
         </Link>
         <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs">
-          <Link href="/pre-release-write-test" className="hover:text-[var(--text)] transition-colors">Pre-Release Write Test</Link>
-          <Link href="/sample-decision-record" className="hover:text-[var(--text)] transition-colors">Sample record</Link>
-          <Link href="/for-implementation-partners" className="hover:text-[var(--text)] transition-colors">For partners</Link>
+          <Link href={OFFER.slug} className="hover:text-[var(--text)] transition-colors">{OFFER.name}</Link>
+          <Link href={SAMPLE_RECORD_PATH} className="hover:text-[var(--text)] transition-colors">Sample record</Link>
+          <Link href={PARTNER_PATH} className="hover:text-[var(--text)] transition-colors">For partners</Link>
           <Link href="/services" className="hover:text-[var(--text)] transition-colors">Services</Link>
           <Link href="/services/other-engagements" className="hover:text-[var(--text)] transition-colors">Other engagements</Link>
           <Link href="/demos" className="hover:text-[var(--text)] transition-colors">Demos</Link>

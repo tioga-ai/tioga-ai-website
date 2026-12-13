@@ -2,7 +2,7 @@ import { ogCard, OG_SIZE } from "@/lib/og-card";
 import { OFFER } from "@/lib/offer-config";
 
 export const runtime = "nodejs";
-export const alt = "Pre-Release Write Test: a fixed-fee test of one AI agent's write path before go-live";
+export const alt = `${OFFER.name}: a fixed-fee test of one AI agent's write path before go-live`;
 export const size = OG_SIZE;
 export const contentType = "image/png";
 

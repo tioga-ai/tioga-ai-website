@@ -213,19 +213,19 @@ export function scoreExposure(answers: Record<string, Answer | undefined>): Expo
     route = {
       ...ROUTES.sprint,
       reason:
-        "Several core write-path controls are known to be missing, so there is enough to scope. A five-day Sprint builds a working, governed version of one write path on a read-only sandbox or scoped sample data, plus a delivery plan.",
+        "Several core write-path controls are known to be missing, so there is enough to scope. A write test tries to make one agent post what it should not, in your own configuration and test environment, and gives you a decision record.",
     };
   } else if (unconfirmed >= 4) {
     route = {
       ...ROUTES["fit-check"],
       reason:
-        "Too many of these controls are unconfirmed to say where the write path stands. A one-day, written go / no-go call is the cheapest way to find out before committing more.",
+        "Too many of these controls are unconfirmed to say where the write path stands. A half-day remote session with no system access ranks the workflows by write exposure and gives a one-page written result, the cheapest way to find out before committing more.",
     };
   } else if (exposed >= 1) {
     route = {
       ...ROUTES.sprint,
       reason:
-        "You know what is missing and have a bounded workflow. A five-day Sprint builds a working, governed version of one write path on a read-only sandbox or scoped sample data, plus a delivery plan.",
+        "You know what is missing and have a bounded workflow. A write test tries to make one agent post what it should not, in your own configuration and test environment, and gives you a decision record.",
     };
   } else {
     route = {

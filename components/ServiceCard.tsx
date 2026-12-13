@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Offer } from "@/lib/practices";
+import { OFFER } from "@/lib/offer-config";
 
 // One labeled field of a service card. Each field is its own <dl> with a single dt/dd pair, which keeps the
 // definition-list markup valid wherever it sits in the grid. Label style follows design.md ("Small caps labels").
@@ -38,8 +39,8 @@ export default function ServiceCard({ offer }: { offer: Offer }) {
           </Field>
           <Field label="Starts with">
             <span className="text-sm" style={{ color: "var(--text)" }}>
-              <Link href="/pre-release-write-test" className="underline underline-offset-2 hover:text-[var(--accent)] transition-colors">
-                Pre-Release Write Test
+              <Link href={OFFER.slug} className="underline underline-offset-2 hover:text-[var(--accent)] transition-colors">
+                {OFFER.name}
               </Link>
               , then scoped in writing on request
             </span>

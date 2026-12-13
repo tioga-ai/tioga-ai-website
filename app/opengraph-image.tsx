@@ -1,7 +1,8 @@
 import { ImageResponse } from "next/og";
+import { OFFER } from "@/lib/offer-config";
 
 export const runtime = "nodejs";
-export const alt = "Tioga AI — Pre-Release Write Test for AI agents";
+export const alt = `Tioga AI — ${OFFER.name} for AI agents`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

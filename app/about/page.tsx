@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FOUNDER } from "@/lib/site-config";
+import { OFFER, SCOPING } from "@/lib/offer-config";
 
 export const metadata: Metadata = {
   title: "About",
@@ -132,13 +133,13 @@ export default function AboutPage() {
               Contact
             </Link>
             . A{" "}
-            <Link href="/pre-release-write-test" style={{ color: "var(--accent)" }} className="underline underline-offset-2 hover:text-[var(--text)] transition-colors">
-              Pre-Release Write Test
+            <Link href={OFFER.slug} style={{ color: "var(--accent)" }} className="underline underline-offset-2 hover:text-[var(--text)] transition-colors">
+              {OFFER.name}
             </Link>{" "}
             is the fastest way to see how this practice actually operates on
             your own workflow — or the{" "}
-            <Link href="/services" style={{ color: "var(--accent)" }} className="underline underline-offset-2 hover:text-[var(--text)] transition-colors">
-              Scoping Session
+            <Link href={SCOPING.slug} style={{ color: "var(--accent)" }} className="underline underline-offset-2 hover:text-[var(--text)] transition-colors">
+              {SCOPING.name}
             </Link>{" "}
             if you want a cheaper, lower-commitment first look.
           </p>
