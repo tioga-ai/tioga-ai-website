@@ -330,11 +330,11 @@ export default function TrustPage() {
             Ten of Tioga AI&apos;s sixteen engagements are governance-focused.
           </p>
           <Link
-            href="/services"
+            href="/services/other-engagements"
             className="px-8 py-3.5 rounded-xl font-semibold transition-all hover:border-slate-500 hover:text-[var(--text)] inline-block"
             style={{ border: "1px solid var(--border)", color: "var(--text-muted)" }}
           >
-            See all sixteen offers →
+            See the other engagements →
           </Link>
         </div>
       </section>

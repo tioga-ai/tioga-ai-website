@@ -11,8 +11,8 @@ export const metadata: Metadata = {
   title: `${OFFER.name}: test an AI agent's write path before go-live`,
   description: DESC,
   alternates: { canonical: OFFER.slug },
-  openGraph: { images: ["/opengraph-image"], title: `${OFFER.name} — Tioga AI`, description: DESC },
-  twitter: { card: "summary_large_image", title: `${OFFER.name} — Tioga AI`, description: DESC, images: ["/opengraph-image"] },
+  openGraph: { title: `${OFFER.name} — Tioga AI`, description: DESC },
+  twitter: { card: "summary_large_image", title: `${OFFER.name} — Tioga AI`, description: DESC },
 };
 
 const link = "underline underline-offset-2 hover:text-[var(--text)] transition-colors";

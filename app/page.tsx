@@ -46,7 +46,7 @@ export default function HomePage() {
 
         <WhatThisIsNot className="mb-8" />
 
-        <div className="flex flex-col sm:flex-row gap-4">
+        <div className="flex flex-col sm:flex-row gap-4" data-testid="hero-cta-group">
           <TrackedCTA
             href={SAMPLE_RECORD_PATH}
             event="cta_see_sample_record"
