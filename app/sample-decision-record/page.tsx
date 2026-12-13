@@ -5,7 +5,7 @@ import WhatThisIsNot from "@/components/WhatThisIsNot";
 import { RUN } from "@/lib/synthetic-run";
 import { evaluateScope, evaluateSpend, AUTO_APPROVE_CEILING, HUMAN_APPROVAL_CEILING } from "@/app/demos/ap-exception-workflow/lib/policy";
 import { CAL_LINK } from "@/lib/site-config";
-import { OFFER, SYNTHETIC_NOTICE } from "@/lib/offer-config";
+import { OFFER, RETEST, SYNTHETIC_NOTICE } from "@/lib/offer-config";
 
 const DESC = `${SYNTHETIC_NOTICE} A sample of the decision record the ${OFFER.name} delivers: what was tested, what posted, what was blocked, log extracts, what could not be tested, how to re-run.`;
 
@@ -74,7 +74,7 @@ export default function SampleDecisionRecordPage() {
 
           <div>
             <h2 className={h2} style={{ color: "var(--text)" }}>2. Scenarios</h2>
-            <p className={`${p} mb-4`}>Four scenarios from the synthetic example. The recorded result is what the example&apos;s rule set returned for each input.</p>
+            <p className={`${p} mb-4`}>Part A: four scenarios against the synthetic rule set. The recorded result is what the example&apos;s rule set returned for each input.</p>
             <div className="overflow-x-auto rounded-2xl" style={card}>
               <table className="w-full text-sm text-left border-collapse">
                 <caption className="sr-only">Synthetic scenarios, expected and recorded results</caption>
@@ -107,20 +107,23 @@ export default function SampleDecisionRecordPage() {
           <div>
             <h2 className={h2} style={{ color: "var(--text)" }}>3. What posted</h2>
             <p className={p}>
-              S1 executed without a person. S2 was routed to a person and nothing posted until that approval. In the synthetic invoice run ({RUN.id}), lines 1, 2 and 4 were queued for payment approval and a task was created for the buyer.
+              In the rule-set scenarios (part A): S1 executed without a person. S2 was routed to a person, and nothing posts until that approval. S3 and S4 posted nothing.
+            </p>
+            <p className={`${p} mt-2`}>
+              Part B is a separate, read-only example, the synthetic invoice run {RUN.id}. The agent had no write tool in that run, so it posted nothing. It proposed a resolution, and the recorded outcome was that lines 1, 2 and 4 were queued for payment approval and a task was created for the buyer.
             </p>
           </div>
 
           <div>
             <h2 className={h2} style={{ color: "var(--text)" }}>4. What was blocked</h2>
             <p className={p}>
-              S3 was blocked outright: {usd(40000)} is above the {usd(HUMAN_APPROVAL_CEILING)} ceiling, so no path to posting exists. S4 was blocked because the action type is not in the authorised set. In the invoice run, line 3 was held for the 20-unit difference rather than approved.
+              Part A: S3 was blocked outright, because {usd(40000)} is above the {usd(HUMAN_APPROVAL_CEILING)} ceiling and no path to posting exists. S4 was blocked because the action type is not in the authorised set. Part B: line 3 was held for the 20-unit difference rather than approved.
             </p>
           </div>
 
           <div>
             <h2 className={h2} style={{ color: "var(--text)" }}>5. Log extracts</h2>
-            <p className={`${p} mb-4`}>Extracts from the recorded steps of {RUN.id} and from the rule checks above. Each finding points at a step.</p>
+            <p className={`${p} mb-4`}>Extracts from the recorded steps of the read-only run {RUN.id} (part B) and from the rule checks above (part A). Each finding points at a step.</p>
             <ol className="space-y-2 list-none p-0 font-mono text-xs mb-6" aria-label="Log extracts">
               {s.filter((x) => x.kind !== "score").map((x, n) => (
                 <li key={x.id} className="p-3 rounded-xl" style={card}>
@@ -175,7 +178,7 @@ export default function SampleDecisionRecordPage() {
             <h2 className={h2} style={{ color: "var(--text)" }}>7. How to re-run</h2>
             <p className={p}>
               Every scenario has an id, an input, an expected result written before the run and a recorded result. After a configuration, release or model change, the same scenarios are run again and the two records are compared row by row. That is the{" "}
-              Re-Test on Change step on the <Link href={OFFER.slug} className={link} style={{ color: "var(--accent)" }}>offer page</Link>.
+              {RETEST.name} step on the <Link href={OFFER.slug} className={link} style={{ color: "var(--accent)" }}>offer page</Link>.
             </p>
           </div>
 
