@@ -55,7 +55,7 @@ const SECURITY_PRACTICES = [
   "Content-Security-Policy on every response — scripts and connections limited to this site plus Vercel's analytics endpoints, no framing by other sites (frame-ancestors 'none'), no plugin/object embeds, no eval. Inline scripts are currently allowed (needed for Next.js hydration today). A stricter nonce-based policy that removes that allowance is not in place.",
   "X-Frame-Options: DENY, X-Content-Type-Options: nosniff, and a locked-down Permissions-Policy blocking camera/microphone/geolocation access sitewide.",
   "Per-IP rate limiting on every demo and API endpoint, as a speed bump against casual abuse of the shared model budget. The counter is held in server memory, so it resets on a restart and is not shared across servers; it is not a hard enforcement boundary.",
-  "No demo or chat submission is retained after the response is generated — see the Privacy Policy for the full breakdown, endpoint by endpoint.",
+  "No demo submission is retained after the response is generated — see the Privacy Policy for the full breakdown, endpoint by endpoint.",
   "No API keys or secrets ship to the browser — every model call is proxied through a server-side route.",
 ];
 
@@ -227,13 +227,11 @@ export default function TrustPage() {
               </p>
             </div>
             <div className="p-6 rounded-2xl" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
-              <p className="text-sm font-semibold mb-1.5" style={{ color: "var(--text)" }}>Chat widget</p>
+              <p className="text-sm font-semibold mb-1.5" style={{ color: "var(--text)" }}>Chat assistant</p>
               <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-                The chat bubble in the corner of the site is Anthropic&apos;s
-                Claude, streaming replies to you live. Nobody reviews its
-                messages before you see them — that&apos;s the nature of a
-                real-time chat. It says so at the start of every
-                conversation, not just here.
+                The site does not currently show a chat assistant. To reach
+                Tioga AI, use the contact form or the email address shown on
+                the Contact page.
               </p>
             </div>
           </div>

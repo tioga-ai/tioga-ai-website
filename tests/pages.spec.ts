@@ -397,9 +397,10 @@ test("final QA wording and consistency fixes stay in place", async ({ request })
   expect(terms).not.toMatch(/doing business as/i);
   expect(terms).toMatch(/operates the Tioga AI brand/);
 
-  // Privacy: the chat route stores nothing and the widget keeps no history outside the tab.
+  // Privacy: no chat assistant is shown, so the page must not describe a live one.
   const privacy = await bodyText(request, "/privacy");
-  expect(privacy).toMatch(/lives only in your open browser tab/);
+  expect(privacy).toMatch(/does not currently show a chat assistant/);
+  expect(privacy).not.toMatch(/lives only in your open browser tab/);
   expect(privacy).not.toMatch(/not stored after your browser session ends/);
 
   // Ledger: the one free-pool call carried a small cost, so none settle at exactly $0 —

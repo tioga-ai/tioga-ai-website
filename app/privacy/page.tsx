@@ -107,8 +107,8 @@ export default function PrivacyPage() {
             Parties below for the mail provider that transmits it.
           </p>
           <p>
-            <strong style={{ color: "var(--text)" }}>Chat widget.</strong> Messages you
-            send to the chat assistant are sent to Claude to generate a reply. Tioga AI does not store them: the conversation lives only in your open browser tab and is gone when you close or reload it. Anthropic handles the text under its own retention terms (see Third Parties below).
+            <strong style={{ color: "var(--text)" }}>Chat assistant.</strong> The site does
+            not currently show a chat assistant, so no chat messages are collected through it. Use the contact form or the email address on the Contact page to reach us.
           </p>
           <p>
             <strong style={{ color: "var(--text)" }}>Build log email updates.</strong> If
@@ -153,7 +153,7 @@ export default function PrivacyPage() {
             <li>
               <strong style={{ color: "var(--text)" }}>Anthropic</strong> (Claude API) —
               processes the text you submit to generate classifications, demo
-              outputs, and chat replies, per{" "}
+              and outputs, per{" "}
               <a
                 href="https://www.anthropic.com/legal/privacy"
                 target="_blank"
@@ -206,7 +206,7 @@ export default function PrivacyPage() {
           <p>
             Contact-form submissions live in the founder&apos;s email inbox for
             as long as needed to respond to and follow up on your inquiry.
-            Demo and chat submissions are not retained at all — see above.
+            Demo submissions are not retained at all — see above.
           </p>
         </Section>
 
