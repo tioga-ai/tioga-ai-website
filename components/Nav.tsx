@@ -82,7 +82,7 @@ export default function Nav() {
         </Link>
 
         {/* Desktop links */}
-        <div className="hidden md:flex items-center gap-8 text-base text-[var(--text-muted)] font-semibold">
+        <div className="hidden lg:flex items-center gap-6 text-base text-[var(--text-muted)] font-semibold">
           {links.map((l) => (
             <Link
               key={l.href}
@@ -100,7 +100,7 @@ export default function Nav() {
         <div className="flex items-center gap-3">
           <Link
             href="/contact"
-            className="hidden md:inline-flex px-5 py-2.5 rounded-lg text-base font-medium text-white transition-all hover:opacity-90"
+            className="hidden lg:inline-flex px-5 py-2.5 rounded-lg text-base font-medium text-white transition-all hover:opacity-90"
             style={{ background: "var(--accent-dark)" }}
           >
             Get Started
@@ -110,7 +110,7 @@ export default function Nav() {
           <button
             ref={toggleRef}
             onClick={() => setMenuOpen(!menuOpen)}
-            className="md:hidden flex flex-col gap-1.5 p-2 rounded-lg transition-colors hover:bg-black/5"
+            className="lg:hidden flex flex-col gap-1.5 p-2 rounded-lg transition-colors hover:bg-black/5"
             aria-label="Toggle menu"
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-menu"
@@ -134,7 +134,7 @@ export default function Nav() {
       {/* Mobile dropdown */}
       <div
         id="mobile-nav-menu"
-        className="fixed top-[65px] left-0 right-0 z-40 md:hidden transition-all duration-200 overflow-hidden"
+        className="fixed top-[65px] left-0 right-0 z-40 lg:hidden transition-all duration-200 overflow-hidden"
         aria-hidden={!menuOpen}
         style={{
           maxHeight: menuOpen ? "520px" : "0px",
