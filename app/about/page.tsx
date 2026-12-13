@@ -1,21 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FOUNDER } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Tioga AI is built by its founder — decades in enterprise systems and governance, now building AI agents on the same terrain, with compliance built in from day one.",
+    "Tioga AI is a principal-led practice: the person who scopes a test is the person who runs it and writes the decision record. Decades in enterprise systems and governance.",
   alternates: { canonical: "/about" },
   openGraph: {
     images: ["/opengraph-image"],
     title: "About — Tioga AI",
     description:
-      "Decades in enterprise systems and governance, now building AI agents on the same terrain.",
+      "A principal-led practice. Decades in enterprise systems and governance.",
   },
   twitter: {
     card: "summary_large_image",
     title: "About — Tioga AI",
-    description: "Decades in enterprise systems and governance, now building AI agents on the same terrain.",
+    description: "A principal-led practice. Decades in enterprise systems and governance.",
     images: ["/opengraph-image"],
   },
 };
@@ -51,6 +52,26 @@ export default function AboutPage() {
           Principal-led.<br />
           <span style={{ color: "var(--accent)" }}>Run against real systems.</span>
         </h1>
+
+        {/* Name, history and link render only when filled in lib/site-config.ts (FOUNDER); all are empty
+            until the prior-employer check is done, so nothing placeholder-like shows today. */}
+        {FOUNDER.name ? (
+          <div className="mb-10 max-w-2xl">
+            <p className="text-xl font-semibold" style={{ color: "var(--text)" }}>{FOUNDER.name}</p>
+            {FOUNDER.linkedinUrl ? (
+              <a href={FOUNDER.linkedinUrl} rel="noopener noreferrer" className="text-sm underline underline-offset-2 hover:text-[var(--text)] transition-colors" style={{ color: "var(--accent)" }}>
+                LinkedIn
+              </a>
+            ) : null}
+          </div>
+        ) : null}
+        {FOUNDER.operatingHistory.length > 0 ? (
+          <ul className="list-disc pl-5 space-y-1 text-sm text-[var(--text-muted)] max-w-2xl mb-10">
+            {FOUNDER.operatingHistory.map((h) => (
+              <li key={h}>{h}</li>
+            ))}
+          </ul>
+        ) : null}
 
         <div className="space-y-5 text-lg text-[var(--text-muted)] leading-relaxed max-w-2xl mb-14">
           <p>
@@ -111,13 +132,13 @@ export default function AboutPage() {
               Contact
             </Link>
             . A{" "}
-            <Link href="/discovery-sprint" style={{ color: "var(--accent)" }} className="underline underline-offset-2 hover:text-[var(--text)] transition-colors">
-              Discovery Sprint
+            <Link href="/pre-release-write-test" style={{ color: "var(--accent)" }} className="underline underline-offset-2 hover:text-[var(--text)] transition-colors">
+              Pre-Release Write Test
             </Link>{" "}
-            is the fastest way to test how this practice actually operates on
+            is the fastest way to see how this practice actually operates on
             your own workflow — or the{" "}
-            <Link href="/ai-fit-check" style={{ color: "var(--accent)" }} className="underline underline-offset-2 hover:text-[var(--text)] transition-colors">
-              AI Fit Check
+            <Link href="/services" style={{ color: "var(--accent)" }} className="underline underline-offset-2 hover:text-[var(--text)] transition-colors">
+              Scoping Session
             </Link>{" "}
             if you want a cheaper, lower-commitment first look.
           </p>
