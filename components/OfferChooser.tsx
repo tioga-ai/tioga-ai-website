@@ -32,7 +32,7 @@ export const CHOICES = [
     event: "cta_book_discovery_sprint",
   },
   {
-    eyebrow: "We already run agents and need proof",
+    eyebrow: "We already run agents and need evidence of how they behave",
     name: "Standing Watch Assessment",
     price: "$15–35K",
     duration: "3–4 weeks · scoped to your estate",
