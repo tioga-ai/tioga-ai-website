@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { OFFER, SCOPING } from "../lib/offer-config";
 
 // Free exposure check (2026-09-19 competitive decision): rules-based, all in
 // the browser. Key behaviours guarded here: "Not sure" is never counted as
@@ -23,7 +24,7 @@ async function answerAll(page: Page, label: "Yes" | "No" | "Not sure") {
   }
 }
 
-test("all 'Not sure' is reported as unconfirmed, never as exposed, and routes to the Fit Check", async ({ page }) => {
+test("all 'Not sure' is reported as unconfirmed, never as exposed, and routes to the Scoping Session", async ({ page }) => {
   await page.goto("/demos/agent-write-path-exposure-check");
   await answerAll(page, "Not sure");
   await page.getByRole("button", { name: "See my exposure read" }).click();
@@ -31,7 +32,7 @@ test("all 'Not sure' is reported as unconfirmed, never as exposed, and routes to
   await expect(result.getByText("Exposure unclear")).toBeVisible();
   await expect(page.getByTestId("wpec-count-exposed")).toHaveText("0");
   await expect(page.getByTestId("wpec-count-unconfirmed")).toHaveText("12");
-  await expect(result.getByRole("heading", { name: "AI Fit Check" })).toBeVisible();
+  await expect(result.getByRole("heading", { name: SCOPING.name })).toBeVisible();
 });
 
 test("all 'No' shows high exposure, lists core gaps, and suggests the write-path diagnostic", async ({ page }) => {
@@ -41,7 +42,7 @@ test("all 'No' shows high exposure, lists core gaps, and suggests the write-path
   const result = page.getByTestId("wpec-result");
   await expect(result.getByText("High exposure")).toBeVisible();
   await expect(page.getByTestId("wpec-count-exposed")).toHaveText("12");
-  await expect(result.getByRole("heading", { name: "Discovery Sprint" })).toBeVisible();
+  await expect(result.getByRole("heading", { name: OFFER.name })).toBeVisible();
   await expect(result.getByRole("link", { name: /Agent-Ready ERP Diagnostic/ })).toBeVisible();
 });
 
@@ -77,7 +78,7 @@ test("fits a 390px phone without sideways scroll", async ({ page }) => {
   expect(doc).toBeLessThanOrEqual(vw);
 });
 
-test("known core gaps outweigh unknowns: 3+ core 'No' routes to the Sprint even with many 'Not sure'", async ({ page }) => {
+test("known core gaps outweigh unknowns: 3+ core 'No' routes to the Write Test even with many 'Not sure'", async ({ page }) => {
   await page.goto("/demos/agent-write-path-exposure-check");
   const groups = page.getByRole("radiogroup");
   // Questions 1, 3, 4 (identity, application-logic path, attribution) are core.
@@ -87,5 +88,5 @@ test("known core gaps outweigh unknowns: 3+ core 'No' routes to the Sprint even 
   const result = page.getByTestId("wpec-result");
   await expect(result.getByText("High exposure")).toBeVisible();
   await expect(page.getByTestId("wpec-count-unconfirmed")).toHaveText("9");
-  await expect(result.getByRole("heading", { name: "Discovery Sprint" })).toBeVisible();
+  await expect(result.getByRole("heading", { name: OFFER.name })).toBeVisible();
 });

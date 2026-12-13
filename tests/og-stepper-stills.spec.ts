@@ -13,7 +13,7 @@ test.beforeEach(async ({ page }) => {
   );
 });
 
-const OG_ROUTES = ["/solutions/governed-write-path", "/solutions/oracle", "/ai-fit-check", "/demos"];
+const OG_ROUTES = ["/solutions/governed-write-path", "/solutions/oracle", "/pre-release-write-test", "/demos"];
 
 test.describe("per-page Open Graph images", () => {
   for (const route of OG_ROUTES) {

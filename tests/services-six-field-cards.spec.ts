@@ -12,8 +12,9 @@ test.beforeEach(async ({ page }) => {
   );
 });
 
-// Fix 6 (2026-12-12): core engagements on /services (3), the rest on /services/other-engagements (13).
-for (const [path, expected] of [["/services", 3], ["/services/other-engagements", 13]] as const) {
+// Relaunch 2026-12-12: /services shows three rungs (not engagement cards); the engagement cards live on
+// /services/other-engagements (13 non-core).
+for (const [path, expected] of [["/services/other-engagements", 13]] as const) {
   test(`every service card on ${path} shows the six fields in order`, async ({ page }) => {
     await page.goto(path);
     const cards = page.getByTestId("service-card-fields");
@@ -27,20 +28,19 @@ for (const [path, expected] of [["/services", 3], ["/services/other-engagements"
   });
 }
 
-test("Starts with links to the Discovery Sprint and Next step keeps the offer link", async ({ page }) => {
+test("Starts with links to the Pre-Release Write Test and Next step keeps the offer link", async ({ page }) => {
   await page.goto("/services/other-engagements");
   const first = page.getByTestId("service-card-fields").first();
-  await expect(first.getByRole("link", { name: "5-day Discovery Sprint" })).toHaveAttribute("href", "/discovery-sprint");
+  await expect(first.getByRole("link", { name: "Pre-Release Write Test" })).toHaveAttribute("href", "/pre-release-write-test");
   await expect(first.getByRole("link", { name: /Start a conversation about this engagement/ })).toHaveAttribute(
     "href",
     /^\/contact\?offer=/
   );
-  // Standing Watch cards keep their own destination (Assessment is core on /services; Build and Retainer are here).
+  // Standing Watch cards keep their own destination.
   const sw = page.getByRole("link", { name: "See the full Standing Watch ladder →" });
-  await expect(sw).toHaveCount(2);
   await expect(sw.first()).toHaveAttribute("href", "/solutions/standing-watch");
   await page.goto("/services");
-  await expect(page.getByRole("link", { name: "See the full Standing Watch ladder →" })).toHaveCount(1);
+  await expect(page.getByRole("link", { name: "See the full Standing Watch ladder →" })).toHaveCount(0);
 });
 
 test("other-engagements page is linked from /services and the footer, not the primary nav, noindex and not in the sitemap", async ({ page, request }) => {
