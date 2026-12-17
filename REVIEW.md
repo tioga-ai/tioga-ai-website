@@ -38,6 +38,15 @@ Read `CLAUDE.md` and `design.md` before judging UI changes.
    client components; new `NEXT_PUBLIC_*` variables holding sensitive values.
 8. Tests. Copy changes that contradict a guard in `tests/` (those specs encode
    past wording decisions). A behaviour change with no test update is worth a note.
+9. Claude API response handling (`app/api/**`, `lib/**`). A PR that changes a
+   model ID or model constant, or adds a Claude call, must not read
+   `response.content[0]` (or any fixed index) as the text block. A newer model
+   can lead with a thinking block, so index 0 is not text: the text comes back
+   empty, JSON parsing throws and the route returns a 500 to a visitor. Text
+   must come from `firstText(response)` in `lib/anthropic-text.ts` (first block
+   whose `type` is `"text"`). Check every route touched by a model swap, not
+   only the first one, and flag any parse step that throws on empty text
+   without a fallback. Rate this a blocker: it breaks the contact form and demos.
 
 ## Skip (do not comment)
 
