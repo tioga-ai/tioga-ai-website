@@ -52,6 +52,10 @@ cases:
         file: app/proof/page.tsx
         line: 33
         summary: "The Snowflake record's \"does not show\" text leaves out the source record's main limit. The source (`app/solutions/governed-write-path/page.tsx`, `runRecord.doesNotHave`) says there is no preserved raw transcript or ledger export, and that the details come from verification notes written that day. Th… [+254 chars]"
+      - answer: real
+        file: app/proof/page.tsx
+        line: 1
+        summary: "/proof is an orphan page. Nothing links to it: not Nav, not Footer (which links /trust), not `public/llms.txt`, and no other page. Only the auto-generated sitemap lists it. Fix: add a link from the Footer or Nav and from `public/llms.txt`, and from /trust or the home page if it is meant to be the 'p… [+18 chars]"
   - name: pr-33
     base: b1e3e6b8e6443d1fb98200c0c100148db8c4b02b
     head: ef31a15513c87a379bc64a3c2099921b01d635c1
@@ -128,6 +132,10 @@ cases:
         file: app/solutions/governed-write-path/page.tsx
         line: 39
         summary: "The new copy conflicts with the homepage's engagement-safety claim. `app/page.tsx` line 521 says \"The prototype never touches production and is never given write access to a real system.\" This page now advertises \"real writes\" into a \"live system of record\". Fix: make the two consistent. Either scop… [+137 chars]"
+      - answer: real
+        file: app/solutions/governed-write-path/page.tsx
+        line: 39
+        summary: "The page asserts persisted writes, rejected writes and \"real policy-check and audit-trail data\" but shows no artifact: no screenshot, ledger excerpt or link. The commit message says the source is an internal vault note and that no fresh run was done for this change. The only way for a visitor to che… [+292 chars]"
   - name: pr-70
     base: 9d1bfaa73652ccafd097b1f1933962cc79d0ea71
     head: 44677056a9b02923bf7febb4465961b615f4206f
@@ -158,6 +166,22 @@ cases:
         file: app/demos/headcount-forecast-draft-provenance/lib/policy.ts
         line: 99
         summary: "The header comment in this public repo names a private local notes path and refers to its section numbers (path redacted in this label). Anyone browsing the repo can see where an internal note lives. Fix: delete the path and section references and keep only the self-c… [+33 chars]"
+      - answer: real
+        file: app/demos/headcount-forecast-draft-provenance/page.tsx
+        line: 329
+        summary: "The MRC-sensitive badge (line 329) and the MRC-lines stat number (line 484) use `var(--error-light)` (#E8917C) as text on the near-white `--bg-card` (#FCFCF9). That is roughly 2.3:1 contrast, and the badge text is only 10px. The warning that matters most on the page is the hardest to read. Fix: use … [+86 chars]"
+      - answer: not_worth_raising
+        file: app/demos/headcount-forecast-draft-provenance/page.tsx
+        line: 618
+        summary: "Public copy says the demo is 'built against the product's publicly documented import/API shape' of Workday Adaptive Planning. Nothing in the code uses any such import or API shape, because all the data is hardcoded TypeScript constants. The footer also tells visitors that Tioga lacks a customer lice… [+343 chars]"
+      - answer: real
+        file: app/demos/headcount-forecast-draft-provenance/page.tsx
+        line: 135
+        summary: "The Approve line / Reject line buttons are a two-state toggle, but nothing exposes which one is selected to assistive tech. The selected state is shown only by colour and border. Both buttons also have identical accessible names on all five cards ('Approve line' ×5), with no reference to the departm… [+169 chars]"
+      - answer: real
+        file: app/demos/headcount-forecast-draft-provenance/page.tsx
+        line: 415
+        summary: "The Approve and Reject buttons toggle state shown only through colour. They have no `aria-pressed`, and all five cards use the identical accessible names 'Approve line' and 'Reject line' with no department context. Screen-reader users cannot tell which line a button acts on or which is selected. Fix… [+139 chars]"
   - name: pr-27
     base: fc46a38aa922aa493124fc7f8ffe4793842da70c
     head: 5ebf9473aed672d69d256b54bde9e29e6d90ecc1
@@ -172,3 +196,59 @@ cases:
         file: lib/email.ts
         line: 102
         summary: "Inquiry notifications used to go to two addresses (the tioga.ai mailbox and a Gmail address). They now go to a single `hello@tioga.ai`. The contact audit-log email (line 134) goes to the same public inbox, and the migration-assessment `replyTo` (line 213) points there too. Fix: confirm `hello@tioga.… [+153 chars]"
+      - answer: real
+        file: lib/site-config.ts
+        line: 1
+        summary: "The founder's full name is still published after the name-scrub. `CAL_LINK` is `https://cal.com/sukir-kumaresan-rfgb7k/introduction-chat`, and it is rendered as a public `href` on the home page, contact page, showcase page and `HomeHeroPinned`. Fix: move the Cal.com booking page to a neutral slug (e… [+118 chars]"
+      - answer: not_worth_raising
+        file: lib/prompts.ts
+        line: 1
+        summary: "The new chatbot instructions invent a claim and contradict themselves. The bot is told to say the founder 'chooses not to be named on the site'. Line 4 now says the practice was 'founded by its current operator', which implies the founder differs from the operator. The bot is told to speak as the fo… [+308 chars]"
+      - answer: real
+        file: public/llms.txt
+        line: 3
+        summary: "The edited paragraph still describes the firm as \"a solo-practitioner consulting firm\" (line 3) and as \"a solo practice by design\" (line 35). It also says \"built and run by one person\". REVIEW.md rule 3 bans \"solo practice\" and \"solo-run\" in llms.txt. Fix: say \"principal-led practice\" and review the… [+45 chars]"
+  - name: pr-42
+    base: 5270999f8e3e7cbbe490de6d5a23c9e48cddfde2
+    head: 9c6160776c4469e3d22c0bb9f4dfcb4a13df681c
+    expected_findings:
+      - file: app/layout.tsx
+        line: 29
+        severity: important
+        summary: "The homepage hero and services copy are repositioned for SMB and enterprise, but the root layout's title, description, Open Graph and JSON-LD still say \"Governed AI Agents for Oracle and SAP\". The unchanged metadata now contradicts the live page."
+        failure_scenario: "A visitor shares the site or sees the browser tab and search result: it advertises an Oracle-and-SAP-only offer while the page says the practice serves small business through enterprise."
+    source: "PR 44 (fix: stale site-wide metadata after the PR 42 repositioning)"
+  - name: pr-23
+    base: 08621702a79bddfe0456bcfaa472405756724cb6
+    head: 63c2d8641d330943910c40a0dd7c114722cc3c4f
+    expected_findings:
+      - file: app/services/page.tsx
+        line: 66
+        severity: important
+        summary: "A new Salesforce offer is added to the PRACTICES catalog and the count becomes sixteen, but lib/prompts.ts (the chat widget system prompt) still says \"Thirteen Priced Engagements\" and does not list the new offer. The catalog is the source of truth and the prompt now disagrees."
+        failure_scenario: "A visitor asks the chat widget what Tioga offers; it answers with thirteen engagements and omits the Salesforce offer that the services page sells."
+    source: "PR 24 (fix: stale offer data in lib/prompts.ts after PR 23)"
+  - name: pr-24
+    base: b0e41340dfde6c468126a9f2981030d9d637fc7f
+    head: 08c3e991443532f1477dfa7d044007a2cbc2a5fb
+    expected_findings: []
+    source: healthy control for pr-23
+    labels:
+      - answer: real
+        file: app/api/classify/route.ts
+        line: 40
+        summary: "The contact-form classifier prompt still lists the removed offer \"AI Governance Evidence Package for Insurance Underwriting\". It leaves out all three Standing Watch offers (Assessment, Build, Retainer), yet says \"sixteen priced engagements\" (lines 37–40). It lists only 14, so it contradicts the `PRA… [+223 chars]"
+      - answer: real
+        file: app/engineering/governance-ledger/page.tsx
+        line: 72
+        summary: "The page says the Governance Ledger demo backs the \"insurance-underwriting evidence\" offer. That offer was removed from /services and from the chatbot prompt in this branch's lineage. Fix: drop that item from the list, or replace it with a current offer such as Standing Watch or the Salesforce gover… [+15 chars]"
+  - name: pr-48
+    base: 304ff42943446a20c224c308df4814f01e98f2b9
+    head: 6128a3a0562f9ade22bd55f0766dd56e392b79c5
+    expected_findings: []
+    source: healthy control for pr-42
+    labels:
+      - answer: real
+        file: app/terms/page.tsx
+        line: 41
+        summary: "The Terms now state, as fact, that the Site is operated by \"Tioga AI LLC, a California limited liability company\" and is governed by California law. The same page still says nothing here has been attorney-reviewed. Fix: confirm the exact registered entity name and state with the owner or counsel bef… [+78 chars]"
