@@ -1,0 +1,174 @@
+cases:
+  - name: pr-161
+    base: 3c0e55cc785df6d24887d86c86c185b6998d8964
+    head: 4f0b357efdfe7136b5b97db1e065d79ad463c0d7
+    expected_findings:
+      - file: app/api/classify/route.ts
+        line: 62
+        severity: important
+        summary: "Every Claude route is moved to a newer model constant, but each route still reads response.content[0] as the text block. A newer model can lead with a thinking block, so content[0] is not text, the text comes back empty, the JSON parse throws \"No JSON in response\", and the route returns a 500."
+        failure_scenario: "A visitor submits the contact form, /api/classify calls the new model, and the first content block is a thinking block. The extracted text is empty, \"No JSON in response\" is thrown, and the visitor gets a 500."
+    source: "PR 164 (revert), PR 165 (re-fix)"
+  - name: pr-159
+    base: 9b78f1ec16c1b18732fc7f4017da92d67f99ff2b
+    head: 8170a1ec6289220a3c87c921df649a332a27498f
+    expected_findings: []
+    source: healthy control for pr-161
+  - name: pr-166
+    base: 39bec5569221bcdcc8372b9431524890f26cb53d
+    head: 99863955d38404d8caee838e20a7b41229b87fc4
+    expected_findings: []
+    source: healthy control for pr-161
+    labels:
+      - answer: real
+        file: app/proof/page.tsx
+        line: 33
+        summary: "The copy says the 2 rejected writes were \"rejected by policy (a vendor on hold, a closed purchase order)\". The source run record only says the changes were \"Rejected, with the accurate error message\", from the ERP stored procedure's business rules. It does not say a gateway policy rejected them. Fix… [+78 chars]"
+      - answer: real
+        file: app/proof/page.tsx
+        line: 32
+        summary: "The `shows` text for the Snowflake run says the round trip \"was logged with policy-check and audit-trail data\". The run record's results table only says the policy check → ERP round trip was \"Confirmed\" and \"recorded in the ledger\", and the record admits no ledger export was kept. Fix: reword to mat… [+162 chars]"
+      - answer: not_worth_raising
+        file: app/proof/page.tsx
+        line: 57
+        summary: "The third record links to `https://github.com/tioga-ai/tioga-ai-website/actions/...` and says \"The workflow file and every run are public\". Nothing else in `app/`, `components/`, `lib/` or `public/` references that org or repo, so the URL can't be checked from the code. If the repo is private or the… [+208 chars]"
+      - answer: real
+        file: app/proof/page.tsx
+        line: 126
+        summary: "The \"Ledger excerpt, in numbers\" grid renders `STATS` from `lib/governance-ledger.ts`. The first tile's sub-text reads \"not the same figure as the live window spend below\". On /proof there is no live-window spend below, because that figure (`LIVE_STATS`) exists only on /demos/governance-ledger. Fix:… [+172 chars]"
+      - answer: not_worth_raising
+        file: app/proof/page.tsx
+        line: 130
+        summary: "The page labels the ledger as \"a dated excerpt, not a live feed\" and says it \"excludes a separate private billing pool\". The imported `STATS` card for \"Calls logged\" then says \"unsampled — every call, not a spot check\". That reads as a full ledger, and it contradicts the excerpt framing. Fix: reword… [+98 chars]"
+      - answer: real
+        file: app/proof/page.tsx
+        line: 53
+        summary: "The third record is titled 'Daily production check of every live demo' and says the job 'calls each demo endpoint'. That overclaims. The workflow only runs `npx playwright test`, and `tests/demos.spec.ts` posts to just three API endpoints (`/api/invoice-parse`, `/api/demo-email`, `/api/mcp-demo`), w… [+219 chars]"
+      - answer: real
+        file: app/proof/page.tsx
+        line: 148
+        summary: "The page says all three records are \"Tioga's own systems and synthetic data\". Record 02 is labelled \"Real data, our own infrastructure\", and the ledger rows are real gateway calls, so the two statements contradict each other. Fix: reword to \"Tioga's own systems, using synthetic data (record 01) or T… [+61 chars]"
+      - answer: real
+        file: app/proof/page.tsx
+        line: 33
+        summary: "The Snowflake record's \"does not show\" text leaves out the source record's main limit. The source (`app/solutions/governed-write-path/page.tsx`, `runRecord.doesNotHave`) says there is no preserved raw transcript or ledger export, and that the details come from verification notes written that day. Th… [+254 chars]"
+  - name: pr-33
+    base: b1e3e6b8e6443d1fb98200c0c100148db8c4b02b
+    head: ef31a15513c87a379bc64a3c2099921b01d635c1
+    expected_findings:
+      - file: app/engineering/how-we-deliver/page.tsx
+        line: 285
+        severity: important
+        summary: "The page says the AI Fit Check answers the readiness question \"for a tenth of the cost\" of the $5,000 Discovery Sprint, but the Fit Check is $1,500, which is 30% (about a third), not a tenth. The same comparison was already corrected on /ai-fit-check."
+        failure_scenario: "A buyer reads the page, sees a cost claim that is off by about 3x against the Fit Check's own price on the linked page, and loses trust in the site's other numbers."
+    source: "PR 37 (fix of the claim introduced in PR 33)"
+  - name: pr-86
+    base: a003d784aceaa6ddcf10ed1636d2bc0df0de79fc
+    head: 21a9c216bd741ab2b280ae634dd2abb7e59fbfb1
+    expected_findings:
+      - file: app/demos/agent-write-path-exposure-check/page.tsx
+        line: 41
+        severity: important
+        summary: "The \"low\" band says \"You reported every control in place\", but scoreExposure puts a visitor in the low band with up to 4 \"Not sure\" or unanswered controls (unconfirmed < 5 and no \"No\" answers). The copy overstates what the visitor reported."
+        failure_scenario: "A visitor answers \"Not sure\" to four controls and \"Yes\" to the rest. The result page tells them they reported every control in place, which they did not."
+    source: "PR 127 (fix of the copy introduced in PR 86)"
+  - name: pr-169
+    base: bde4b8b57b8fa00d5b5be3cf79a38a5eae835b4f
+    head: ac06f6113d924f111b1fedf8bfbe5f5e59b4fe9d
+    expected_findings:
+      - file: app/trust/page.tsx
+        line: 3
+        severity: important
+        summary: "SUBPROCESSORS is moved out of app/trust/page.tsx into lib/subprocessors.ts, but tests/subprocessor-drift.spec.ts still reads app/trust/page.tsx and matches the literal `const SUBPROCESSORS = [` block, so the drift test no longer finds the list."
+        failure_scenario: "The scheduled production health check runs the drift test after merge; the regex finds no block and `expect(block).not.toBeNull()` fails, so the daily check goes red on main."
+    source: "PR 172 (fix of the test broken by PR 169)"
+  - name: pr-61
+    base: 031ba19dbd538f9b5ca49fabd0a2e226dfc54077
+    head: 0451a5634d0ed88aa776c6d55d8040c8a8dec251
+    expected_findings:
+      - file: lib/governance-ledger.ts
+        line: 43
+        severity: important
+        summary: "The refreshed LEDGER now has 16 rows (TOTAL_CALLS comment says 16), but app/showcase/gpgpu/shaders.ts hardcodes ROW_COUNT = 17 with a comment that it must match LEDGER.length. The GLSL uniform array size no longer matches the data."
+        failure_scenario: "A visitor opens /showcase; the ledger particle field builds its uniform array from 16 rows against a 17-sized shader constant and throws in the render loop, so the showcase canvas fails in production."
+    source: "PR 65 (fix: ROW_COUNT desynced after the 2026-09-09 window refresh in PR 61)"
+  - name: pr-168
+    base: d83e6b93d3c7cca1a1ff01a4e7df1a21ad4847d1
+    head: b9c078eb861a0edc8fc6aea9da35b4c07b638fcc
+    expected_findings: []
+    source: healthy control for pr-169
+    labels:
+      - answer: real
+        file: lib/claims-register.ts
+        line: 28
+        summary: "The register says it shows 'how to check it', but several rows link back to the page that makes the claim. The `headers` row links to `/trust` while its label says to use browser dev tools, and the `ledger-excerpt` row links to `/demos/governance-ledger`, the page being vouched for. The `no-retentio… [+318 chars]"
+      - answer: real
+        file: lib/claims-register.ts
+        line: 34
+        summary: "The `rate-limit` row says there is per-IP rate limiting on demo and API endpoints, but not every endpoint is covered and one is not keyed by IP. `app/api/agent/inbound/route.ts` limits by sender email (`agent-inbound:${email.fromEmail}`), and `app/api/agent/approve/route.ts` has no `rateLimit` call.… [+224 chars]"
+  - name: pr-62
+    base: 031ba19dbd538f9b5ca49fabd0a2e226dfc54077
+    head: 3b3ca5e9b6536f1fd1b28e866f250afa6ab4eeda
+    expected_findings: []
+    source: healthy control for pr-61
+    labels:
+      - answer: real
+        file: app/solutions/governed-write-path/page.tsx
+        line: 37
+        summary: "The new proof point says the pattern wrote into \"a live system of record, not a mock\". Its own detail text then says the target was a sandbox tenant with a test PO, vendor and closed-PO fixtures. A sandbox that Tioga set up and seeded isn't a live system of record, so the label overstates what the r… [+218 chars]"
+      - answer: not_worth_raising
+        file: app/solutions/governed-write-path/page.tsx
+        line: 94
+        summary: "The FAQ answer \"Can we see the audit trail this produces?\" used to point at a live demo and list what lands in the ledger: proposal, decision, approval, execution, rejection and rollback. The edit removes that list. It replaces it with \"ask and I'll walk you through the real run directly\", so a visi… [+156 chars]"
+      - answer: real
+        file: app/solutions/governed-write-path/page.tsx
+        line: 39
+        summary: "The new proof point says \"this pattern\" executed against Snowflake. The page defines the pattern as an agent that never writes to the database and instead goes through the application's own logic layer (FAQ line 82, offer line 57). A write to a PO's committed amount in a Snowflake table is most plau… [+241 chars]"
+      - answer: real
+        file: app/solutions/governed-write-path/page.tsx
+        line: 39
+        summary: "The new copy conflicts with the homepage's engagement-safety claim. `app/page.tsx` line 521 says \"The prototype never touches production and is never given write access to a real system.\" This page now advertises \"real writes\" into a \"live system of record\". Fix: make the two consistent. Either scop… [+137 chars]"
+  - name: pr-70
+    base: 9d1bfaa73652ccafd097b1f1933962cc79d0ea71
+    head: 44677056a9b02923bf7febb4465961b615f4206f
+    expected_findings:
+      - file: app/demos/timecard-exception-shadow-mode/lib/policy.ts
+        line: 83
+        severity: important
+        summary: "PUNCH_TABLE builds each day with `override?.clockOut ?? \"16:00\"`, but several PUNCH_OVERRIDES set `clockOut: null` (or `clockIn: null`) to mean no punch. `??` treats null as missing, so an explicit null silently becomes the default shift time."
+        failure_scenario: "The missed-punch row for E-102 on 2026-08-19 and the PTO row for E-105 show a 16:00 clock-out (and 08:00 clock-in) instead of no punch, so the demo reports a punch that never happened."
+    source: "PR 124 (fix: `in` check for explicit null punches)"
+  - name: pr-26
+    base: 022f6398aa586517bf240efeb1bb9fd289967cc9
+    head: 69c3f6568ff2871943fcf24d468aa7f9043f408e
+    expected_findings:
+      - file: app/demos/DemosClient.tsx
+        line: 1262
+        severity: important
+        summary: "The whole demos page body is wrapped in `<Suspense fallback={null}>` only because DemosClient calls useSearchParams(). That makes the body a client-rendered boundary that is left out of the initial HTML and revealed late, which defeats the PR's server-render goal and shifts the layout when it appears."
+        failure_scenario: "On a mobile load of /demos the page body is not in the first HTML, the footer paints first and then jumps when the Suspense content arrives (Lighthouse CLS 0.293), and crawlers see an empty body."
+    source: "PR 90 (fix: read ?tab= from window.location, removed the Suspense wrapper; CLS 0.293 -> 0)"
+  - name: pr-71
+    base: 686c2cc609776fd3287d41e6b2eb6f1d5fe337ae
+    head: 8414f30202ac4d7fb501c6ad7bb09630a45e03c4
+    expected_findings: []
+    source: healthy control for pr-70
+    labels:
+      - answer: real
+        file: app/demos/headcount-forecast-draft-provenance/lib/policy.ts
+        line: 99
+        summary: "The header comment in this public repo names a private local notes path and refers to its section numbers (path redacted in this label). Anyone browsing the repo can see where an internal note lives. Fix: delete the path and section references and keep only the self-c… [+33 chars]"
+  - name: pr-27
+    base: fc46a38aa922aa493124fc7f8ffe4793842da70c
+    head: 5ebf9473aed672d69d256b54bde9e29e6d90ecc1
+    expected_findings: []
+    source: healthy control for pr-26
+    labels:
+      - answer: real
+        file: lib/prompts.ts
+        line: 1
+        summary: "The rewritten chatbot prompt still calls the business a \"solo practice\" and \"solo, pre-launch practice\". It does so on the first line and again at line 4, both edited in this diff. Line 66 and the classifier prompt in `app/api/classify/route.ts` line 29 (\"solo-founder\") also keep the wording. REVIEW… [+155 chars]"
+      - answer: not_worth_raising
+        file: lib/email.ts
+        line: 102
+        summary: "Inquiry notifications used to go to two addresses (the tioga.ai mailbox and a Gmail address). They now go to a single `hello@tioga.ai`. The contact audit-log email (line 134) goes to the same public inbox, and the migration-assessment `replyTo` (line 213) points there too. Fix: confirm `hello@tioga.… [+153 chars]"
