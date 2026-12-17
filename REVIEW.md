@@ -47,6 +47,21 @@ Read `CLAUDE.md` and `design.md` before judging UI changes.
    whose `type` is `"text"`). Check every route touched by a model swap, not
    only the first one, and flag any parse step that throws on empty text
    without a fallback. Rate this a blocker: it breaks the contact form and demos.
+10. Nullish defaults on explicit nulls (`app/demos/**`, `lib/**`). When a PR
+   builds data from an override or config object with `override?.x ?? default`,
+   check whether any entry sets `x: null` on purpose to mean "none" (a missed
+   punch, a PTO day, no value). `??` treats null as missing, so the default
+   silently replaces the intended "none" and the demo shows data that never
+   existed. Use an `in` / `hasOwnProperty` check, or `undefined` for "unset".
+   Rate this important: the output is wrong but nothing throws.
+11. Suspense and `useSearchParams` on page bodies (`app/**/page.tsx`, client
+   page components). A PR that wraps a whole page body in
+   `<Suspense fallback={null}>`, or calls `useSearchParams()` in a client
+   component that renders the main content, pushes that content out of the
+   initial HTML. It then appears late, shifts the layout (CLS) and is invisible
+   to crawlers. Read the query value in a small leaf component or from
+   `window.location` after mount, and keep the page body server-rendered.
+   Rate this important.
 
 ## Skip (do not comment)
 
