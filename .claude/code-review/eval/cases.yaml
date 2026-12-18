@@ -56,6 +56,10 @@ cases:
         file: app/proof/page.tsx
         line: 1
         summary: "/proof is an orphan page. Nothing links to it: not Nav, not Footer (which links /trust), not `public/llms.txt`, and no other page. Only the auto-generated sitemap lists it. Fix: add a link from the Footer or Nav and from `public/llms.txt`, and from /trust or the home page if it is meant to be the 'p… [+18 chars]"
+      - answer: real
+        file: app/proof/page.tsx
+        line: 51
+        summary: "The third record is labelled \"Runs daily, 13:00 UTC\" in the date slot. That is a schedule, not a dated record, so it breaks the page's own promise that \"each one is dated\" and \"a dated snapshot\". The card also says nothing about current status. The workflow's own comments record runs that hung or fa… [+291 chars]"
   - name: pr-33
     base: b1e3e6b8e6443d1fb98200c0c100148db8c4b02b
     head: ef31a15513c87a379bc64a3c2099921b01d635c1
@@ -110,6 +114,10 @@ cases:
         file: lib/claims-register.ts
         line: 34
         summary: "The `rate-limit` row says there is per-IP rate limiting on demo and API endpoints, but not every endpoint is covered and one is not keyed by IP. `app/api/agent/inbound/route.ts` limits by sender email (`agent-inbound:${email.fromEmail}`), and `app/api/agent/approve/route.ts` has no `rateLimit` call.… [+224 chars]"
+      - answer: not_worth_raising
+        file: tests/claims-register.spec.ts
+        line: 9
+        summary: "The new Playwright spec fails on its own change. It asserts `rows.count()` is at least 6, but `CLAIMS` in `lib/claims-register.ts` has only 5 entries (no-retention, headers, rate-limit, daily-check, snowflake-run, ledger-excerpt — that is 6; recount shows `snowflake-run` and `ledger-excerpt` are the… [+220 chars]"
   - name: pr-62
     base: 031ba19dbd538f9b5ca49fabd0a2e226dfc54077
     head: 3b3ca5e9b6536f1fd1b28e866f250afa6ab4eeda
@@ -182,6 +190,10 @@ cases:
         file: app/demos/headcount-forecast-draft-provenance/page.tsx
         line: 415
         summary: "The Approve and Reject buttons toggle state shown only through colour. They have no `aria-pressed`, and all five cards use the identical accessible names 'Approve line' and 'Reject line' with no department context. Screen-reader users cannot tell which line a button acts on or which is selected. Fix… [+139 chars]"
+      - answer: not_worth_raising
+        file: app/demos/headcount-forecast-draft-provenance/page.tsx
+        line: 328
+        summary: "The MRC badge is `whitespace-nowrap`, and its longest text is about 65 characters at 10px. On a narrow phone it can't wrap and is wider than the card, so it overflows or forces horizontal scroll on the proposal card. This happens on the sales, ops and G&A lines at ~320–375px viewports. Fix: drop `wh… [+93 chars]"
   - name: pr-27
     base: fc46a38aa922aa493124fc7f8ffe4793842da70c
     head: 5ebf9473aed672d69d256b54bde9e29e6d90ecc1
@@ -247,6 +259,11 @@ cases:
     head: 6128a3a0562f9ade22bd55f0766dd56e392b79c5
     expected_findings: []
     source: healthy control for pr-42
+    labels:
+      - answer: real
+        file: app/terms/page.tsx
+        line: 41
+        summary: "The terms now state as fact that the Site is operated by \"Tioga AI LLC, a California limited liability company\" and governed by California law. Nothing in the repo or diff backs the entity name or its state, and the section below still says legal decisions are left to an attorney. Fix: confirm the e… [+235 chars]"
   - name: pr-239
     base: f7975a306e49c8da94e52c6a465385234d2ca5db
     head: 239c45e2c9a05e342a49ec22913d4ea33ad7ad61
@@ -277,11 +294,21 @@ cases:
     head: 1613935d8cc83d5ad4cfcd0f61bd6804822fae0e
     expected_findings: []
     source: healthy control for pr-43
+    labels:
+      - answer: real
+        file: app/solutions/page.tsx
+        line: 28
+        summary: "Six workflow rows that are still labelled \"Live\" now link to `/demos/*` pages, with the same ↗ arrow the real `/solutions/*` detail pages get. Visitors will read a demo as a live deployment. The removed comment had deliberately left these unmapped so a demo link wouldn't blur the \"solution page\" des… [+139 chars]"
   - name: pr-8
     base: 0cebd15651fb8bc89c05d6273fbf705f4f39fc76
     head: 65979e2d13d6360b69ef631c344ad4c0dbfce1a0
-    expected_findings: []
-    source: healthy control for pr-239
+    expected_findings:
+      - file: app/api/classify/route.ts
+        line: 80
+        severity: important
+        summary: "appendContactLog is called with `void` and never awaited, while its channel 3 is now an SMTP send. The route's own comment says an email must be awaited or the serverless function shuts down before it sends."
+        failure_scenario: "On Vercel the response returns first and the function can be frozen before the audit email goes out, so the durable audit log silently does not work in production."
+    source: "PR 9 (void appendContactLog). Was mislabelled a healthy control for pr-239 until the 12-17 run raised this bug in 3 of 3 reviews."
     labels:
       - answer: real
         file: app/terms/page.tsx
