@@ -118,6 +118,10 @@ cases:
         file: tests/claims-register.spec.ts
         line: 9
         summary: "The new Playwright spec fails on its own change. It asserts `rows.count()` is at least 6, but `CLAIMS` in `lib/claims-register.ts` has only 5 entries (no-retention, headers, rate-limit, daily-check, snowflake-run, ledger-excerpt — that is 6; recount shows `snowflake-run` and `ledger-excerpt` are the… [+220 chars]"
+      - answer: real
+        file: lib/claims-register.ts
+        line: 17
+        summary: "The `no-retention` claim says demo and chat submissions are not retained. Its `limits` text names only Anthropic as an exception. /trust also lists Google Gmail SMTP as delivering \"optional demo-result emails\", so a demo result can be sent to and held in email systems outside Tioga. Fix: confirm wha… [+153 chars]"
   - name: pr-62
     base: 031ba19dbd538f9b5ca49fabd0a2e226dfc54077
     head: 3b3ca5e9b6536f1fd1b28e866f250afa6ab4eeda
@@ -312,6 +316,10 @@ cases:
         file: app/solutions/page.tsx
         line: 36
         summary: "The \"oracle-sap\" row is now a link to \"/solutions#by-system-title\", which is the page it is already on. `WorkflowRows` renders it as a plain `<a href>` with a \"↗\" glyph, which signals a new or external destination. The target `<h2 id=\"by-system-title\">` sits outside `.sh`, so none of the new `scroll… [+155 chars]"
+      - answer: real
+        file: app/solutions/page.tsx
+        line: 36
+        summary: "The new \"oracle-sap\" link points at `/solutions#by-system-title`, but that `h2` has no `scroll-margin-top`. The site nav is `fixed top-0` (components/Nav.tsx:40), so clicking the row scrolls the \"Browse by system\" heading under the nav. The rest of this change adds `scroll-margin-top: 110px` to `.sh… [+176 chars]"
   - name: pr-8
     base: 0cebd15651fb8bc89c05d6273fbf705f4f39fc76
     head: 65979e2d13d6360b69ef631c344ad4c0dbfce1a0
@@ -362,6 +370,14 @@ cases:
         file: .github/workflows/e2e.yml
         line: 29
         summary: "The mirror switch may not take effect, and it removes the runner's failover. It only works if the 24.04 runner's apt sources read `mirror+file:/etc/apt/apt-mirrors.txt`; if they name `azure.archive.ubuntu.com` directly, the override does nothing and the stall can return. Even when it does work, over… [+297 chars]"
+      - answer: real
+        file: .github/workflows/e2e.yml
+        line: 31
+        summary: "The `apt-get update` in the new 'Configure apt' step has no `timeout-minutes` and no apt network timeout, so a stalled mirror can still hang the job. `Acquire::Retries` only retries failed connections, not transfers that stall. Fix: add `timeout-minutes` (e.g. 3) to this step and set `Acquire::http:… [+132 chars]"
+      - answer: not_worth_raising
+        file: .github/workflows/e2e.yml
+        line: 38
+        summary: "The 'Install Playwright system dependencies' step is capped at 8 minutes but has no retry. A stalled download fails the whole run after 8 minutes instead of being retried, although the comment says the goal is to 'retry apt fetches cleanly'. Fix: wrap the command in a small retry loop, or use a retr… [+103 chars]"
   - name: pr-100
     base: f1c96ce3419c5aa76575e95ce9254671291e7d7f
     head: 0bfd4cded7c4595432dac783738c74aa2f6b4558
@@ -372,6 +388,10 @@ cases:
         file: tests/demos.spec.ts
         line: 18
         summary: "The key lookup doesn't match how Next loads env files for the server Playwright starts. The config runs `npm run build && npm run start`, which loads `.env.production.local`, `.env.local`, `.env.production` and `.env`, but the check never looks at `.env.production`. A developer whose key is only in … [+207 chars]"
+      - answer: real
+        file: tests/demos.spec.ts
+        line: 22
+        summary: "The key-detection regex can report a key that isn't there. `=\\s*\\S+` lets `\\s*` cross a newline, so an empty `ANTHROPIC_API_KEY=` line followed by any other line matches. The next line's text, such as `SMTP_USER=`, counts as the value. The same false positive happens for quoted-empty values (`ANTHRO… [+226 chars]"
   - name: pr-150
     base: 8b2c532fa321545280f797fd2eea2efa02779c87
     head: 9859deb9d1bbaa510a5402e546820014c52a3d86
