@@ -220,6 +220,10 @@ cases:
         file: public/llms.txt
         line: 3
         summary: "The edited paragraph still describes the firm as \"a solo-practitioner consulting firm\" (line 3) and as \"a solo practice by design\" (line 35). It also says \"built and run by one person\". REVIEW.md rule 3 bans \"solo practice\" and \"solo-run\" in llms.txt. Fix: say \"principal-led practice\" and review the… [+45 chars]"
+      - answer: real
+        file: app/showcase/ShowcaseScene.tsx
+        line: 24
+        summary: "Source comments in this PUBLIC repo still name the founder (\"Sukirk\"/\"Sukir\"), and one exposes a local home path. Locations: `app/showcase/ShowcaseScene.tsx:24` and `:121`, `app/showcase/ShowcaseCanvasLoader.tsx:36`, `app/showcase/page.tsx:21`, `app/showcase/useReplayChime.ts:17`, and `app/demos/mar… [+172 chars]"
   - name: pr-42
     base: 5270999f8e3e7cbbe490de6d5a23c9e48cddfde2
     head: 9c6160776c4469e3d22c0bb9f4dfcb4a13df681c
@@ -304,6 +308,10 @@ cases:
         file: app/solutions/page.tsx
         line: 28
         summary: "Six workflow rows that are still labelled \"Live\" now link to `/demos/*` pages, with the same ↗ arrow the real `/solutions/*` detail pages get. Visitors will read a demo as a live deployment. The removed comment had deliberately left these unmapped so a demo link wouldn't blur the \"solution page\" des… [+139 chars]"
+      - answer: real
+        file: app/solutions/page.tsx
+        line: 36
+        summary: "The \"oracle-sap\" row is now a link to \"/solutions#by-system-title\", which is the page it is already on. `WorkflowRows` renders it as a plain `<a href>` with a \"↗\" glyph, which signals a new or external destination. The target `<h2 id=\"by-system-title\">` sits outside `.sh`, so none of the new `scroll… [+155 chars]"
   - name: pr-8
     base: 0cebd15651fb8bc89c05d6273fbf705f4f39fc76
     head: 65979e2d13d6360b69ef631c344ad4c0dbfce1a0
@@ -349,11 +357,21 @@ cases:
     head: b983bcf447eae12366173601add0872ca6f61ae7
     expected_findings: []
     source: "healthy control (CI playwright install cap and retry)"
+    labels:
+      - answer: not_worth_raising
+        file: .github/workflows/e2e.yml
+        line: 29
+        summary: "The mirror switch may not take effect, and it removes the runner's failover. It only works if the 24.04 runner's apt sources read `mirror+file:/etc/apt/apt-mirrors.txt`; if they name `azure.archive.ubuntu.com` directly, the override does nothing and the stall can return. Even when it does work, over… [+297 chars]"
   - name: pr-100
     base: f1c96ce3419c5aa76575e95ce9254671291e7d7f
     head: 0bfd4cded7c4595432dac783738c74aa2f6b4558
     expected_findings: []
     source: "healthy control (skip live-LLM spec without an API key)"
+    labels:
+      - answer: real
+        file: tests/demos.spec.ts
+        line: 18
+        summary: "The key lookup doesn't match how Next loads env files for the server Playwright starts. The config runs `npm run build && npm run start`, which loads `.env.production.local`, `.env.local`, `.env.production` and `.env`, but the check never looks at `.env.production`. A developer whose key is only in … [+207 chars]"
   - name: pr-150
     base: 8b2c532fa321545280f797fd2eea2efa02779c87
     head: 9859deb9d1bbaa510a5402e546820014c52a3d86
