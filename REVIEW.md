@@ -62,6 +62,18 @@ Read `CLAUDE.md` and `design.md` before judging UI changes.
    to crawlers. Read the query value in a small leaf component or from
    `window.location` after mount, and keep the page body server-rendered.
    Rate this important.
+12. Cross-page consistency (`app/**`, `lib/**`). A fact the site states on one
+   page is usually stated on others: the list or count of sub-processors
+   (`/trust`, `/privacy`), which offers exist and whether they are built or
+   live (`/services`, `/solutions`, `/demos`, the home page), prices and
+   counts, the legal entity name, and claims that link to a register. When a
+   PR adds, removes or re-labels such an item, search the repo for every other
+   place that states the same fact and check that they still agree. Flag the
+   case where the PR updates one page and leaves a contradicting statement
+   untouched, for example a new data processor listed on one page while another
+   says "exactly three", or a service marked "not built" on one page while
+   another sells it. Name the other file and line. Rate this important: a
+   visitor or reviewer who compares the two pages loses trust in both.
 
 ## Skip (do not comment)
 
