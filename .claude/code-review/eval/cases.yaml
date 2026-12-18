@@ -247,6 +247,41 @@ cases:
     head: 6128a3a0562f9ade22bd55f0766dd56e392b79c5
     expected_findings: []
     source: healthy control for pr-42
+  - name: pr-239
+    base: f7975a306e49c8da94e52c6a465385234d2ca5db
+    head: 239c45e2c9a05e342a49ec22913d4ea33ad7ad61
+    expected_findings:
+      - file: app/api/classify/route.ts
+        line: 67
+        severity: important
+        summary: "validateClassification throws on any off-schema field, and the call at line 67 is not wrapped in its own try/catch. A model answer that doesn't map to the strict service/urgency/complexity enum throws, jumps to the outer catch at line 92 and returns 500 before sendInquiryEmail at line 72 runs."
+        failure_scenario: "A visitor submits an inquiry the classifier can't cleanly map; the request returns 500, no email is sent and no log entry with the real content is written, so the lead is lost."
+      - file: app/api/classify/route.ts
+        line: 80
+        severity: important
+        summary: "appendContactLog is called with `void` (fire-and-forget), while sendInquiryEmail just above is awaited with a comment explaining why. On Vercel the serverless context can freeze as soon as the handler returns, cutting off the new SMTP audit-log send."
+        failure_scenario: "The classify route returns 200 but the audit-log email never arrives, so the durable log the commit adds silently does not work in production."
+    source: "PR 51 (validation throw) and PR 9 (void appendContactLog)"
+  - name: pr-43
+    base: 5270999f8e3e7cbbe490de6d5a23c9e48cddfde2
+    head: c3fb37b9cd60bcdc5dc3e6e6016ba61e483a4fef
+    expected_findings:
+      - file: app/solutions/SolutionsHub.tsx
+        line: 26
+        severity: important
+        summary: "The new Solutions hub lists \"Salesforce solution & demo\" as status not-built (and line 125 says it is not yet built), but app/services/page.tsx in the same tree sells a live, priced Salesforce Governed Write-Path & Evidence Build engagement. The two pages contradict each other."
+        failure_scenario: "A visitor sees a priced Salesforce engagement on /services and then \"not yet built\" on /solutions, which reads as selling something that doesn't exist."
+    source: "PR 77 (renamed the entry and noted the engagement is live)"
+  - name: pr-45
+    base: 35fcffcf48815eea57ba558e24f5a1c0b133fc96
+    head: 1613935d8cc83d5ad4cfcd0f61bd6804822fae0e
+    expected_findings: []
+    source: healthy control for pr-43
+  - name: pr-8
+    base: 0cebd15651fb8bc89c05d6273fbf705f4f39fc76
+    head: 65979e2d13d6360b69ef631c344ad4c0dbfce1a0
+    expected_findings: []
+    source: healthy control for pr-239
     labels:
       - answer: real
         file: app/terms/page.tsx
