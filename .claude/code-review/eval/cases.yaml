@@ -397,3 +397,34 @@ cases:
     head: 9859deb9d1bbaa510a5402e546820014c52a3d86
     expected_findings: []
     source: "healthy control (demo stills)"
+
+  - name: pr-125
+    base: d15c86e8094a8596efd83a18a5e71c915d8fe7dd
+    head: 4072cb115aaba2422ded736d65af1b87cf4a1470
+    expected_findings:
+      - file: app/solutions/SolutionsHub.tsx
+        line: 18
+        severity: important
+        summary: "A new workflow with id \"triage\" is marked live, but the LINKS map in app/solutions/page.tsx has no \"triage\" key. The hub looks up links[w.id], gets undefined, and renders the live workflow as plain text with no link, against the comment above LINKS that every live workflow has a real destination."
+        failure_scenario: "A visitor opens /solutions and sees \"Email & document triage\" listed as live, but it is not a link, so there is nothing to click."
+    source: fix PR 127
+  - name: pr-131
+    base: a029aa9bfdfd9635e9193444beee38938d970313
+    head: 2cc3d80e2ba4b8e4d51cb990fd4657f53e030e50
+    expected_findings: []
+    source: healthy control for pr-125
+  - name: pr-64
+    base: 9cc752aac89de6b27d7405d86b266f6e07baa058
+    head: 4bbca95ceb82066947dfe722196ba0b7c289c931
+    expected_findings:
+      - file: app/articles/migration-complexity-scoring/page.tsx
+        line: 39
+        severity: important
+        summary: "The article says the readiness assessment scores from \"three concrete inputs\", but the API route reads four (use case, transaction volume, integration method, governance controls) and rejects a request without a valid transaction volume. The prose omits one input."
+        failure_scenario: "A reader sees three inputs listed, opens the demo, and finds a fourth required field for approximate transaction volume."
+    source: fix PR 122
+  - name: pr-167
+    base: 99863955d38404d8caee838e20a7b41229b87fc4
+    head: d83e6b93d3c7cca1a1ff01a4e7df1a21ad4847d1
+    expected_findings: []
+    source: healthy control for pr-64
