@@ -1,22 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SUBPROCESSORS } from "@/lib/subprocessors";
+import { OFFER } from "@/lib/offer-config";
+
+const DESCRIPTION =
+  "How Tioga AI handles data on this site, which third parties process it, which security controls are enforced, and what Tioga does not hold: no SOC 2 report and no ISO 42001 certificate.";
 
 export const metadata: Metadata = {
   title: "Trust & Governance",
-  description:
-    "How Tioga AI builds NIST AI RMF, ISO 42001, and EU AI Act governance into AI agents from the start — not as documentation added after a pilot succeeds.",
+  description: DESCRIPTION,
   alternates: { canonical: "/trust" },
   openGraph: {
     images: ["/opengraph-image"],
     title: "Trust & Governance — Tioga AI",
-    description:
-      "Governance built into the architecture, not bolted on — mapped to NIST AI RMF, ISO 42001, and the EU AI Act.",
+    description: DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
     title: "Trust & Governance — Tioga AI",
-    description: "Governance built into the architecture, not bolted on — mapped to NIST AI RMF, ISO 42001, and the EU AI Act.",
+    description: DESCRIPTION,
     images: ["/opengraph-image"],
   },
 };
@@ -26,8 +28,6 @@ const FRAMEWORKS = [
     name: "NIST AI RMF",
     tag: "US federal framework",
     body: "The four-function model — Govern, Map, Measure, Manage — that structures how Tioga AI designs every agent's logging, cost controls, and human oversight from day one.",
-    offer: "AI Governance Readiness Assessment",
-    price: "$20–35K",
     href: "/trust/framework-mapping",
     linkText: "See how it maps to ISO 42001 and the EU AI Act →",
   },
@@ -35,8 +35,6 @@ const FRAMEWORKS = [
     name: "ISO 42001",
     tag: "International standard",
     body: "The AI management system standard for organizations that need documentation your reviewers can use, not just internal policy — an evidence trail structured for a third-party assessor.",
-    offer: "ISO 42001 Implementation Sprint",
-    price: "$50–120K",
     href: "/trust/framework-mapping",
     linkText: "See how it maps to NIST AI RMF and the EU AI Act →",
   },
@@ -44,8 +42,6 @@ const FRAMEWORKS = [
     name: "EU AI Act",
     tag: "EU regulation",
     body: "Risk-tiering, conformity documentation, and technical files for organizations with EU exposure — including the Article 50 transparency obligations, which are already in effect.",
-    offer: "EU AI Act Conformity Program",
-    price: "$75–200K",
     href: "/trust/eu-ai-act",
     linkText: "What non-compliance costs →",
   },
@@ -90,23 +86,22 @@ export default function TrustPage() {
           Trust &amp; Governance
         </div>
         <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight" style={{ color: "var(--text)" }}>
-          Governance built in.<br />
-          <span style={{ color: "var(--accent)" }}>Not bolted on.</span>
+          Trust: how this site handles your data,{" "}
+          <span style={{ color: "var(--accent)" }}>and what we do not hold.</span>
         </h1>
         <p className="text-lg text-[var(--text-muted)] leading-relaxed max-w-2xl mb-16">
-          Most AI vendors treat governance as documentation written after a
-          pilot works. Tioga AI designs the logging, cost controls, and human
-          oversight into the architecture first — so the compliance artifact
-          is a byproduct of how the system runs, not a separate deliverable
-          bolted on afterward.
+          This page covers Tioga AI&apos;s own site and practice. What the{" "}
+          {OFFER.name} covers is on the{" "}
+          <Link href={OFFER.slug} className="underline hover:text-[var(--text)] transition-colors">offer page</Link>.
         </p>
 
         {/* Framework cards */}
         <div className="mb-16">
-          <h2 className="text-xl font-bold mb-2" style={{ color: "var(--text)" }}>The three frameworks Tioga AI builds against</h2>
+          <h2 className="text-xl font-bold mb-2" style={{ color: "var(--text)" }}>Frameworks that shape the scenarios</h2>
           <p className="text-[var(--text-muted)] text-sm mb-6 max-w-2xl">
-            Each maps to a productized offer — a concrete deliverable and
-            timeline, not an open-ended retainer.
+            NIST AI RMF, ISO 42001 and the EU AI Act shape which scenarios we
+            choose. The result is a decision record you keep, not a compliance
+            sign-off.
           </p>
           <div className="grid md:grid-cols-3 gap-4">
             {FRAMEWORKS.map((f) => (
@@ -115,14 +110,9 @@ export default function TrustPage() {
                 <h3 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>{f.name}</h3>
                 <p className="text-sm text-[var(--text-muted)] leading-relaxed mb-5 flex-1">{f.body}</p>
                 <div className="pt-4" style={{ borderTop: "1px solid var(--border)" }}>
-                  <p className="text-xs text-[var(--text-muted)] mb-0.5">Mapped offer</p>
-                  <p className="text-sm font-semibold" style={{ color: "var(--text)" }}>{f.offer}</p>
-                  <p className="text-xs mt-0.5" style={{ color: "var(--accent)" }}>{f.price}</p>
-                  {f.href && (
-                    <Link href={f.href} className="inline-block text-xs mt-3 hover:text-[var(--text)] transition-colors" style={{ color: "var(--accent)" }}>
-                      {f.linkText}
-                    </Link>
-                  )}
+                  <Link href={f.href} className="inline-block text-xs hover:text-[var(--text)] transition-colors" style={{ color: "var(--accent)" }}>
+                    {f.linkText}
+                  </Link>
                 </div>
               </div>
             ))}
@@ -172,9 +162,8 @@ export default function TrustPage() {
         <div className="mb-16">
           <h2 className="text-xl font-bold mb-2" style={{ color: "var(--text)" }}>Compliance status: what we do and do not hold</h2>
           <p className="text-[var(--text-muted)] text-sm leading-relaxed max-w-2xl mb-4">
-            The three frameworks above are engagements Tioga AI builds for clients —
-            not certifications Tioga AI itself currently holds. Said plainly,
-            not implied:
+            Tioga AI holds no certification under the three frameworks above.
+            Said plainly, not implied:
           </p>
           <div className="p-6 rounded-2xl" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
             <ul className="list-disc pl-5 space-y-2 text-sm text-[var(--text-muted)] leading-relaxed">
@@ -185,12 +174,11 @@ export default function TrustPage() {
                 excerpt in the{" "}
                 <Link href="/demos/governance-ledger" className="underline hover:text-[var(--text)] transition-colors">Governance Ledger demo</Link>{" "}
                 (an excerpt, not a live feed).
-                No independent SOC 2 report exists yet.
+                Tioga AI has no SOC 2 report.
               </li>
               <li>
-                Tioga AI is not ISO 42001 certified. The ISO 42001 Implementation
-                Sprint helps a client&apos;s AI management system reach that
-                bar — it is a delivery engagement, not a badge Tioga AI displays.
+                Tioga AI is not ISO 42001 certified and does not issue
+                certificates of any kind.
               </li>
               <li>
                 NIST AI RMF is a voluntary framework with no certification to
@@ -325,7 +313,7 @@ export default function TrustPage() {
         {/* All offers */}
         <div className="text-center">
           <p className="text-sm text-[var(--text-muted)] mb-4">
-            Ten of Tioga AI&apos;s sixteen engagements are governance-focused.
+            Tioga AI&apos;s current service is the {OFFER.name}.
           </p>
           <Link
             href="/services/other-engagements"

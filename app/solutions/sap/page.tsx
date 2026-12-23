@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "AI Agents for SAP",
   description:
     "Governed AI agents for SAP — real module integration, controls that leave a decision record, and no generic RPA that breaks when the UI changes.",
+  robots: { index: false, follow: true },
   alternates: { canonical: "/solutions/sap" },
   openGraph: {
     images: ["/opengraph-image"],

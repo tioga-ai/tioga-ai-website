@@ -25,15 +25,15 @@ export const metadata: Metadata = {
 const PILLARS = [
   {
     label: "Enterprise systems",
-    body: "Oracle Fusion Cloud ERP, Oracle EBS, SAP, finance, HR, procurement — the operational core most AI vendors have never had to touch, let alone integrate against.",
+    body: "Oracle Fusion Cloud ERP, Oracle EBS, SAP, finance, HR and procurement: the systems the test runs against.",
   },
   {
     label: "Hands-on AI engineering",
-    body: "Every demo on this site — the Fusion AI-readiness assessment, the governance ledger, the MCP connectors — is built and run by the same person writing this page. Not a slide, not an outsourced dev shop.",
+    body: "The person who scopes the test writes and runs every scenario. The demos on this site are built the same way.",
   },
   {
     label: "AI governance",
-    body: "NIST AI RMF, ISO 42001, EU AI Act — treated as engineering requirements to design against, not paperwork to backfill after a pilot succeeds.",
+    body: "NIST AI RMF, ISO 42001 and the EU AI Act shape which scenarios we choose. The result is a decision record you keep, not a compliance sign-off.",
   },
 ];
 
@@ -82,17 +82,17 @@ export default function AboutPage() {
           >
             <p className="text-sm font-semibold mb-1" style={{ color: "var(--text)" }}>Founder bio</p>
             <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-              The founder bio is being finalised and will be published here.
+              Tioga AI is run by its founder, who has decades of hands-on work in enterprise systems (Oracle
+              EBS, Oracle Fusion Cloud ERP, SAP; finance, HR and procurement) and AI governance. The founder
+              scopes, runs and writes up every test. The founder is not named on this site; the work on these
+              pages is the credential.
             </p>
           </div>
           <p>
-            Tioga AI is a principal-led practice: the person who scopes your
-            engagement is the person who does the engineering and prepares
-            the evidence your control owners review. Every live demo on this
-            site is code I wrote and infrastructure I run —
-            including the governance ledger, which isn&apos;t a mockup but a
-            real excerpt from the routing gateway this business runs on
-            internally. What you see here is what shipped, not what&apos;s planned.
+            Tioga AI runs one service today: the {OFFER.name}, a customer-side
+            test of one finance AI agent in one workflow, in your own
+            configuration. The background below is why we can run it; it is not
+            a list of separate services.
           </p>
         </div>
 
@@ -111,10 +111,9 @@ export default function AboutPage() {
             How this works
           </p>
           <p className="text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
-            Every engagement is scoped, built, and delivered by the same
-            practice that runs the demos below — no handoff to a delivery
-            team, no account manager standing between you and the person
-            doing the work. Accountability runs through one channel:{" "}
+            Every test is scoped, run and written up by the same person. There
+            is no handoff to a delivery team. Accountability runs through one
+            channel:{" "}
             <Link href="/contact" style={{ color: "var(--accent)" }} className="underline underline-offset-2 hover:text-[var(--text)] transition-colors">
               Contact
             </Link>
@@ -133,10 +132,10 @@ export default function AboutPage() {
 
         {/* Pillars */}
         <div className="mb-14">
-          <h2 className="text-xl font-bold mb-2" style={{ color: "var(--text)" }}>Three kinds of fluency, held by the principal</h2>
+          <h2 className="text-xl font-bold mb-2" style={{ color: "var(--text)" }}>Background behind the test</h2>
           <p className="text-[var(--text-muted)] text-sm mb-6 max-w-2xl">
-            Most consultancies bring one of these three. Tioga AI is built on
-            the premise that enterprise AI only works in production when all three are held by the same person.
+            The same person holds all three. That is why one person can scope
+            the test, run it and write the decision record.
           </p>
           <div className="grid sm:grid-cols-3 gap-4">
             {PILLARS.map((p) => (
@@ -150,26 +149,6 @@ export default function AboutPage() {
               </div>
             ))}
           </div>
-        </div>
-
-        {/* Wedge */}
-        <div
-          className="rounded-2xl p-8 mb-14"
-          style={{ background: "linear-gradient(135deg, #C8340608, #A5000008)", border: "1px solid #C8340630" }}
-        >
-          <p className="text-lg font-semibold mb-2" style={{ color: "var(--text)" }}>
-            &ldquo;Without ripping out what works.&rdquo;
-          </p>
-          <p className="text-sm text-[var(--text-muted)] leading-relaxed max-w-2xl">
-            The systems your business runs on today — the ERP, the CRM, the
-            HRIS — are not the problem. They&apos;re the asset. Tioga AI builds
-            AI agents that connect to them as they are, with governance
-            controls designed in from the start, instead of asking you to
-            replace what already works. Those controls persist, too — every
-            agent retains your approval chains and policy context run over
-            run, instead of re-learning your environment from a blank slate
-            every session, the way a generic chatbot tool does.
-          </p>
         </div>
 
         {/* Proof links */}

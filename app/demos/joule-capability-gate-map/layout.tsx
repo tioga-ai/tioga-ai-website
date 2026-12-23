@@ -4,6 +4,7 @@ export const metadata: Metadata = {
   title: "SAP Joule Capability Gate Map — Tioga AI",
   description:
     "SAP says 200+ agents automate your business. See what's actually documented to write versus view-and-hand-off, and two real worked examples of the gates a capability sits behind — straight from SAP's own Joule Capabilities Guide.",
+  robots: { index: false, follow: true },
   alternates: { canonical: "/demos/joule-capability-gate-map" },
   openGraph: {
     images: ["/opengraph-image"],

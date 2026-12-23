@@ -11,7 +11,7 @@ test.beforeEach(async ({ page }) => {
 
 // Relaunch 2026-12-12 rewrite. The 2026-08-08 design-review tests pinned sections that left the home page (hero stats,
 // checklist link, offer chooser, #services). What stays true and is checked here: a visible h1, exactly two hero buttons,
-// the trimmed nav with MCP and Engineering in the footer only, and a clean mobile render.
+// the trimmed nav with MCP and Engineering removed from nav and footer, and a clean mobile render.
 test.describe("homepage structure after the 2026-12-12 relaunch", () => {
   test("hero renders a visible heading and exactly 2 CTAs (desktop)", async ({ page }) => {
     const errors: string[] = [];
@@ -26,7 +26,7 @@ test.describe("homepage structure after the 2026-12-12 relaunch", () => {
     expect(errors, `console errors: ${errors.join("; ")}`).toEqual([]);
   });
 
-  test("nav follows the one offer; MCP and Engineering are footer-only", async ({ page }) => {
+  test("nav follows the one offer; MCP and Engineering are not linked", async ({ page }) => {
     await page.goto("/");
     const nav = page.locator("nav").first();
     await expect(nav.getByRole("link", { name: "MCP", exact: true })).toHaveCount(0);
@@ -34,8 +34,8 @@ test.describe("homepage structure after the 2026-12-12 relaunch", () => {
     for (const name of ["Write Test", "Sample record", "Services", "Demos", "For partners", "About", "Contact"]) {
       await expect(nav.getByRole("link", { name, exact: true }).first()).toBeVisible();
     }
-    await expect(page.locator("footer").getByRole("link", { name: "MCP" })).toBeVisible();
-    await expect(page.locator("footer").getByRole("link", { name: "Engineering" })).toBeVisible();
+    await expect(page.locator("footer").getByRole("link", { name: "MCP" })).toHaveCount(0);
+    await expect(page.locator("footer").getByRole("link", { name: "Engineering" })).toHaveCount(0);
   });
 
   test("mobile hero renders cleanly, no console errors", async ({ page }) => {

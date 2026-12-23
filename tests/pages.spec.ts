@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { OFFER, SCOPING, RETEST, SYNTHETIC_NOTICE, WHAT_THIS_IS_NOT } from "../lib/offer-config";
 import { FEATURED_DEMOS } from "../lib/featured-demos";
+import { LEGACY_NOINDEX_ROUTES } from "../lib/legacy-noindex";
 import { FOUNDER } from "../lib/site-config";
 import { PRACTICES } from "../lib/practices";
 
@@ -203,6 +204,11 @@ async function sitemapPaths(request: Req): Promise<string[]> {
   return Array.from(body.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => new URL(m[1]).pathname);
 }
 
+// Content-integrity checks also cover the legacy pages that are noindex and out of the sitemap.
+async function checkedPaths(request: Req): Promise<string[]> {
+  return [...(await sitemapPaths(request)), ...LEGACY_NOINDEX_ROUTES];
+}
+
 function meta(raw: string, attr: "name" | "property", key: string): string {
   const m = raw.match(new RegExp(`<meta ${attr}="${key}" content="([^"]*)"`));
   return m ? decode(m[1]) : "";
@@ -210,7 +216,7 @@ function meta(raw: string, attr: "name" | "property", key: string): string {
 
 test("every page has a unique title, a unique description, and its own social metadata", async ({ request }) => {
   test.setTimeout(120_000);
-  const paths = (await sitemapPaths(request)).filter((p) => !p.endsWith(".html"));
+  const paths = (await checkedPaths(request)).filter((p) => !p.endsWith(".html"));
   expect(paths.length).toBeGreaterThan(40);
   const seenTitle = new Map<string, string>();
   const seenDesc = new Map<string, string>();
@@ -289,12 +295,13 @@ test("quoted offer counts match the engagements listed on /services/other-engage
     (t.match(/See the full Standing Watch ladder/g) ?? []).length;
   expect(count(await bodyText(request, "/services/other-engagements")), "engagements listed on /services/other-engagements").toBe(16);
   expect(count(await bodyText(request, "/services")), "engagement cards on /services").toBe(0);
-  expect(await bodyText(request, "/trust")).toMatch(/Ten of Tioga AI's sixteen engagements/);
+  expect(await bodyText(request, "/trust")).toMatch(/Tioga AI's current service is the Pre-Release Write Test/);
+  expect(await bodyText(request, "/trust")).not.toMatch(/\$\d+[–-]\d+K/);
 });
 
 test("browser-simulation demos are never badged as live", async ({ request }) => {
   test.setTimeout(120_000);
-  const demos = (await sitemapPaths(request)).filter((p) => p.startsWith("/demos/"));
+  const demos = (await checkedPaths(request)).filter((p) => p.startsWith("/demos/"));
   expect(demos.length).toBeGreaterThan(10);
   const problems: string[] = [];
   for (const path of demos) {
@@ -308,7 +315,7 @@ test("browser-simulation demos are never badged as live", async ({ request }) =>
 
 test("the governance ledger is described as a dated excerpt, never as live", async ({ request }) => {
   test.setTimeout(120_000);
-  const paths = (await sitemapPaths(request)).filter((p) => p !== "/changelog" && !p.endsWith(".html"));
+  const paths = (await checkedPaths(request)).filter((p) => p !== "/changelog" && !p.endsWith(".html"));
   const problems: string[] = [];
   for (const path of paths) {
     const text = await bodyText(request, path);
@@ -321,7 +328,7 @@ test("NIST MEASURE 2.7 (security and resilience) is not used to describe behavio
   // Production behavior monitoring is MEASURE 2.4 in the NIST AI RMF; 2.7 is
   // AI system security and resilience. The wrong tag was on several pages.
   test.setTimeout(120_000);
-  const paths = (await sitemapPaths(request)).filter((p) => !p.endsWith(".html"));
+  const paths = (await checkedPaths(request)).filter((p) => !p.endsWith(".html"));
   const problems: string[] = [];
   for (const path of paths) {
     const text = await bodyText(request, path);
@@ -595,6 +602,15 @@ test("sitemap lists the new pages and omits the redirected and unlinked ones", a
   for (const p of ["/ai-fit-check", "/discovery-sprint", "/demos/all"]) expect(paths).not.toContain(p);
 });
 
+test("legacy pages are noindex, stay reachable and are left out of the sitemap", async ({ request }) => {
+  test.setTimeout(120_000);
+  const paths = await sitemapPaths(request);
+  for (const p of LEGACY_NOINDEX_ROUTES) {
+    expect(paths, p).not.toContain(p);
+    expect(await html(request, p), p).toMatch(/<meta name="robots" content="noindex, follow"/);
+  }
+});
+
 test("offers.json and llms.txt describe the one offer", async ({ request }) => {
   const j = await (await request.get("/offers.json")).json();
   expect(j.lead_offer.name).toBe(OFFER.name);
@@ -613,7 +629,7 @@ test("founder fields are empty, so /about shows no name, history or LinkedIn lin
   await expect(page.locator('main a[href*="linkedin"]')).toHaveCount(0);
   await expect(page.locator("main")).toContainText("Principal-led");
   // Founder history is on hold: a neutral placeholder shows, and no first-person history remains.
-  await expect(page.getByTestId("founder-bio-placeholder")).toContainText("being finalised");
+  await expect(page.getByTestId("founder-bio-placeholder")).toContainText("The founder is not named on this site");
   const aboutText = await page.locator("main").innerText();
   expect(aboutText).not.toMatch(/I'm the founder|I spent decades|Before founding Tioga AI|UKG Pro|Workday Adaptive/);
 });

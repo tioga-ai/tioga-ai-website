@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "MCP Security",
   description:
     "MCP standardizes how an agent talks to a tool. It doesn't give you scoped permissions, audit logging, or policy enforcement by default — this does.",
+  robots: { index: false, follow: true },
   alternates: { canonical: "/solutions/mcp-security" },
   openGraph: {
     images: ["/opengraph-image"],

@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Solutions",
   description:
     "Find the right workflow for your business — governed AI agents for finance and purchasing, service operations, reporting, systems integration, and AI oversight, organized by problem, not by vendor.",
+  robots: { index: false, follow: true },
   alternates: { canonical: "/solutions" },
   openGraph: {
     images: ["/opengraph-image"],

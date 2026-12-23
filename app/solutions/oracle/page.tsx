@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "AI Agents for Oracle Fusion Cloud ERP & EBS",
   description:
     "Governed AI agents for Oracle Fusion Cloud ERP and E-Business Suite — real REST/module integration, a governed write-path, and no rip-and-replace.",
+  robots: { index: false, follow: true },
   alternates: { canonical: "/solutions/oracle" },
   openGraph: {
     title: "AI Agents for Oracle Fusion Cloud ERP & EBS — Tioga AI",

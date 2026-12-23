@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Standing Watch — Cross-Platform AI Agent Verification & Evidence",
   description:
     "SAP, Workday, Databricks, and ServiceNow each ship their own AI agent governance pane, anchored to their own estate. Standing Watch is a cross-platform layer that verifies agent behavior and composes one evidence record across them, on top of whatever control plane you already run — built and run on Tioga's own cross-platform infrastructure. Tioga may use credits from a vendor's startup program, such as Anthropic's, and discloses any vendor relationship it has.",
+  robots: { index: false, follow: true },
   alternates: { canonical: "/solutions/standing-watch" },
   openGraph: {
     images: ["/opengraph-image"],

@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import fs from "node:fs";
 import path from "node:path";
 import { execSync } from "node:child_process";
+import { LEGACY_NOINDEX_ROUTES } from "@/lib/legacy-noindex";
 
 // Generated from the actual route tree (fixed 2026-09-02 — see the
 // 2026-09-02 comprehensive business-readiness audit, G-43). The previous
@@ -20,7 +21,7 @@ const BASE_URL = "https://tioga.ai";
 // Routes that set robots: { index: false } — a noindex page should not be
 // advertised in the sitemap (contradictory signal to crawlers). Keep in sync
 // with each page's own metadata.
-const NOINDEX_ROUTES = new Set(["/lp/standing-watch", "/present/governed-agent", "/proof/replay", "/proof/claims", "/working-with-us", "/report-card", "/services/other-engagements", "/demos/all", "/ai-fit-check", "/discovery-sprint"]);
+const NOINDEX_ROUTES = new Set(["/lp/standing-watch", "/present/governed-agent", "/proof/replay", "/proof/claims", "/working-with-us", "/report-card", "/services/other-engagements", "/demos/all", "/ai-fit-check", "/discovery-sprint", ...LEGACY_NOINDEX_ROUTES]);
 // 2026-12-12: /ai-fit-check and /discovery-sprint 308-redirect to the offer page (next.config.js) and /demos/all is the unlinked full demo index.
 
 // Priority tiers by path shape — same rough weighting the old hand-written
