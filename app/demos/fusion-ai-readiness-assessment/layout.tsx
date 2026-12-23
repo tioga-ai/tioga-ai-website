@@ -4,6 +4,7 @@ export const metadata: Metadata = {
   title: "Oracle Fusion Cloud AI-Readiness Assessment — Tioga AI",
   description:
     "Answer a few questions about your Oracle Fusion Cloud ERP environment and get a sample AI-agent-readiness assessment — role/security scope, REST API discipline, audit trail, and human-approval gates — generated in about 60 seconds.",
+  robots: { index: false, follow: true },
   alternates: { canonical: "/demos/fusion-ai-readiness-assessment" },
   openGraph: {
     images: ["/opengraph-image"],

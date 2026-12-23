@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Governed AP Automation",
   description:
     "AI-powered accounts payable automation — invoice extraction, exception flagging, and approval routing with a full audit trail.",
+  robots: { index: false, follow: true },
   alternates: { canonical: "/solutions/ap-automation" },
   openGraph: {
     images: ["/opengraph-image"],

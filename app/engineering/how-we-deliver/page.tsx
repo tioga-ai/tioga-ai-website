@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "How Tioga AI Delivers",
   description:
     "The 7-phase delivery lifecycle behind every Tioga AI engagement — propose-and-approve discipline, evidence over assertion, and a named artifact and a client-owned decision at every gate, from the 5-day Discovery Sprint through handover.",
+  robots: { index: false, follow: true },
   alternates: { canonical: "/engineering/how-we-deliver" },
   openGraph: {
     images: ["/opengraph-image"],

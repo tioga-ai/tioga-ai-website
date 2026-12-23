@@ -4,6 +4,7 @@ export const metadata: Metadata = {
   title: "Agent Autonomy Tier Mapper — Tioga AI",
   description:
     "Map an AI-agent use case to Gartner's four-tier autonomy framework (Observe/Advise/Act with Approval/Act Autonomously) and see how it lines up with Tioga's own Safe/Ask-first/Never governance tiers.",
+  robots: { index: false, follow: true },
   alternates: { canonical: "/demos/agent-autonomy-mapper" },
   openGraph: {
     images: ["/opengraph-image"],

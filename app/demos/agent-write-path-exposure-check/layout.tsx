@@ -4,6 +4,7 @@ export const metadata: Metadata = {
   title: "Agent Write-Path Exposure Check — Tioga AI",
   description:
     "A free five-minute self-check on one AI-agent write into an ERP or CRM: credential, application-logic path, attribution, approval, verification, rollback and evidence. Runs in your browser; nothing you select is sent anywhere.",
+  robots: { index: false, follow: true },
   alternates: { canonical: "/demos/agent-write-path-exposure-check" },
   openGraph: {
     images: ["/opengraph-image"],

@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Standing Watch Demo — Tioga AI",
   description:
     "Real, dated excerpts from Tioga AI's own operating governance automations — router-watch and security-watch — showing propose-only findings, a human-reviewed fix, and a same-day remediation sequence.",
+  robots: { index: false, follow: true },
   alternates: { canonical: "/demos/standing-watch" },
   openGraph: {
     images: ["/opengraph-image"],

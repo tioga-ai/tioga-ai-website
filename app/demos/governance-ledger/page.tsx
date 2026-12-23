@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Governance Ledger Demo — Tioga AI",
   description:
     "A real excerpt from Tioga AI's own AI routing gateway ledger — every model call logged, costed, budget-capped, and mapped to the NIST AI RMF.",
+  robots: { index: false, follow: true },
   alternates: { canonical: "/demos/governance-ledger" },
   openGraph: {
     images: ["/opengraph-image"],

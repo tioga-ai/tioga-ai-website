@@ -4,6 +4,7 @@ export const metadata: Metadata = {
   title: "Composed Evidence Demo — Tioga AI",
   description:
     "Watch one order-finalization request land in a universal AI assistant's log and an ERP's own log — each recording only half the story — then see Tioga's governance layer compose both into one attributable audit record.",
+  robots: { index: false, follow: true },
   alternates: { canonical: "/demos/composed-evidence" },
   openGraph: {
     images: ["/opengraph-image"],
