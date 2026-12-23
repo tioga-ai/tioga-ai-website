@@ -4,7 +4,7 @@ import TrackedCTA from "../../../components/TrackedCTA";
 import AgentReachMapCanvasLoader from "./CanvasLoader";
 import { EvidenceTierTag } from "../_lib/evidence-tier";
 import { CAL_LINK } from "../../../lib/site-config";
-import { STATS, TOTAL_AGENTS, SYSTEMS, UNSUPERVISED_WRITE_COUNT } from "../../../lib/agent-register";
+import { STATS, TOTAL_AGENTS, SYSTEMS, UNSUPERVISED_WRITE_COUNT, REGISTER_AS_OF } from "../../../lib/agent-register";
 
 // Pilot page for the $30-75K "Agentic AI Governance Framework" offer
 // (working-list.md). Published 2026-09-18 on the founder's instruction: indexable,
@@ -99,8 +99,8 @@ export default function AgentReachMapPage() {
             table can&apos;t answer as fast: what in here can act with nobody watching?
           </p>
           <p className="text-xs" style={{ color: "var(--text-muted-3)" }}>
-            Honesty note: this is a dated excerpt, refreshed periodically — not a live-refreshing
-            feed. Same {TOTAL_AGENTS}-job register as{" "}
+            Honesty note: this is a dated excerpt of the job register as of {REGISTER_AS_OF}, not a
+            live-refreshing feed. Same {TOTAL_AGENTS}-job register as{" "}
             <Link href="/demos/automation-oversight" className="underline underline-offset-2" style={{ color: "var(--accent)" }}>
               /demos/automation-oversight
             </Link>

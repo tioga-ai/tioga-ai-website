@@ -411,7 +411,10 @@ export const AGENTS: AgentRow[] = [
 // Computed from AGENTS/SYSTEMS themselves (not hand-typed), same discipline
 // as governance-ledger.ts's STATS block — see that file's own header.
 
-export const TOTAL_AGENTS = AGENTS.length; // 27 as of 2026-10-02
+// Date of the register excerpt below; shown on the Reach Map and Automation Oversight pages.
+export const REGISTER_AS_OF = "2 October 2026";
+
+export const TOTAL_AGENTS = AGENTS.length; // 27 as of REGISTER_AS_OF
 
 export const UNSUPERVISED_WRITE_EDGES = AGENTS.flatMap((a) =>
   a.writes.filter((w) => w.tier === "agent-owned").map((w) => ({ agent: a.id, ...w }))

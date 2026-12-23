@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import DemoShell from "../_lib/demo-shell";
-import { AGENTS, DISPOSITIONS, type DispositionEvent } from "../../../lib/agent-register";
+import { AGENTS, DISPOSITIONS, REGISTER_AS_OF, type DispositionEvent } from "../../../lib/agent-register";
 
 export const metadata: Metadata = {
   title: "Automation Oversight — Tioga AI",
@@ -39,7 +39,6 @@ export const metadata: Metadata = {
 // source of truth") — re-verify AGENTS against `launchctl list` at the next
 // real refresh, don't assume either file is still current on its own.
 const SCHEDULED_AUTOMATIONS_COUNT = AGENTS.length;
-const AUTOMATIONS_COUNT_AS_OF = "2026-10-02";
 
 const RECENT: DispositionEvent[] = DISPOSITIONS;
 
@@ -60,7 +59,7 @@ export default function AutomationOversightPage() {
         <div className="px-6 py-5 text-center" style={{ background: "var(--bg-card)" }}>
           <div className="text-2xl font-bold mb-1" style={{ color: "var(--accent)" }}>{SCHEDULED_AUTOMATIONS_COUNT}</div>
           <div className="text-xs text-[var(--text-muted)] uppercase tracking-wide">Scheduled automations</div>
-          <div className="text-[10px] mt-0.5" style={{ color: "var(--text-muted-3)" }}>as of {AUTOMATIONS_COUNT_AS_OF}</div>
+          <div className="text-[10px] mt-0.5" style={{ color: "var(--text-muted-3)" }}>as of {REGISTER_AS_OF}</div>
         </div>
         <div className="px-6 py-5 text-center" style={{ background: "var(--bg-card)" }}>
           <div className="text-2xl font-bold mb-1" style={{ color: "var(--accent)" }}>11</div>
