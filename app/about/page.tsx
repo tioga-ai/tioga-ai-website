@@ -153,7 +153,7 @@ export default function AboutPage() {
 
         {/* Proof links */}
         <div className="mb-4">
-          <h2 className="text-xl font-bold mb-4" style={{ color: "var(--text)" }}>See it, don&apos;t take my word for it</h2>
+          <h2 className="text-xl font-bold mb-4" style={{ color: "var(--text)" }}>See it, don&apos;t take our word for it</h2>
           <div className="grid sm:grid-cols-3 gap-3">
             <a
               href="/demos/fusion-ai-readiness-assessment"

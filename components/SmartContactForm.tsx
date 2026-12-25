@@ -101,7 +101,7 @@ function SmartContactFormInner() {
           </div>
           <div>
             <p className="font-semibold" style={{ color: "var(--text)" }}>Inquiry Received & Classified</p>
-            <p className="text-sm text-[var(--text-muted)]">I&apos;ll be in touch {classification.responseTime}</p>
+            <p className="text-sm text-[var(--text-muted)]">We&apos;ll be in touch {classification.responseTime}</p>
           </div>
         </div>
 
@@ -200,7 +200,7 @@ function SmartContactFormInner() {
         inquiry to route it — you&apos;ll see the classification below
         immediately, and a human reviews it before following up. See{" "}
         <a href="/trust#ai-use" className="underline hover:text-[var(--text)] transition-colors">
-          how I use AI on this site
+          how we use AI on this site
         </a>
         .
       </p>
@@ -276,7 +276,7 @@ function SmartContactFormInner() {
             name="description"
             value={form.description}
             onChange={handleChange}
-            placeholder="Tell me what you're trying to build or automate. What systems are involved? What's the business problem?"
+            placeholder="Tell us what you're trying to build or automate. What systems are involved? What's the business problem?"
             rows={4}
             required
             className="w-full px-3 py-2.5 rounded-lg text-sm placeholder-slate-600 outline-none resize-none focus:ring-2 focus:ring-[var(--accent)]"

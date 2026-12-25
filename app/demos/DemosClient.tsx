@@ -896,7 +896,7 @@ const AGENT_WRITE_PATH_EXPOSURE_CHECK: FeaturedDemo = {
 const AGENT_AUTONOMY_MAPPER: FeaturedDemo = {
   href: "/demos/agent-autonomy-mapper",
   title: "Agent Autonomy Tier Mapper",
-  desc: "Map an AI-agent use case to Gartner's four-tier autonomy framework and see how it lines up with Tioga's own Safe/Ask-first/Never governance tiers — independently arrived at, not copied from each other.",
+  desc: "Map an AI-agent use case to Gartner's four-tier autonomy framework and see how it lines up with Tioga's own Safe/Ask-first/Never governance tiers — arrived at separately, not copied from each other.",
   cta: "Try it live →",
   evidenceTier: "browser-simulation",
   icon: (

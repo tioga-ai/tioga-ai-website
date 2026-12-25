@@ -63,7 +63,7 @@ const content: ArticleContent = {
           local model, Google&apos;s free tier, or a paid OpenRouter backend
           actually serves the request changes what happens — the $30 monthly
           cap is a policy enforced before the call, with a per-request
-          ceiling checked independently, not a number a dashboard reports
+          ceiling checked separately, not a number a dashboard reports
           after the bill arrives.
         </p>
       ),

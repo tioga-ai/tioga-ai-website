@@ -61,7 +61,7 @@ const ARTICLES = [
     href: "/articles/ap-exception-auto-approve-antipattern",
     date: "2026-08-03",
     title: "Why \"auto-approve everything under $X\" is an AP governance anti-pattern",
-    summary: "Scope, spend tiers, and ERP validation as independent layers — plus a rollback bug I found.",
+    summary: "Scope, spend tiers, and ERP validation as separate layers — plus a rollback bug I found.",
   },
   {
     href: "/articles/standing-watch",

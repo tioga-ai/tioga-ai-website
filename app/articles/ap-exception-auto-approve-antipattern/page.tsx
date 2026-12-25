@@ -4,7 +4,7 @@ import ArticlePage, { type ArticleContent } from "@/components/ArticlePage";
 export const metadata: Metadata = {
   title: "Why 'Auto-Approve Everything Under $X' Is an AP Governance Anti-Pattern",
   description:
-    "A single spend threshold isn't a policy — it's a policy with one rule. Real accounts-payable exception handling needs scope, spend tiers, and ERP-level validation as independent layers.",
+    "A single spend threshold isn't a policy — it's a policy with one rule. Real accounts-payable exception handling needs scope, spend tiers, and ERP-level validation as separate layers.",
   alternates: { canonical: "/articles/ap-exception-auto-approve-antipattern" },
   openGraph: {
     images: ["/opengraph-image"],
@@ -26,7 +26,7 @@ const content: ArticleContent = {
   query: "accounts payable exception handling automation policy",
   date: "2026-08-03",
   title: "Why \"auto-approve everything under $X\" is an AP governance anti-pattern",
-  dek: "A single spend threshold is a policy with exactly one rule. Real accounts-payable exception handling needs independent layers — and the layer everyone skips is what happens after something executes.",
+  dek: "A single spend threshold is a policy with exactly one rule. Real accounts-payable exception handling needs separate layers — and the layer everyone skips is what happens after something executes.",
   evidenceLabel: "Evidence: the actual three-tier policy from my Governed AP Exception Workflow demo (a browser simulation of the policy engine), plus a rollback bug I caught and fixed while building it.",
   sections: [
     {
@@ -65,7 +65,7 @@ const content: ArticleContent = {
           accept the change. In my demo, an invoice adjustment can clear
           every policy check and still get rejected because the vendor is on
           credit hold in the ERP itself — a fact the policy engine doesn&apos;t
-          and shouldn&apos;t need to know about. Two independent layers catch
+          and shouldn&apos;t need to know about. Two separate layers catch
           different failure modes; collapsing them into one threshold loses
           both.
         </p>

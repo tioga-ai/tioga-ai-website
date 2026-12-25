@@ -41,7 +41,7 @@ export default function ContactPage() {
           <div className="p-8 rounded-2xl h-fit" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
             <h2 className="text-lg font-bold mb-2" style={{ color: "var(--text)" }}>Book a call</h2>
             <p className="text-sm text-[var(--text-muted)] leading-relaxed mb-6">
-              Skip the form — grab 20 minutes directly on my calendar. No pitch deck, no discovery script. Bring the problem and I&apos;ll look at it with you.
+              Skip the form — grab 20 minutes directly on our calendar. No pitch deck, no discovery script. Bring the problem and we&apos;ll look at it with you.
             </p>
             <TrackedCTA
               href={CAL_LINK}
@@ -63,7 +63,7 @@ export default function ContactPage() {
           <div>
             <h2 className="text-lg font-bold mb-2" style={{ color: "var(--text)" }}>Send a message</h2>
             <p className="text-[var(--text-muted)] mb-2 text-sm leading-relaxed">
-              Tell me about your project. My AI instantly classifies your inquiry so it reaches me with the right context. Response within one business day — or email{" "}
+              Tell us about your project. Our AI instantly classifies your inquiry so it reaches us with the right context. Response within one business day — or email{" "}
               <a href="mailto:hello@tioga.ai" className="underline hover:text-[var(--text)] transition-colors">hello@tioga.ai</a> directly.
             </p>
             <div
@@ -79,7 +79,7 @@ export default function ContactPage() {
                   content change above it. Confirmed empirically: badge was
                   x:[24,366] y:[776,822] vs. button x:[310,366] y:[764,820]
                   on a live 390x844 check before this fix. */}
-              AI-powered routing — live demo of my email triage service
+              AI-powered routing — live demo of our email triage service
             </div>
             <SmartContactForm />
           </div>

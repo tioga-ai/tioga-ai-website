@@ -40,7 +40,7 @@ const content: SolutionContent = {
     {
       label: "Propose-and-approve by default",
       detail:
-        "Findings are proposals, not changes: nothing is applied on a finding's own authority. A small, hard-coded set of bounded change types (pure additions, syntax-checked afterward) may be applied automatically; everything else becomes a dated proposal a human reviews and applies — a durable, framework-mapped record of agent actions plus human approvals, composed independently of any single platform vendor.",
+        "Findings are proposals, not changes: nothing is applied on a finding's own authority. A small, hard-coded set of bounded change types (pure additions, syntax-checked afterward) may be applied automatically; everything else becomes a dated proposal a human reviews and applies — a durable, framework-mapped record of agent actions plus human approvals, composed separately from any single platform vendor.",
     },
     {
       label: "Six disciplines, one running mechanism each",
