@@ -555,7 +555,7 @@ export default function FieldServiceClassificationPage() {
         {BOUNDARY_WINDOW_DAYS} days of a contract boundary, or when the visit touched both covered and uncovered work and
         needs an apportioned split. Billing a call that already carries an active warranty claim is never allowed, regardless
         of amount — and waiving a billable charge isn&apos;t an authorized action type at all, since it creates financial
-        exposure with no contract basis. The ERP re-validates every classification independently of the policy layer,
+        exposure with no contract basis. The ERP re-validates every classification separately from the policy layer,
         catching a coverage record that contradicts the contract&apos;s category-level terms even when policy approved the
         request. Everything on this page runs in your browser; nothing is sent to a server. Illustrative composite scenario
         grounded in real SAP Plant Maintenance/Customer Service field-service mechanics — not a real client engagement.

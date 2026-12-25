@@ -237,7 +237,7 @@ export default function AgentAutonomyMapperPage() {
               This is a near-exact structural match: Gartner&apos;s four-tier scale (Observe → Advise → Act with
               Approval → Act Autonomously) and Tioga&apos;s own three-tier policy (Safe → Ask-first → Never) are
               measuring the same thing — how much unsupervised authority an agent has over a given action — from
-              two independent directions. Gartner arrived at this shape as an outside analyst firm surveying the
+              two separate directions. Gartner arrived at this shape as an outside analyst firm surveying the
               market broadly; Tioga arrived at it building governed write-paths for real SAP/Oracle transactions.
               Neither copied the other.
             </p>

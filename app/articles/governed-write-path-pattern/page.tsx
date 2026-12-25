@@ -51,11 +51,11 @@ const content: ArticleContent = {
       ),
     },
     {
-      heading: "Two independent layers of defense",
+      heading: "Two separate layers of defense",
       body: (
         <p>
           The policy engine is one layer. The ERP&apos;s own application logic
-          is a second, independent one — my mock validates vendor status and
+          is a second, separate one — my mock validates vendor status and
           PO ceiling on every write, the same way Oracle Fusion Cloud ERP&apos;s
           own Payables application-logic layer does (EBS enforces the
           equivalent through Forms/PL-SQL instead — same principle, different

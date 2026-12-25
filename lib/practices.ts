@@ -60,7 +60,7 @@ export const PRACTICES: Practice[] = [
       },
       {
         name: "Salesforce Governed Write-Path & Evidence Build",
-        desc: "Closes the gap Salesforce's own architects admit exists — hosted MCP servers on Salesforce are GA and free on Enterprise Edition+ with full user attribution, but the governance layer above that (a value/velocity policy an agent's permission set can't express, a server-side approval gate independent of which AI client is calling, a decision ledger recording policy version, approver, and reason for every evaluated write) is yours to build. Tioga builds that layer for one high-value Salesforce write path, and the Phase 1 diagnostic records what the agent does when the platform or a dependency is unavailable (fail closed, queue the action, or fall back to an ungated path).",
+        desc: "Closes the gap Salesforce's own architects admit exists — hosted MCP servers on Salesforce are GA and free on Enterprise Edition+ with full user attribution, but the governance layer above that (a value/velocity policy an agent's permission set can't express, a server-side approval gate that applies whichever AI client is calling, a decision ledger recording policy version, approver, and reason for every evaluated write) is yours to build. Tioga builds that layer for one high-value Salesforce write path, and the Phase 1 diagnostic records what the agent does when the platform or a dependency is unavailable (fail closed, queue the action, or fall back to an ungated path).",
         price: "Scoped on request",
         duration: "5–8 weeks",
         buyer: "Salesforce teams who already have hosted MCP servers live and need the governance layer above it for one high-value write path.",

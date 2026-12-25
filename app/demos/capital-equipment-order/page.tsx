@@ -607,7 +607,7 @@ export default function CapitalEquipmentOrderPage() {
         real material auto-executes if the price stays within {(MATERIAL_DELTA_TOLERANCE * 100).toFixed(0)}% of the TBD
         estimate, and escalates to a named approver above that; rejecting an order auto-executes if no procurement has been
         triggered yet, and escalates if it has. A raw cancellation is never an authorized action, regardless of state — only
-        the formal reject path exists. The ERP re-validates every finalize independently of the policy layer, catching a
+        the formal reject path exists. The ERP re-validates every finalize separately from the policy layer, catching a
         configuration that contradicts already-committed procurement even when policy approved the request. Everything on
         this page runs in your browser; nothing is sent to a server. Illustrative composite scenario grounded in a real SAP
         fit-gap pattern — not a real client engagement.
